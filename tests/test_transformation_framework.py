@@ -142,3 +142,61 @@ def test_workbench_navigation(tmp_path,monkeypatch):
     assert not app.exception and not app.error
     app.radio(key="transform_page").set_value("Executions").run()
     assert not app.exception and not app.error
+
+
+def _matchbox_validation_fixture(ms=25):
+    """Reduced fixture of the owner's observed Matchbox 4.1.21 replay report."""
+    return {"status":"no_errors","terminology":"unverified","issues":[
+        {"severity":"information","code":"informational",
+         "diagnostics":f"Validation for profile http://hl7.org/fhir/StructureDefinition/AllergyIntolerance|4.0.1 (2019-11-01T09:29:23+11:00). Loaded packages: hl7.fhir.r4.core#4.0.1, hl7.terminology.r4#7.3.0. Duration: {ms/1000:.3f}s. powered by matchbox 4.1.21, hapi-fhir 8.12.1 and org.hl7.fhir.core 6.10.4. Validation parameters: CliContext{{txServer='n/a', fhirVersion='4.0.1'}}",
+         "extension":[{"url":"http://matchbox.health/validation","extension":[
+             {"url":"profile","valueUri":"http://hl7.org/fhir/StructureDefinition/AllergyIntolerance"},
+             {"url":"profileVersion","valueUri":"4.0.1"},
+             {"url":"total","valueDuration":{"unit":"ms","value":ms}},
+             {"url":"validatorVersion","valueString":"powered by matchbox 4.1.21"},
+             {"url":"txServer","valueUri":"n/a"},
+             {"url":"sessionId","valueString":"-1984337159"},
+             {"url":"package","valueString":"hl7.terminology.r4#7.3.0"}]}]},
+        {"severity":"warning","code":"invariant","diagnostics":"Constraint failed: dom-6",
+         "expression":["AllergyIntolerance"]},
+        {"severity":"information","code":"informational","diagnostics":"No fatal or error issues detected, the validation has passed"}
+    ]}
+
+def test_validation_replay_distinguishes_telemetry_from_findings():
+    from transformation.validation import compare_validation
+    original=_matchbox_validation_fixture(25)
+    replayed=_matchbox_validation_fixture(21)
+    a,b=deepcopy(original),deepcopy(replayed)
+    assert compare_validation(original,replayed)=={"validation_equal":False,"validation_equivalent":True}
+    assert compare_validation(original,original)=={"validation_equal":True,"validation_equivalent":True}
+    assert original==a and replayed==b
+
+@pytest.mark.parametrize("change",["warning","remove_warning","extra_error","order","package","profile","validator","tx","session","unit","missing_total","unknown_metadata","diagnostic","status","terminology","unrecognized_info"])
+def test_validation_replay_rejects_other_changes(change):
+    from transformation.validation import compare_validation
+    original=_matchbox_validation_fixture()
+    replayed=_matchbox_validation_fixture(21)
+    issue=replayed["issues"][0]
+    children=issue["extension"][0]["extension"]
+    if change=="warning": replayed["issues"][1]["diagnostics"]="Different warning"
+    elif change=="remove_warning": replayed["issues"].pop(1)
+    elif change=="extra_error": replayed["issues"].append({"severity":"error","code":"invalid"})
+    elif change=="order": replayed["issues"].reverse()
+    elif change=="package": children[-1]["valueString"]="other#1"
+    elif change=="profile": children[1]["valueUri"]="4.0.2"
+    elif change=="validator": children[3]["valueString"]="other"
+    elif change=="tx": children[4]["valueUri"]="other"
+    elif change=="session": children[5]["valueString"]="new"
+    elif change=="unit": children[2]["valueDuration"]["unit"]="s"
+    elif change=="missing_total": children.pop(2)
+    elif change=="unknown_metadata": issue["extension"][0]["url"]="https://example.org/other"
+    elif change=="diagnostic": issue["diagnostics"]=issue["diagnostics"].replace("txServer='n/a'","txServer='other'")
+    elif change=="status": replayed["status"]="errors"
+    elif change=="terminology": replayed["terminology"]="verified"
+    elif change=="unrecognized_info": replayed["issues"][2]["diagnostics"]="Duration: 1s. powered by matchbox changed"
+    assert not compare_validation(original,replayed)["validation_equivalent"]
+
+def test_validation_unavailable_is_not_reproducible():
+    from transformation.validation import compare_validation,summarize
+    result=summarize(None)
+    assert compare_validation(result,result)=={"validation_equal":True,"validation_equivalent":False}

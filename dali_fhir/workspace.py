@@ -114,6 +114,11 @@ def transformation_page(db):
     if st.button("Replay exact saved artifacts and configuration"):
         try:
             result,comparison=replay(root,record,base)
+            if comparison["reproducible"]:
+                st.success("Replay reproduced the target and substantive validation findings.")
+            else:
+                st.error("Replay did not reproduce the recorded conditions, target or validation findings.")
+            st.caption("Exact validation summary equality includes elapsed-time telemetry; substantive equivalence excludes only the known Matchbox duration fields.")
             st.json({"execution_id":result["execution_id"],**comparison})
             show_record(result)
         except Exception as exc:

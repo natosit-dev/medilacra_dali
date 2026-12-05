@@ -1,5 +1,5 @@
 # D.1 — generic transformation framework
-Status: implemented for draft review; runtime acceptance pending. Base dc57a60 (32 scenarios, C03 retained). No merge without owner approval.
+Status: initial CI passed; local replay exposed telemetry-only comparison defect; correction submitted, retest pending. Base dc57a60 (32 scenarios, C03 retained). No merge without owner approval.
 
 ## Scope and implementation ledger
 - D.0 accepted runtime: feasibility 47521213569 (3 original, 19 extended, 6 formal source-state probes), regression 47521213576 (163 tests); 25-element generated snapshot. PR #20 merged. Clinical contribution integration PR #22 merged dc57a60, regression 170 tests / 732 source assertions, 32 scenarios. Owner's local dev setup Python 3.13.18; earlier 32-case corpus with C03.01 restored successfully; preserve it at its actual revision. Docker image pull reported exact pinned digest.
@@ -29,3 +29,11 @@ Use same store for UI by setting the Transformation evidence directory. For a fr
 
 ## Remaining work
 D.2 patient/encounter/provider/organization/location and permitted context; D.3 seven clinical maps; D.4 C01 complete per-patient transaction and owner gate; D.5 32-scenario FHIR verification; D.6 HAPI PUT/retrieve/repeat/isolation; D.7 integrated UI, indexing and closeout. No 100-patient cohort, assessment, US Core, native instrumentation fork, or terminology authority claim. Native tracing, full typed residual extension and authoritative terminology remain roadmap.
+
+
+## D.1.7 — runtime findings and replay comparison correction (2026-12-05)
+- Original PR #23 head ca251ae: transformation workflow 47564957780 succeeded (8 contract tests, 13 live examples and replay; evidence artifact 15951517156); regression 47564957701 and 47564952242 succeeded (32 cases, 732 source assertions). Original exact summary comparison happened to pass in CI.
+- Owner local acceptance: pinned Matchbox 4.1.21 / FHIR 4.0.1 started successfully after readiness delay; 8 contract tests passed; all 13 live cases and restoration checks passed. Final replay assertion failed with fingerprint and target equal but validation summary unequal.
+- Owner supplied original f0847ae0-9d9d-48f0-a4d3-e31383be3b7d and replay a3377c48-a2bb-4620-8e71-e410aa547477 validation summaries/diff. Only differences: informational diagnostic duration 0.025s vs 0.021s and http://matchbox.health/validation extension total.valueDuration.value 25 vs 21 (ms). Same dom-6 warning, status, packages, settings and session ID. No evidence of divergent validation findings.
+- Correction: preserve original validation and raw HTTP evidence unchanged. Report exact summary equality separately from substantive equivalence, normalize ONLY paired elapsed-time fields in the recognized Matchbox informational report for comparison. Keep all other fields, issue order, multiplicity, package/profile/version/configuration and session ID strict. Unknown format fails closed; no blanket informational-message removal or status-only comparison. Not-run/unavailable validation cannot establish equivalence. Replay gate requires successful transforms, no execution errors, equal fingerprint and target, and substantive validation equivalence. CLI nonzero on mismatch, UI reports comparison. No artifact schema migration, no clinical or mapping changes.
+- Regression tests reproduce the 25/21 ms case and reject changes to findings, severity/status, ordering, package/profile, validator, terminology configuration, session ID, units and unrelated informational messages. This is a comparison policy, not a change to validator behavior. Correction CI/local acceptance remain pending.

@@ -37,7 +37,8 @@ def main():
         result={"restored":restore_package(args.package.read_bytes(),store)}
     print(json.dumps(result,indent=2))
     record=result.get("execution",result)
-    return 1 if record.get("error") or record.get("validation",{}).get("status")=="unavailable" else 0
+    return 1 if (record.get("error") or record.get("validation",{}).get("status")=="unavailable"
+                 or (args.command=="replay" and not result["comparison"]["reproducible"])) else 0
 
 if __name__=="__main__":
     raise SystemExit(main())
