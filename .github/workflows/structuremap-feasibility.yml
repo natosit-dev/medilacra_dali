@@ -1,5 +1,6 @@
 name: DALI StructureMap feasibility
 on:
+  workflow_dispatch:
   pull_request:
     paths:
       - 'experiments/structuremap_feasibility/**'
@@ -15,17 +16,22 @@ jobs:
       - name: Start pinned Matchbox
         run: |
           mkdir -p probe-environment
-          image=europe-west6-docker.pkg.dev/ahdis-ch/ahdis/matchbox:v4.1.21
+          image=europe-west6-docker.pkg.dev/ahdis-ch/ahdis/matchbox@sha256:d73b558b87ead55a63c35174b53bca655d48f77abdd22db3ca5f68032533f51a
           docker pull "$image"
           docker image inspect "$image" > probe-environment/image.json
           docker run -d --name dali-matchbox -m 4g -p 127.0.0.1:8080:8080 "$image" --matchbox.fhir.context.onlyOneEngine=true --hapi.fhir.fhir_version=R4
       - name: Execute logical model mapping
         run: python experiments/structuremap_feasibility/probe.py --out probe-evidence
+      - name: Extended mapping probes
+        if: success()
+        run: python experiments/structuremap_feasibility/extended_probe.py --out extended-evidence
       - name: Capture server log
         if: always()
         run: |
           mkdir -p probe-environment
           docker logs dali-matchbox > probe-environment/server.log 2>&1 || true
+          grep -n 'DALI_TRACE_CLINICAL_STATUS_MATCH' probe-environment/server.log > probe-environment/trace-matches.txt || true
+          cat probe-environment/trace-matches.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -33,3 +39,4 @@ jobs:
           path: |
             probe-environment/
             probe-evidence/
+            extended-evidence/

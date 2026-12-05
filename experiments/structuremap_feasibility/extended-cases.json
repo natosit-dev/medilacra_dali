@@ -1,0 +1,322 @@
+{
+  "nested": {
+    "map": "nested",
+    "source": {
+      "resourceType": "RecordedAllergyExtendedProbe",
+      "patient_id": "synthetic-probe",
+      "asserted_type": "allergy",
+      "clinical_status": "active",
+      "verification_status": "confirmed",
+      "substance": {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "7980",
+        "display": "Penicillin G"
+      },
+      "reaction_details": [
+        {
+          "manifestation": {
+            "system": "http://snomed.info/sct",
+            "code": "126485001",
+            "display": "Urticaria"
+          },
+          "severity": "mild"
+        },
+        {
+          "manifestation": {
+            "system": "http://snomed.info/sct",
+            "code": "41291007",
+            "display": "Angioedema"
+          },
+          "severity": "severe"
+        }
+      ]
+    }
+  },
+  "nested_missing": {
+    "map": "nested",
+    "source": {
+      "resourceType": "RecordedAllergyExtendedProbe",
+      "patient_id": "synthetic-probe",
+      "asserted_type": "allergy",
+      "clinical_status": "active",
+      "verification_status": "confirmed",
+      "substance": {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "7980",
+        "display": "Penicillin G"
+      },
+      "reaction_details": [
+        {
+          "severity": "mild"
+        }
+      ]
+    }
+  },
+  "nested_empty": {
+    "map": "nested",
+    "source": {
+      "resourceType": "RecordedAllergyExtendedProbe",
+      "patient_id": "synthetic-probe",
+      "asserted_type": "allergy",
+      "clinical_status": "active",
+      "verification_status": "confirmed",
+      "substance": {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "7980",
+        "display": "Penicillin G"
+      },
+      "reaction_details": []
+    }
+  },
+  "nested_absent": {
+    "map": "nested",
+    "source": {
+      "resourceType": "RecordedAllergyExtendedProbe",
+      "patient_id": "synthetic-probe",
+      "asserted_type": "allergy",
+      "clinical_status": "active",
+      "verification_status": "confirmed",
+      "substance": {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "7980",
+        "display": "Penicillin G"
+      }
+    }
+  },
+  "nested_null": {
+    "map": "nested",
+    "source": {
+      "resourceType": "RecordedAllergyExtendedProbe",
+      "patient_id": "synthetic-probe",
+      "asserted_type": "allergy",
+      "clinical_status": "active",
+      "verification_status": "confirmed",
+      "substance": {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "7980",
+        "display": "Penicillin G"
+      },
+      "reaction_details": null
+    }
+  },
+  "status_null": {
+    "map": "default_off",
+    "source": {
+      "resourceType": "RecordedAllergyExtendedProbe",
+      "patient_id": "synthetic-probe",
+      "asserted_type": "allergy",
+      "verification_status": "confirmed",
+      "substance": {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "7980",
+        "display": "Penicillin G"
+      },
+      "clinical_status": null
+    }
+  },
+  "default_off": {
+    "map": "default_off",
+    "source": {
+      "resourceType": "RecordedAllergyExtendedProbe",
+      "patient_id": "synthetic-probe",
+      "asserted_type": "allergy",
+      "verification_status": "confirmed",
+      "substance": {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "7980",
+        "display": "Penicillin G"
+      }
+    }
+  },
+  "default_on": {
+    "map": "default_on",
+    "source": {
+      "resourceType": "RecordedAllergyExtendedProbe",
+      "patient_id": "synthetic-probe",
+      "asserted_type": "allergy",
+      "verification_status": "confirmed",
+      "substance": {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "7980",
+        "display": "Penicillin G"
+      }
+    }
+  },
+  "extension": {
+    "map": "extension",
+    "source": {
+      "resourceType": "RecordedAllergyExtendedProbe",
+      "patient_id": "synthetic-probe",
+      "asserted_type": "allergy",
+      "clinical_status": "active",
+      "verification_status": "confirmed",
+      "substance": {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "7980",
+        "display": "Penicillin G"
+      },
+      "information_source": "patient_report"
+    }
+  },
+  "trace_present": {
+    "map": "trace",
+    "source": {
+      "resourceType": "RecordedAllergyExtendedProbe",
+      "patient_id": "synthetic-probe",
+      "asserted_type": "allergy",
+      "clinical_status": "active",
+      "verification_status": "confirmed",
+      "substance": {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "7980",
+        "display": "Penicillin G"
+      }
+    }
+  },
+  "trace_absent": {
+    "map": "trace",
+    "source": {
+      "resourceType": "RecordedAllergyExtendedProbe",
+      "patient_id": "synthetic-probe",
+      "asserted_type": "allergy",
+      "verification_status": "confirmed",
+      "substance": {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "7980",
+        "display": "Penicillin G"
+      }
+    }
+  },
+  "concept_mapped": {
+    "map": "concept",
+    "source": {
+      "resourceType": "RecordedAllergyExtendedProbe",
+      "patient_id": "synthetic-probe",
+      "asserted_type": "allergy",
+      "clinical_status": "active",
+      "verification_status": "confirmed",
+      "substance": {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "7980",
+        "display": "Penicillin G"
+      },
+      "local_classification": {
+        "system": "https://natosit-dev.github.io/medilacra_dali/fhir/CodeSystem/ProbeClass",
+        "code": "local-allergy"
+      }
+    }
+  },
+  "concept_unmapped": {
+    "map": "concept",
+    "source": {
+      "resourceType": "RecordedAllergyExtendedProbe",
+      "patient_id": "synthetic-probe",
+      "asserted_type": "allergy",
+      "clinical_status": "active",
+      "verification_status": "confirmed",
+      "substance": {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "7980",
+        "display": "Penicillin G"
+      },
+      "local_classification": {
+        "system": "https://natosit-dev.github.io/medilacra_dali/fhir/CodeSystem/ProbeClass",
+        "code": "unmapped"
+      }
+    }
+  },
+  "reference_patient": {
+    "map": "patient",
+    "source": {
+      "resourceType": "RecordedAllergyExtendedProbe",
+      "patient_id": "synthetic-probe",
+      "asserted_type": "allergy",
+      "clinical_status": "active",
+      "verification_status": "confirmed",
+      "substance": {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "7980",
+        "display": "Penicillin G"
+      }
+    }
+  },
+  "reference_allergy": {
+    "map": "default_off",
+    "source": {
+      "resourceType": "RecordedAllergyExtendedProbe",
+      "patient_id": "synthetic-probe",
+      "asserted_type": "allergy",
+      "clinical_status": "active",
+      "verification_status": "confirmed",
+      "substance": {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "7980",
+        "display": "Penicillin G"
+      }
+    }
+  },
+  "time_winter": {
+    "map": "time",
+    "source": {
+      "resourceType": "RecordedAllergyExtendedProbe",
+      "patient_id": "synthetic-probe",
+      "asserted_type": "allergy",
+      "clinical_status": "active",
+      "verification_status": "confirmed",
+      "substance": {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "7980",
+        "display": "Penicillin G"
+      },
+      "onset_at": "2026-01-15T15:00:00Z"
+    }
+  },
+  "time_summer": {
+    "map": "time",
+    "source": {
+      "resourceType": "RecordedAllergyExtendedProbe",
+      "patient_id": "synthetic-probe",
+      "asserted_type": "allergy",
+      "clinical_status": "active",
+      "verification_status": "confirmed",
+      "substance": {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "7980",
+        "display": "Penicillin G"
+      },
+      "onset_at": "2026-07-15T14:00:00Z"
+    }
+  },
+  "time_ambiguous": {
+    "map": "time",
+    "source": {
+      "resourceType": "RecordedAllergyExtendedProbe",
+      "patient_id": "synthetic-probe",
+      "asserted_type": "allergy",
+      "clinical_status": "active",
+      "verification_status": "confirmed",
+      "substance": {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "7980",
+        "display": "Penicillin G"
+      },
+      "onset_at": "2026-11-01T01:30:00"
+    }
+  },
+  "time_nonexistent": {
+    "map": "time",
+    "source": {
+      "resourceType": "RecordedAllergyExtendedProbe",
+      "patient_id": "synthetic-probe",
+      "asserted_type": "allergy",
+      "clinical_status": "active",
+      "verification_status": "confirmed",
+      "substance": {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "7980",
+        "display": "Penicillin G"
+      },
+      "onset_at": "2026-03-08T02:30:00"
+    }
+  }
+}
