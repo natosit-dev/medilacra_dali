@@ -25,6 +25,9 @@ jobs:
       - name: Extended mapping probes
         if: success()
         run: python experiments/structuremap_feasibility/extended_probe.py --out extended-evidence
+      - name: Source state and formal extension probes
+        if: success()
+        run: python experiments/structuremap_feasibility/source_state_probe.py --out state-evidence
       - name: Capture server log
         if: always()
         run: |
@@ -40,3 +43,4 @@ jobs:
             probe-environment/
             probe-evidence/
             extended-evidence/
+            state-evidence/
