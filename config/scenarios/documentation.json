@@ -236,6 +236,48 @@
           "information_source": "provider_documentation"
         }
       ]
+    },
+    {
+  "id": "R09",
+  "fixture": "R09",
+  "allergies": [
+    {
+      "allergen_id": "ALG-001",
+      "criticality": "low",
+      "verification_status": "confirmed",
+      "clinical_status": "active"
     }
+  ],
+  "conditions": [
+    {
+      "visit": 1,
+      "code": "Z88.0",
+      "clinical_status": "active",
+      "verification_status": "confirmed",
+      "information_source": "provider_documentation"
+    }
+  ]
+},
+{
+  "id": "R10",
+  "fixture": "R10",
+  "allergies": [
+    {
+      "allergen_id": "ALG-001",
+      "criticality": "unable-to-assess",
+      "verification_status": "unconfirmed",
+      "clinical_status": "active"
+    }
+  ],
+  "conditions": [
+    {
+      "visit": 0,
+      "code": "Z88.0",
+      "clinical_status": "active",
+      "verification_status": "confirmed",
+      "information_source": "provider_documentation"
+    }
+  ]
+}
   ]
 }

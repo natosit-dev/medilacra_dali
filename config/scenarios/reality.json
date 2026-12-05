@@ -171,6 +171,56 @@
           "severity": "moderate"
         }
       ]
+    },
+  {
+  "id": "R09",
+  "name": "Exposure without reaction only before allergy onset",
+  "susceptibilities": [
+    {
+      "allergen_id": "ALG-001",
+      "onset_at": "2024-06-01 00:00:00"
     }
+  ],
+  "visits": [
+    {
+      "date": "2023-01-10",
+      "medication_id": "MED-001",
+      "outcome": "no_reaction"
+    },
+    {
+      "date": "2024-07-10",
+      "medication_id": "MED-001",
+      "outcome": "allergic_reaction",
+      "manifestation": "RXN-001",
+      "severity": "moderate"
+    }
+  ]
+},
+  {
+  "id": "R10",
+  "name": "Allergic reactions on both exposures",
+  "susceptibilities": [
+    {
+      "allergen_id": "ALG-001",
+      "onset_at": "2024-06-01 00:00:00"
+    }
+  ],
+  "visits": [
+    {
+      "date": "2024-07-10",
+      "medication_id": "MED-001",
+      "outcome": "allergic_reaction",
+      "manifestation": "RXN-001",
+      "severity": "moderate"
+    },
+    {
+      "date": "2025-08-10",
+      "medication_id": "MED-001",
+      "outcome": "allergic_reaction",
+      "manifestation": "RXN-001",
+      "severity": "moderate"
+    }
+  ]
+}
   ]
 }

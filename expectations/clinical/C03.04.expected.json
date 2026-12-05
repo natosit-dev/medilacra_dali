@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "scenario_id": "C03.04",
+  "assertions": [
+    {
+      "layer": "reality",
+      "entity": "patient_allergies",
+      "selector": {},
+      "assertion": "record_count",
+      "expected": 1
+    },
+    {
+      "layer": "reality",
+      "entity": "medication_orders",
+      "selector": {},
+      "assertion": "record_count",
+      "expected": 2
+    },
+    {
+      "layer": "reality",
+      "entity": "medication_administrations",
+      "selector": {},
+      "assertion": "record_count",
+      "expected": 2
+    },
+    {
+      "layer": "reality",
+      "entity": "allergic_reactions",
+      "selector": {},
+      "assertion": "record_count",
+      "expected": 2
+    },
+    {
+      "layer": "reality",
+      "entity": "medication_outcomes",
+      "selector": {},
+      "assertion": "record_count",
+      "expected": 2
+    },
+    {
+      "layer": "clinical",
+      "entity": "recorded_allergies",
+      "selector": {},
+      "assertion": "record_count",
+      "expected": 1
+    },
+    {
+      "layer": "clinical",
+      "entity": "recorded_orders",
+      "selector": {},
+      "assertion": "record_count",
+      "expected": 2
+    },
+    {
+      "layer": "clinical",
+      "entity": "recorded_administrations",
+      "selector": {},
+      "assertion": "record_count",
+      "expected": 2
+    },
+    {
+      "layer": "clinical",
+      "entity": "recorded_reactions",
+      "selector": {},
+      "assertion": "record_count",
+      "expected": 2
+    },
+    {
+      "layer": "clinical",
+      "entity": "recorded_outcomes",
+      "selector": {},
+      "assertion": "record_count",
+      "expected": 2
+    },
+    {
+      "layer": "clinical",
+      "entity": "clinical_notes",
+      "selector": {},
+      "assertion": "record_count",
+      "expected": 2
+    },
+    {
+      "layer": "clinical",
+      "entity": "recorded_conditions",
+      "selector": {},
+      "assertion": "record_count",
+      "expected": 1
+    },
+    {
+      "layer": "clinical",
+      "entity": "recorded_allergies",
+      "selector": {},
+      "assertion": "unchanged"
+    },
+    {
+      "layer": "clinical",
+      "entity": "recorded_orders",
+      "selector": {},
+      "assertion": "unchanged"
+    },
+    {
+      "layer": "clinical",
+      "entity": "recorded_administrations",
+      "selector": {},
+      "assertion": "unchanged"
+    },
+    {
+      "layer": "clinical",
+      "entity": "recorded_reactions",
+      "selector": {},
+      "assertion": "unchanged"
+    },
+    {
+      "layer": "clinical",
+      "entity": "recorded_outcomes",
+      "selector": {},
+      "assertion": "unchanged"
+    },
+    {
+      "layer": "clinical",
+      "entity": "clinical_notes",
+      "selector": {},
+      "assertion": "unchanged"
+    },
+    {
+      "layer": "clinical",
+      "entity": "recorded_conditions",
+      "selector": {},
+      "assertion": "unchanged"
+    },
+    {
+      "layer": "clinical",
+      "entity": "recorded_allergies",
+      "selector": {},
+      "assertion": "field_equals",
+      "field": "clinical_status",
+      "expected": "active"
+    },
+    {
+      "layer": "clinical",
+      "entity": "recorded_outcomes",
+      "selector": {
+        "outcome_type": "no_reaction"
+      },
+      "assertion": "record_count",
+      "expected": 0
+    },
+    {
+     "layer": "clinical",
+     "entity": "recorded_outcomes",
+     "selector": {
+     "outcome_type": "allergic_reaction"
+      },
+     "assertion": "record_count",
+     "expected": 2
+   }
+  ]
+}

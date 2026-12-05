@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "case_id": "C03.04",
+  "description": "Allergic reactions on both exposures",
+  "default_attachment": "include",
+  "operations": []
+}
