@@ -1,10 +1,13 @@
 """Portable immutable execution JSON and checksum-verified research archive."""
 import io
+import base64
 import zipfile
 import hashlib
 from pathlib import Path
 from uuid import UUID
-from .registry import canonical, digest, parse_json, write_immutable, read_json
+from .registry import canonical, digest, parse_json, write_immutable, read_json, identify
+from .configuration import validate_config
+from .evidence import project, correspondence
 
 MAX_PACKAGE=128*1024*1024
 
@@ -14,6 +17,36 @@ def check_record(record):
     eid=record.get("execution_id")
     if not isinstance(eid,str) or str(UUID(eid))!=eid:
         raise ValueError("Invalid execution ID")
+    artifacts=record["artifacts"]
+    if not artifacts or record["artifact_refs"]!=[identify(a) for a in artifacts]:
+        raise ValueError("Artifact identities disagree")
+    validate_config(record["configuration"],artifacts[-1])
+    projected,ops=project(record["source"],record["configuration"])
+    if projected!=record["projection"]:
+        raise ValueError("Projection differs from recorded source/configuration")
+    expected=ops+(correspondence(record["source"],record["target"],record["correspondence_pairs"]) if record["target"] is not None else [])
+    if record["operation_records"]!=expected:
+        raise ValueError("Operation evidence differs")
+    if "execution_fingerprint" in record:
+        effective=[{k:v for k,v in a.items() if k!="meta"} for a in record["effective_artifacts"]]
+        expected_fingerprint=digest({"source":record["source"],"projection":projected,"configuration":record["configuration"],
+            "artifacts":record["artifact_refs"],"effective_artifacts":effective,"engine":record["engine"],
+            "correspondence_pairs":record["correspondence_pairs"]})
+        if record["execution_fingerprint"]!=expected_fingerprint:
+            raise ValueError("Execution fingerprint mismatch")
+    for op in record["http_operations"]:
+        body=base64.b64decode(op["response_b64"],validate=True)
+        if hashlib.sha256(body).hexdigest()!=op["response_sha256"]:
+            raise ValueError("HTTP response checksum mismatch")
+        request=op["request"]
+        if op["request_sha256"]!=(digest(request) if request is not None else None):
+            raise ValueError("HTTP request checksum mismatch")
+        try:
+            decoded=parse_json(body)
+        except (ValueError,UnicodeError):
+            decoded=None
+        if decoded!=op["payload"]:
+            raise ValueError("HTTP parsed response mismatch")
     return eid
 
 class ExecutionStore:
@@ -43,7 +76,8 @@ def export_package(record):
     buffer=io.BytesIO()
     with zipfile.ZipFile(buffer,"w",zipfile.ZIP_DEFLATED) as z:
         for name,raw in {**content,"manifest.json":canonical(manifest)}.items():
-            z.writestr(name,raw)
+            info=zipfile.ZipInfo(name,date_time=(1980,1,1,0,0,0))
+            z.writestr(info,raw,compress_type=zipfile.ZIP_DEFLATED)
     return buffer.getvalue()
 
 def inspect_package(raw):

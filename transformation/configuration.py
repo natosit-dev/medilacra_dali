@@ -32,8 +32,8 @@ def validate_config(config, mapping):
         raise ValueError("D.1 supports unique top-level preservation fields only")
     return digest(config)
 
-def make_config(mapping, configuration_id="local", version="1", preservation_paths=()):
-    return {"schema_version":1,"configuration_id":configuration_id,"version":version,
+def make_config(mapping, configuration_id=None, version="1", preservation_paths=()):
+    return {"schema_version":1,"configuration_id":configuration_id or "local-"+identify(mapping)["sha256"][:12],"version":version,
             "target_fhir_version":"4.0.1","mapping_sha256":identify(mapping)["sha256"],
             "defaults":map_defaults(mapping),"preservation_paths":list(preservation_paths)}
 

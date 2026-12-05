@@ -22,6 +22,16 @@ def execute(engine, mapping, dependencies, source, config, pairs=()):
     for structure in mapping.get("structure",[]):
         if structure["url"] not in urls and not structure["url"].startswith("http://hl7.org/fhir/StructureDefinition/"):
             raise ValueError("Missing declared mapping structure: "+structure["url"])
+    def check_rules(rules):
+        for rule in rules:
+            for target in rule.get("target",[]):
+                if target.get("transform")=="translate":
+                    params=target.get("parameter",[])
+                    if len(params)<2 or params[1].get("valueString") not in urls:
+                        raise ValueError("Translate requires an explicit registered ConceptMap dependency")
+            check_rules(rule.get("rule",[]))
+    for group in mapping.get("group",[]):
+        check_rules(group.get("rule",[]))
     if config["preservation_paths"]:
         source_urls={s["url"] for s in mapping.get("structure",[]) if s.get("mode")=="source"}
         models=[a for a in dependencies if a.get("url") in source_urls]
