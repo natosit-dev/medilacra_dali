@@ -33,7 +33,7 @@ def test_saved_scenario_lookup_and_empty_catalog(tmp_path):
 def test_scenario_first_navigation(tmp_path, monkeypatch):
     from streamlit.testing.v1 import AppTest
     db = tmp_path / "navigation.duckdb"
-    run("C03.01", db)
+    run("C03", db)
     target = run("C06.09", db)
     monkeypatch.setenv("MEDILACRA_DB_PATH", str(db))
     app = AppTest.from_file(str(ROOT / "medi_lacra_app.py"), default_timeout=30).run()

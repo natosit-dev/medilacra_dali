@@ -43,14 +43,14 @@
       "expected_contents": "expectations/clinical/C02.01.expected.json"
     },
     {
-      "id": "C03.01",
+      "id": "C03",
       "family": "C03",
       "title": "Subsequent exposure without reaction",
       "reality_fixture": "R03",
       "documentation_profile": "R03",
-      "attachment_config": "config/attachment/clinical/C03.01.json",
+      "attachment_config": "config/attachment/clinical/C03.json",
       "builder": null,
-      "expected_contents": "expectations/clinical/C03.01.expected.json"
+      "expected_contents": "expectations/clinical/C03.expected.json"
     },
     {
       "id": "C03.02",
