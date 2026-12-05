@@ -1,0 +1,300 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "RecordedAllergyExtendedProbe",
+  "url": "https://natosit-dev.github.io/medilacra_dali/fhir/StructureDefinition/RecordedAllergyExtendedProbe",
+  "version": "0.2.0",
+  "name": "RecordedAllergyExtendedProbe",
+  "status": "draft",
+  "fhirVersion": "4.0.1",
+  "kind": "logical",
+  "abstract": false,
+  "type": "RecordedAllergyExtendedProbe",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Element",
+  "derivation": "specialization",
+  "snapshot": {
+    "element": [
+      {
+        "id": "RecordedAllergyExtendedProbe",
+        "path": "RecordedAllergyExtendedProbe",
+        "short": "Bounded DALI allergy probe",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "RecordedAllergyExtendedProbe.patient_id",
+        "path": "RecordedAllergyExtendedProbe.patient_id",
+        "short": "patient_id",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyExtendedProbe.asserted_type",
+        "path": "RecordedAllergyExtendedProbe.asserted_type",
+        "short": "asserted_type",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyExtendedProbe.clinical_status",
+        "path": "RecordedAllergyExtendedProbe.clinical_status",
+        "short": "clinical_status",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyExtendedProbe.verification_status",
+        "path": "RecordedAllergyExtendedProbe.verification_status",
+        "short": "verification_status",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyExtendedProbe.substance",
+        "path": "RecordedAllergyExtendedProbe.substance",
+        "short": "substance",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyExtendedProbe.reaction_details",
+        "path": "RecordedAllergyExtendedProbe.reaction_details",
+        "short": "reaction_details",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyExtendedProbe.reaction_details.manifestation",
+        "path": "RecordedAllergyExtendedProbe.reaction_details.manifestation",
+        "short": "reaction_details.manifestation",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyExtendedProbe.reaction_details.severity",
+        "path": "RecordedAllergyExtendedProbe.reaction_details.severity",
+        "short": "reaction_details.severity",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyExtendedProbe.information_source",
+        "path": "RecordedAllergyExtendedProbe.information_source",
+        "short": "information_source",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyExtendedProbe.onset_at",
+        "path": "RecordedAllergyExtendedProbe.onset_at",
+        "short": "onset_at",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyExtendedProbe.local_classification",
+        "path": "RecordedAllergyExtendedProbe.local_classification",
+        "short": "local_classification",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      }
+    ]
+  },
+  "differential": {
+    "element": [
+      {
+        "id": "RecordedAllergyExtendedProbe",
+        "path": "RecordedAllergyExtendedProbe",
+        "short": "Bounded DALI allergy probe",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "RecordedAllergyExtendedProbe.patient_id",
+        "path": "RecordedAllergyExtendedProbe.patient_id",
+        "short": "patient_id",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyExtendedProbe.asserted_type",
+        "path": "RecordedAllergyExtendedProbe.asserted_type",
+        "short": "asserted_type",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyExtendedProbe.clinical_status",
+        "path": "RecordedAllergyExtendedProbe.clinical_status",
+        "short": "clinical_status",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyExtendedProbe.verification_status",
+        "path": "RecordedAllergyExtendedProbe.verification_status",
+        "short": "verification_status",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyExtendedProbe.substance",
+        "path": "RecordedAllergyExtendedProbe.substance",
+        "short": "substance",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyExtendedProbe.reaction_details",
+        "path": "RecordedAllergyExtendedProbe.reaction_details",
+        "short": "reaction_details",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyExtendedProbe.reaction_details.manifestation",
+        "path": "RecordedAllergyExtendedProbe.reaction_details.manifestation",
+        "short": "reaction_details.manifestation",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyExtendedProbe.reaction_details.severity",
+        "path": "RecordedAllergyExtendedProbe.reaction_details.severity",
+        "short": "reaction_details.severity",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyExtendedProbe.information_source",
+        "path": "RecordedAllergyExtendedProbe.information_source",
+        "short": "information_source",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyExtendedProbe.onset_at",
+        "path": "RecordedAllergyExtendedProbe.onset_at",
+        "short": "onset_at",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyExtendedProbe.local_classification",
+        "path": "RecordedAllergyExtendedProbe.local_classification",
+        "short": "local_classification",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      }
+    ]
+  }
+}
