@@ -1,0 +1,53 @@
+name: Transformation framework
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'transformation/**'
+      - 'dali_fhir/**'
+      - 'fhir/**'
+      - 'infrastructure/compose.matchbox.yml'
+      - 'tests/test_transformation_*.py'
+      - '.github/workflows/transformation-framework.yml'
+      - 'config/transformation/**'
+      - 'medi_lacra_app.py'
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.18'
+      - run: python -m pip install -r requirements-ui.txt -c constraints.txt
+      - name: Unit and workbench contracts
+        run: python -m pytest -xq tests/test_transformation_framework.py
+      - name: Start pinned engine
+        run: |
+          mkdir -p d1-evidence
+          docker compose -p dali-transform -f infrastructure/compose.matchbox.yml up -d
+          docker compose -p dali-transform -f infrastructure/compose.matchbox.yml images > d1-evidence/images.txt
+          for i in $(seq 1 60); do
+            if curl -fsS --max-time 10 http://127.0.0.1:8080/matchboxv3/fhir/metadata > d1-evidence/metadata.json; then exit 0; fi
+            sleep 5
+          done
+          exit 1
+      - name: Live vertical slice
+        run: DALI_MATCHBOX_LIVE=1 python -m pytest -xq -s tests/test_transformation_live.py --basetemp=d1-evidence/pytest
+      - name: Capture engine logs
+        if: always()
+        run: |
+          mkdir -p d1-evidence
+          docker compose -p dali-transform -f infrastructure/compose.matchbox.yml logs --no-color > d1-evidence/engine.log 2>&1 || true
+          docker compose -p dali-transform -f infrastructure/compose.matchbox.yml ps > d1-evidence/containers.txt || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d1-transformation-evidence
+          path: d1-evidence/
+      - name: Stop disposable engine
+        if: always()
+        run: docker compose -p dali-transform -f infrastructure/compose.matchbox.yml down -v

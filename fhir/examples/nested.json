@@ -1,0 +1,30 @@
+{
+  "resourceType": "RecordedAllergyExtendedProbe",
+  "patient_id": "synthetic-probe",
+  "asserted_type": "allergy",
+  "clinical_status": "active",
+  "verification_status": "confirmed",
+  "substance": {
+    "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+    "code": "7980",
+    "display": "Penicillin G"
+  },
+  "reaction_details": [
+    {
+      "manifestation": {
+        "system": "http://snomed.info/sct",
+        "code": "126485001",
+        "display": "Urticaria"
+      },
+      "severity": "mild"
+    },
+    {
+      "manifestation": {
+        "system": "http://snomed.info/sct",
+        "code": "41291007",
+        "display": "Angioedema"
+      },
+      "severity": "severe"
+    }
+  ]
+}

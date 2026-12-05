@@ -5,6 +5,7 @@ import logging
 import streamlit as st
 
 from utils.db import get_db_path
+from dali_fhir.workspace import transformation_page
 from utilities_workspace import utilities_page, reconcile_utility_database
 from reality_workbench import reality_page, sidebar_summary
 from documentation.experiment_workspace import experiment_page, sidebar_experiment
@@ -18,7 +19,7 @@ st.caption("Drug Allergy Labeling Investigations · synthetic reality and experi
 
 with st.sidebar:
     st.header("Workbench")
-    category = st.radio("Category", ["Reality", "Clinical Workflow", "Experiments", "Utilities"],
+    category = st.radio("Category", ["Reality", "Clinical Workflow", "Experiments", "Transformation", "Utilities"],
                         key="category")
     db = st.text_input("DuckDB path", get_db_path())
     st.caption("Local synthetic data. No patient data from clinical systems.")
@@ -35,6 +36,8 @@ try:
             clinical_page(db)
         elif category == "Experiments":
             experiment_page(db)
+        elif category == "Transformation":
+            transformation_page(db)
         else:
             utilities_page(db)
         with st.sidebar:

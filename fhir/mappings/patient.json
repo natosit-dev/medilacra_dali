@@ -1,0 +1,63 @@
+{
+  "resourceType": "StructureMap",
+  "id": "ProbePatient",
+  "url": "https://natosit-dev.github.io/medilacra_dali/fhir/StructureMap/ProbePatient",
+  "version": "0.2.0",
+  "name": "ProbePatient",
+  "status": "draft",
+  "structure": [
+    {
+      "url": "https://natosit-dev.github.io/medilacra_dali/fhir/StructureDefinition/RecordedAllergyExtendedProbe",
+      "mode": "source",
+      "alias": "RecordedAllergyExtendedProbe"
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/Patient",
+      "mode": "target",
+      "alias": "Patient"
+    }
+  ],
+  "group": [
+    {
+      "name": "main",
+      "typeMode": "none",
+      "input": [
+        {
+          "name": "src",
+          "type": "RecordedAllergyExtendedProbe",
+          "mode": "source"
+        },
+        {
+          "name": "tgt",
+          "type": "Patient",
+          "mode": "target"
+        }
+      ],
+      "rule": [
+        {
+          "name": "patientId",
+          "source": [
+            {
+              "context": "src",
+              "element": "patient_id",
+              "variable": "v"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "id",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "v"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "resourceType": "ConceptMap",
+  "id": "ProbeAllergyClass",
+  "url": "https://natosit-dev.github.io/medilacra_dali/fhir/ConceptMap/ProbeAllergyClass",
+  "version": "0.2.0",
+  "name": "ProbeAllergyClass",
+  "status": "draft",
+  "group": [
+    {
+      "source": "https://natosit-dev.github.io/medilacra_dali/fhir/CodeSystem/ProbeClass",
+      "target": "http://hl7.org/fhir/allergy-intolerance-type",
+      "element": [
+        {
+          "code": "local-allergy",
+          "target": [
+            {
+              "code": "allergy",
+              "equivalence": "equivalent"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

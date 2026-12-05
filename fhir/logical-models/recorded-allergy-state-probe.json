@@ -1,0 +1,396 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "RecordedAllergyStateProbe",
+  "url": "https://natosit-dev.github.io/medilacra_dali/fhir/StructureDefinition/RecordedAllergyStateProbe",
+  "version": "0.3.0",
+  "name": "RecordedAllergyStateProbe",
+  "status": "draft",
+  "fhirVersion": "4.0.1",
+  "kind": "logical",
+  "abstract": false,
+  "type": "RecordedAllergyStateProbe",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Element",
+  "derivation": "specialization",
+  "snapshot": {
+    "element": [
+      {
+        "id": "RecordedAllergyStateProbe",
+        "path": "RecordedAllergyStateProbe",
+        "short": "Bounded DALI allergy probe",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "RecordedAllergyStateProbe.patient_id",
+        "path": "RecordedAllergyStateProbe.patient_id",
+        "short": "patient_id",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyStateProbe.asserted_type",
+        "path": "RecordedAllergyStateProbe.asserted_type",
+        "short": "asserted_type",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyStateProbe.clinical_status",
+        "path": "RecordedAllergyStateProbe.clinical_status",
+        "short": "clinical_status",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyStateProbe.verification_status",
+        "path": "RecordedAllergyStateProbe.verification_status",
+        "short": "verification_status",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyStateProbe.substance",
+        "path": "RecordedAllergyStateProbe.substance",
+        "short": "substance",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyStateProbe.reaction_details",
+        "path": "RecordedAllergyStateProbe.reaction_details",
+        "short": "reaction_details",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyStateProbe.reaction_details.manifestation",
+        "path": "RecordedAllergyStateProbe.reaction_details.manifestation",
+        "short": "reaction_details.manifestation",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyStateProbe.reaction_details.severity",
+        "path": "RecordedAllergyStateProbe.reaction_details.severity",
+        "short": "reaction_details.severity",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyStateProbe.information_source",
+        "path": "RecordedAllergyStateProbe.information_source",
+        "short": "information_source",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyStateProbe.onset_at",
+        "path": "RecordedAllergyStateProbe.onset_at",
+        "short": "onset_at",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyStateProbe.local_classification",
+        "path": "RecordedAllergyStateProbe.local_classification",
+        "short": "local_classification",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyStateProbe.preservation",
+        "path": "RecordedAllergyStateProbe.preservation",
+        "short": "preservation",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyStateProbe.preservation.path",
+        "path": "RecordedAllergyStateProbe.preservation.path",
+        "short": "preservation.path",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyStateProbe.preservation.state",
+        "path": "RecordedAllergyStateProbe.preservation.state",
+        "short": "preservation.state",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyStateProbe.preservation.value_json",
+        "path": "RecordedAllergyStateProbe.preservation.value_json",
+        "short": "preservation.value_json",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "differential": {
+    "element": [
+      {
+        "id": "RecordedAllergyStateProbe",
+        "path": "RecordedAllergyStateProbe",
+        "short": "Bounded DALI allergy probe",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "RecordedAllergyStateProbe.patient_id",
+        "path": "RecordedAllergyStateProbe.patient_id",
+        "short": "patient_id",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyStateProbe.asserted_type",
+        "path": "RecordedAllergyStateProbe.asserted_type",
+        "short": "asserted_type",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyStateProbe.clinical_status",
+        "path": "RecordedAllergyStateProbe.clinical_status",
+        "short": "clinical_status",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyStateProbe.verification_status",
+        "path": "RecordedAllergyStateProbe.verification_status",
+        "short": "verification_status",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyStateProbe.substance",
+        "path": "RecordedAllergyStateProbe.substance",
+        "short": "substance",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyStateProbe.reaction_details",
+        "path": "RecordedAllergyStateProbe.reaction_details",
+        "short": "reaction_details",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyStateProbe.reaction_details.manifestation",
+        "path": "RecordedAllergyStateProbe.reaction_details.manifestation",
+        "short": "reaction_details.manifestation",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyStateProbe.reaction_details.severity",
+        "path": "RecordedAllergyStateProbe.reaction_details.severity",
+        "short": "reaction_details.severity",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyStateProbe.information_source",
+        "path": "RecordedAllergyStateProbe.information_source",
+        "short": "information_source",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyStateProbe.onset_at",
+        "path": "RecordedAllergyStateProbe.onset_at",
+        "short": "onset_at",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyStateProbe.local_classification",
+        "path": "RecordedAllergyStateProbe.local_classification",
+        "short": "local_classification",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyStateProbe.preservation",
+        "path": "RecordedAllergyStateProbe.preservation",
+        "short": "preservation",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyStateProbe.preservation.path",
+        "path": "RecordedAllergyStateProbe.preservation.path",
+        "short": "preservation.path",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyStateProbe.preservation.state",
+        "path": "RecordedAllergyStateProbe.preservation.state",
+        "short": "preservation.state",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyStateProbe.preservation.value_json",
+        "path": "RecordedAllergyStateProbe.preservation.value_json",
+        "short": "preservation.value_json",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

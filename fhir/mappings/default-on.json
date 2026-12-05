@@ -1,0 +1,189 @@
+{
+  "resourceType": "StructureMap",
+  "id": "ProbeDefaultOn",
+  "url": "https://natosit-dev.github.io/medilacra_dali/fhir/StructureMap/ProbeDefaultOn",
+  "version": "0.2.0",
+  "name": "ProbeDefaultOn",
+  "status": "draft",
+  "structure": [
+    {
+      "url": "https://natosit-dev.github.io/medilacra_dali/fhir/StructureDefinition/RecordedAllergyExtendedProbe",
+      "mode": "source",
+      "alias": "RecordedAllergyExtendedProbe"
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/AllergyIntolerance",
+      "mode": "target",
+      "alias": "AllergyIntolerance"
+    }
+  ],
+  "group": [
+    {
+      "name": "main",
+      "typeMode": "none",
+      "input": [
+        {
+          "name": "src",
+          "type": "RecordedAllergyExtendedProbe",
+          "mode": "source"
+        },
+        {
+          "name": "tgt",
+          "type": "AllergyIntolerance",
+          "mode": "target"
+        }
+      ],
+      "rule": [
+        {
+          "name": "patient",
+          "source": [
+            {
+              "context": "src",
+              "element": "patient_id",
+              "variable": "v"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "patient",
+              "transform": "create",
+              "parameter": [
+                {
+                  "valueString": "Reference"
+                }
+              ],
+              "variable": "ref"
+            },
+            {
+              "context": "ref",
+              "contextType": "variable",
+              "element": "reference",
+              "transform": "append",
+              "parameter": [
+                {
+                  "valueString": "Patient/"
+                },
+                {
+                  "valueId": "v"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "type",
+          "source": [
+            {
+              "context": "src",
+              "element": "asserted_type",
+              "variable": "v"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "type",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "v"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "clinicalStatus",
+          "source": [
+            {
+              "context": "src",
+              "element": "clinical_status",
+              "variable": "v",
+              "defaultValueCode": "active"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "clinicalStatus",
+              "transform": "cc",
+              "parameter": [
+                {
+                  "valueString": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical"
+                },
+                {
+                  "valueId": "v"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "verificationStatus",
+          "source": [
+            {
+              "context": "src",
+              "element": "verification_status",
+              "variable": "v"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "verificationStatus",
+              "transform": "cc",
+              "parameter": [
+                {
+                  "valueString": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification"
+                },
+                {
+                  "valueId": "v"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "substance",
+          "source": [
+            {
+              "context": "src",
+              "element": "substance",
+              "variable": "v"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "code",
+              "transform": "create",
+              "parameter": [
+                {
+                  "valueString": "CodeableConcept"
+                }
+              ],
+              "variable": "concept"
+            },
+            {
+              "context": "concept",
+              "contextType": "variable",
+              "element": "coding",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "v"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

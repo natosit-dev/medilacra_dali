@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "artifacts": {
+    "extended_model": {
+      "path": "fhir/logical-models/recorded-allergy-extended-probe.json",
+      "origin": "experiments/structuremap_feasibility/extended-model.json",
+      "source_revision": "dc57a60597ada8d9e499e1dd240186b6e66e00f1"
+    },
+    "state_model": {
+      "path": "fhir/logical-models/recorded-allergy-state-probe.json",
+      "origin": "experiments/structuremap_feasibility/source-state-model.json",
+      "source_revision": "dc57a60597ada8d9e499e1dd240186b6e66e00f1"
+    },
+    "extension": {
+      "path": "fhir/extensions/unmapped-source-probe.json",
+      "origin": "experiments/structuremap_feasibility/source-state-extension.json",
+      "source_revision": "dc57a60597ada8d9e499e1dd240186b6e66e00f1"
+    },
+    "concept": {
+      "path": "fhir/terminology/probe-allergy-class.json",
+      "origin": "experiments/structuremap_feasibility/conceptmap.json",
+      "source_revision": "dc57a60597ada8d9e499e1dd240186b6e66e00f1"
+    },
+    "state_map": {
+      "path": "fhir/mappings/preserve-source-state.json",
+      "origin": "experiments/structuremap_feasibility/source-state-map.json",
+      "source_revision": "dc57a60597ada8d9e499e1dd240186b6e66e00f1"
+    },
+    "map_nested": {
+      "path": "fhir/mappings/nested.json",
+      "origin": "experiments/structuremap_feasibility/extended-maps.json#nested",
+      "source_revision": "dc57a60597ada8d9e499e1dd240186b6e66e00f1"
+    },
+    "map_extension": {
+      "path": "fhir/mappings/extension.json",
+      "origin": "experiments/structuremap_feasibility/extended-maps.json#extension",
+      "source_revision": "dc57a60597ada8d9e499e1dd240186b6e66e00f1"
+    },
+    "map_default_off": {
+      "path": "fhir/mappings/default-off.json",
+      "origin": "experiments/structuremap_feasibility/extended-maps.json#default_off",
+      "source_revision": "dc57a60597ada8d9e499e1dd240186b6e66e00f1"
+    },
+    "map_default_on": {
+      "path": "fhir/mappings/default-on.json",
+      "origin": "experiments/structuremap_feasibility/extended-maps.json#default_on",
+      "source_revision": "dc57a60597ada8d9e499e1dd240186b6e66e00f1"
+    },
+    "map_trace": {
+      "path": "fhir/mappings/trace.json",
+      "origin": "experiments/structuremap_feasibility/extended-maps.json#trace",
+      "source_revision": "dc57a60597ada8d9e499e1dd240186b6e66e00f1"
+    },
+    "map_time": {
+      "path": "fhir/mappings/time.json",
+      "origin": "experiments/structuremap_feasibility/extended-maps.json#time",
+      "source_revision": "dc57a60597ada8d9e499e1dd240186b6e66e00f1"
+    },
+    "map_concept": {
+      "path": "fhir/mappings/concept.json",
+      "origin": "experiments/structuremap_feasibility/extended-maps.json#concept",
+      "source_revision": "dc57a60597ada8d9e499e1dd240186b6e66e00f1"
+    },
+    "map_patient": {
+      "path": "fhir/mappings/patient.json",
+      "origin": "experiments/structuremap_feasibility/extended-maps.json#patient",
+      "source_revision": "dc57a60597ada8d9e499e1dd240186b6e66e00f1"
+    }
+  },
+  "examples": {
+    "default_off": {
+      "source": "fhir/examples/default_off.json",
+      "origin": "experiments/structuremap_feasibility/extended-cases.json#default_off",
+      "mapping": "map_default_off",
+      "dependencies": [
+        "extended_model"
+      ],
+      "preservation_paths": []
+    },
+    "default_on": {
+      "source": "fhir/examples/default_on.json",
+      "origin": "experiments/structuremap_feasibility/extended-cases.json#default_on",
+      "mapping": "map_default_on",
+      "dependencies": [
+        "extended_model"
+      ],
+      "preservation_paths": []
+    },
+    "nested": {
+      "source": "fhir/examples/nested.json",
+      "origin": "experiments/structuremap_feasibility/extended-cases.json#nested",
+      "mapping": "map_nested",
+      "dependencies": [
+        "extended_model"
+      ],
+      "preservation_paths": []
+    },
+    "nested_missing": {
+      "source": "fhir/examples/nested_missing.json",
+      "origin": "experiments/structuremap_feasibility/extended-cases.json#nested_missing",
+      "mapping": "map_nested",
+      "dependencies": [
+        "extended_model"
+      ],
+      "preservation_paths": []
+    },
+    "concept_mapped": {
+      "source": "fhir/examples/concept_mapped.json",
+      "origin": "experiments/structuremap_feasibility/extended-cases.json#concept_mapped",
+      "mapping": "map_concept",
+      "dependencies": [
+        "extended_model",
+        "concept"
+      ],
+      "preservation_paths": []
+    },
+    "concept_unmapped": {
+      "source": "fhir/examples/concept_unmapped.json",
+      "origin": "experiments/structuremap_feasibility/extended-cases.json#concept_unmapped",
+      "mapping": "map_concept",
+      "dependencies": [
+        "extended_model",
+        "concept"
+      ],
+      "preservation_paths": []
+    },
+    "reference_patient": {
+      "source": "fhir/examples/reference_patient.json",
+      "origin": "experiments/structuremap_feasibility/extended-cases.json#reference_patient",
+      "mapping": "map_patient",
+      "dependencies": [
+        "extended_model"
+      ],
+      "preservation_paths": []
+    },
+    "preserve_absent": {
+      "source": "fhir/examples/preserve_absent.json",
+      "origin": "experiments/structuremap_feasibility/extended-cases.json#nested_absent",
+      "mapping": "state_map",
+      "dependencies": [
+        "extension",
+        "state_model"
+      ],
+      "preservation_paths": [
+        "reaction_details"
+      ]
+    },
+    "preserve_null": {
+      "source": "fhir/examples/preserve_null.json",
+      "origin": "experiments/structuremap_feasibility/extended-cases.json#nested_null",
+      "mapping": "state_map",
+      "dependencies": [
+        "extension",
+        "state_model"
+      ],
+      "preservation_paths": [
+        "reaction_details"
+      ]
+    },
+    "preserve_empty": {
+      "source": "fhir/examples/preserve_empty.json",
+      "origin": "experiments/structuremap_feasibility/extended-cases.json#nested_empty",
+      "mapping": "state_map",
+      "dependencies": [
+        "extension",
+        "state_model"
+      ],
+      "preservation_paths": [
+        "reaction_details"
+      ]
+    },
+    "preserve_status_null": {
+      "source": "fhir/examples/preserve_status_null.json",
+      "origin": "experiments/structuremap_feasibility/extended-cases.json#status_null",
+      "mapping": "state_map",
+      "dependencies": [
+        "extension",
+        "state_model"
+      ],
+      "preservation_paths": [
+        "clinical_status"
+      ]
+    },
+    "preserve_unmapped": {
+      "source": "fhir/examples/preserve_unmapped.json",
+      "origin": "experiments/structuremap_feasibility/extended-cases.json#concept_unmapped",
+      "mapping": "state_map",
+      "dependencies": [
+        "extension",
+        "state_model"
+      ],
+      "preservation_paths": [
+        "local_classification"
+      ]
+    },
+    "preserve_information": {
+      "source": "fhir/examples/preserve_information.json",
+      "origin": "experiments/structuremap_feasibility/extended-cases.json#extension",
+      "mapping": "state_map",
+      "dependencies": [
+        "extension",
+        "state_model"
+      ],
+      "preservation_paths": [
+        "information_source"
+      ]
+    }
+  }
+}
