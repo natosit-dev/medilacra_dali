@@ -1,0 +1,52 @@
+name: Clinical context transformation
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'dali_fhir/**'
+      - 'transformation/**'
+      - 'fhir/**'
+      - 'ref/organizational_context.json'
+      - 'config/transformation/context.json'
+      - 'tests/test_dali_context*.py'
+      - 'infrastructure/compose.matchbox.yml'
+      - '.github/workflows/context-transformation.yml'
+permissions:
+  contents: read
+jobs:
+  context:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.18'
+      - run: python -m pip install -r requirements-ui.txt -c constraints.txt
+      - name: Context contracts
+        run: python -m pytest -xq tests/test_dali_context.py
+      - name: Start pinned engine
+        run: |
+          mkdir -p d2-evidence
+          docker compose -p dali-context -f infrastructure/compose.matchbox.yml up -d
+          docker compose -p dali-context -f infrastructure/compose.matchbox.yml images > d2-evidence/images.txt
+          for i in $(seq 1 60); do
+            if curl -fsS --max-time 10 http://127.0.0.1:8080/matchboxv3/fhir/metadata > d2-evidence/metadata.json; then exit 0; fi
+            sleep 5
+          done
+          exit 1
+      - name: Transform all registered scenario contexts
+        run: DALI_MATCHBOX_LIVE=1 python -m pytest -xq -s tests/test_dali_context_live.py --basetemp=d2-evidence/pytest
+      - name: Capture engine logs
+        if: always()
+        run: |
+          mkdir -p d2-evidence
+          docker compose -p dali-context -f infrastructure/compose.matchbox.yml logs --no-color > d2-evidence/engine.log 2>&1 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d2-context-evidence
+          path: d2-evidence/
+      - name: Stop disposable engine
+        if: always()
+        run: docker compose -p dali-context -f infrastructure/compose.matchbox.yml down -v

@@ -18,8 +18,19 @@ def main():
     a=sub.add_parser("replay"); a.add_argument("execution_id")
     a=sub.add_parser("export"); a.add_argument("execution_id"); a.add_argument("output",type=Path)
     a=sub.add_parser("restore"); a.add_argument("package",type=Path)
+    for command in ("context-project","context-run"):
+        a=sub.add_parser(command); a.add_argument("--db",required=True); a.add_argument("--attachment-id",required=True); a.add_argument("--policy",type=Path); a.add_argument("--out",type=Path)
     args=p.parse_args()
     store=ExecutionStore(args.store)
+    if args.command in ("context-project","context-run"):
+        from .context import from_db
+        from .context_execution import transform_context
+        from transformation.registry import read_json,canonical
+        projection=from_db(args.db,args.attachment_id,read_json(args.policy) if args.policy else None)
+        result=projection if args.command=="context-project" else transform_context(args.store,projection,args.base)
+        if args.out: write_immutable(args.out,canonical(result))
+        print(json.dumps(result,indent=2))
+        return 0 if (not projection["unresolved"] and result.get("passed",True)) else 1
     if args.command=="list":
         registry,refs,examples=seed(args.store)
         result={"artifacts":registry.list(),"examples":list(examples),"executions":[r["execution_id"] for r in store.list()]}

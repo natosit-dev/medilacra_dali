@@ -265,7 +265,7 @@
           "source": [
             {
               "context": "src",
-              "element": "period_start",
+              "element": "period",
               "variable": "v"
             }
           ],
@@ -274,47 +274,10 @@
               "context": "tgt",
               "contextType": "variable",
               "element": "period",
-              "transform": "create",
-              "parameter": [
-                {
-                  "valueString": "Period"
-                }
-              ],
-              "variable": "period"
-            },
-            {
-              "context": "period",
-              "contextType": "variable",
-              "element": "start",
               "transform": "copy",
               "parameter": [
                 {
                   "valueId": "v"
-                }
-              ]
-            }
-          ],
-          "rule": [
-            {
-              "name": "end",
-              "source": [
-                {
-                  "context": "src",
-                  "element": "period_end",
-                  "variable": "v"
-                }
-              ],
-              "target": [
-                {
-                  "context": "period",
-                  "contextType": "variable",
-                  "element": "end",
-                  "transform": "copy",
-                  "parameter": [
-                    {
-                      "valueId": "v"
-                    }
-                  ]
                 }
               ]
             }

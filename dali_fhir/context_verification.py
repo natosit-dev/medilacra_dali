@@ -39,7 +39,7 @@ def verify_context(projection,resources):
         if kind=="Encounter":
             allowed.update(("subject","serviceProvider","location","class","status","period"))
             check(r.get("class")==s.get("encounter_class") and r.get("status")==s.get("status"),key+" class/status")
-            check(r.get("period")=={k:s["period_"+k] for k in ("start","end") if "period_"+k in s},key+" period")
+            check(r.get("period")==s.get("period"),key+" period")
             for field,source,typ in (("subject","patient_reference","Patient"),("serviceProvider","organization_reference","Organization")):
                 ref=r.get(field,{}).get("reference")
                 check(ref==s[source],key+" "+field)

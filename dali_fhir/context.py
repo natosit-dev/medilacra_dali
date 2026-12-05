@@ -62,7 +62,7 @@ def project_context(attachment,context,policy=None,fixture=None):
         raise ValueError("Context input must contain only patient and encounter tables")
     if any(set(p)-set(PATIENT_FIELDS) for p in context["patients"]) or any(set(e)-set(ENCOUNTER_FIELDS) for e in context["encounters"]):
         raise ValueError("Non-allowlisted context field")
-    if fixture.get("schema_version")!=1 or fixture["location"]["managing_organization"]!=fixture["organization"]["identifier"]:
+    if fixture.get("schema_version")!=1 or not fixture.get("fixture_id") or not fixture.get("version") or fixture["location"]["managing_organization"]!=fixture["organization"]["identifier"]:
         raise ValueError("Invalid fixed organization/location fixture")
     index=index_records(attachment,"attachment_run_id")
     validate_references(index)
@@ -74,7 +74,6 @@ def project_context(attachment,context,policy=None,fixture=None):
     missing=[]
     operations=[]
     sources=[]
-    references=[]
     lookup={}
     fixed_scope=fixture["fixture_id"]
     def add(kind,key,values,identity_scope=scope):
@@ -141,8 +140,9 @@ def project_context(attachment,context,policy=None,fixture=None):
         for field,target in (("admit_datetime","period_start"),("discharge_datetime","period_end")):
             if e.get(field):
                 try:
-                    vals[target]=normalize_datetime(e[field],policy["timezone"])
-                    operations.append({"operation":"normalize_datetime","source_key":key,"field":field,"source":e[field],"target":vals[target]})
+                    normalized=normalize_datetime(e[field],policy["timezone"])
+                    vals.setdefault("period",{})[target.removeprefix("period_")]=normalized
+                    operations.append({"operation":"normalize_datetime","source_key":key,"field":field,"source":e[field],"target":normalized})
                 except ValueError as exc:
                     missing.append({"kind":"Encounter","key":key,"reason":str(exc),"field":field})
         # Preserve raw local location separately; fixed fixture not a lookup claim.

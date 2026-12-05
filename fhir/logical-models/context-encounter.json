@@ -117,26 +117,14 @@
         ]
       },
       {
-        "id": "DaliEncounterContext.period_start",
-        "path": "DaliEncounterContext.period_start",
-        "short": "period_start",
+        "id": "DaliEncounterContext.period",
+        "path": "DaliEncounterContext.period",
+        "short": "Normalized encounter interval",
         "min": 0,
         "max": "1",
         "type": [
           {
-            "code": "dateTime"
-          }
-        ]
-      },
-      {
-        "id": "DaliEncounterContext.period_end",
-        "path": "DaliEncounterContext.period_end",
-        "short": "period_end",
-        "min": 0,
-        "max": "1",
-        "type": [
-          {
-            "code": "dateTime"
+            "code": "Period"
           }
         ]
       }
@@ -248,26 +236,14 @@
         ]
       },
       {
-        "id": "DaliEncounterContext.period_start",
-        "path": "DaliEncounterContext.period_start",
-        "short": "period_start",
+        "id": "DaliEncounterContext.period",
+        "path": "DaliEncounterContext.period",
+        "short": "Normalized encounter interval",
         "min": 0,
         "max": "1",
         "type": [
           {
-            "code": "dateTime"
-          }
-        ]
-      },
-      {
-        "id": "DaliEncounterContext.period_end",
-        "path": "DaliEncounterContext.period_end",
-        "short": "period_end",
-        "min": 0,
-        "max": "1",
-        "type": [
-          {
-            "code": "dateTime"
+            "code": "Period"
           }
         ]
       }
