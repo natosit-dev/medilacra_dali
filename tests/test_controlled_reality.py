@@ -18,6 +18,8 @@ from storage_dali import validate_snapshot, persist_snapshot, export_snapshot, c
     ("R06", 1, 1, 1, 1, {"allergic_reaction": 1}),
     ("R07", 0, 1, 1, 0, {"no_reaction": 1}),
     ("R08", 2, 2, 2, 2, {"allergic_reaction": 2}),
+    ("R09", 1, 2, 2, 1, {"no_reaction": 1, "allergic_reaction": 1}),
+    ("R10", 1, 2, 2, 2, {"allergic_reaction": 2}),
 ])
 def test_controlled_fixture_contents(case, allergies, orders, admins, reactions, outcomes):
     data = generate_fixture(case)
@@ -35,10 +37,10 @@ def test_controlled_fixture_contents(case, allergies, orders, admins, reactions,
 
 
 def test_catalog_identity_and_distinct_patient_ids():
-    assert set(fixture_options()) == {f"R{i:02}" for i in range(1, 9)}
+    assert set(fixture_options()) == {f"R{i:02}" for i in range(1, 11)}
     fixtures = [generate_fixture(case) for case in fixture_options()]
-    assert len({x["patients"][0]["patient_id"] for x in fixtures}) == 8
-    assert len({x["generation"]["run_id"] for x in fixtures}) == 8
+    assert len({x["patients"][0]["patient_id"] for x in fixtures}) == 10
+    assert len({x["generation"]["run_id"] for x in fixtures}) == 10
     with pytest.raises(ValueError):
         generate_fixture("unknown")
 

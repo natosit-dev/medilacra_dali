@@ -43,3 +43,15 @@ C.1 — DALI-025 implemented in PR #15, accepted/merged by owner. Independent CI
 C.2 — DALI-026 merged into main in PR #16 at c9611fc. Owner regression 118 passed; independent CI passed; bounded manual acceptance and restore success recorded in PR. C.3 — DALI-027–028 implemented in review; [C.3 ledger](CHECKPOINT-C3.md). Clinical UAT delegated to collaborator, not an engineering regression gate. C.4 pending.
 
 C.3 — DALI-027–028 merged into main in PR #17 at 2ee4867. Independent CI: 155 passed; local and CI corpus: 27 cases / 614 assertions / 54 exports. Owner smoke accepted; representative archive checked. C.4 — DALI-029 implemented in review, see [C.4 ledger](CHECKPOINT-C4.md), [Checkpoint C closeout](CHECKPOINT-C-CLOSEOUT.md) and separate [clinical validation options](NISHA-VALIDATION-OPTIONS.md). C.4 runtime acceptance pending. Clinical validation remains independent of engineering acceptance.
+
+## Clinical contribution expansion — PR #21 (integration pending)
+Nisha (Monisha Shaik) adds R09/R10 and C02.01, C03.02–C03.05 with 118 additional source-content assertions. Preserve the existing C03 identity, configuration and expectations unchanged for now. Proposed expanded target: 32 scenarios / 10 histories / 732 source-content assertions, subject to CI. Retain the accepted Checkpoint C 27-case corpus / 614 assertions at its historical revision; the current-register verifier is intentionally strict and older artifacts must not be silently reinterpreted under the expanded register. D.1 and later development should accommodate the expanded corpus after acceptance without changing the generic transformation contract.
+
+### Deferred roadmap — owner decision 2026-12-05
+- After project completion, revisit scenario naming, grouping and numbering. The current identifiers are a compatibility constraint during active development, not a permanent naming standard. Evaluate versioned registers, stable underlying identity versus display labels, historical aliases/migration and reproduction of earlier exported evidence before renaming.
+- C02.01: distinguish missing reaction classification in that record from classification available elsewhere in the chart.
+- C03.02: explicitly verify that the inactive documentation label does not change underlying susceptibility.
+- C03.03: assert that the earlier no-reaction observation period precedes susceptibility onset, not just the later reaction.
+- C03.04: verify distinct reaction-to-administration attribution for both exposures.
+- C03.05: verify that the no-reaction outcome references the particular administration whose medication field is absent, rather than merely a valid administration.
+These are deferred improvements, not acceptance requirements for the initial contribution. Do not change the contributor's clinical configurations or expectation contracts in this integration.

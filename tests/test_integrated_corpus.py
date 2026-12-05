@@ -22,7 +22,7 @@ def test_register_document_matches_source():
 def test_saved_scenario_lookup_and_empty_catalog(tmp_path):
     db = tmp_path / "catalog.duckdb"
     found, issues = saved_scenarios(db)
-    assert len(found) == 27 and not any(found.values()) and not issues
+    assert len(found) == 32 and not any(found.values()) and not issues
     receipt = run("C06.09", db)
     found, issues = saved_scenarios(db)
     assert not issues and sum(map(len, found.values())) == 1
@@ -40,7 +40,7 @@ def test_scenario_first_navigation(tmp_path, monkeypatch):
     app.radio(key="category").set_value("Experiments").run()
     app.radio(key="experiment_view").set_value("Scenarios").run()
     select = next(w for w in app.selectbox if w.label == "Clinical scenario")
-    assert len(select.options) == 27
+    assert len(select.options) == 32
     select.set_value("C06.09").run()
     next(w for w in app.button if w.label == "Verify saved scenario").click().run()
     assert not app.exception and not app.error

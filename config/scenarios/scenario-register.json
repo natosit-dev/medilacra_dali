@@ -33,6 +33,16 @@
       "expected_contents": "expectations/clinical/C02.expected.json"
     },
     {
+      "id": "C02.01",
+      "family": "C02",
+      "title": "Allergy label with reaction classification unavailable",
+      "reality_fixture": "R01",
+      "documentation_profile": "R01",
+      "attachment_config": "config/attachment/clinical/C02.01.json",
+      "builder": null,
+      "expected_contents": "expectations/clinical/C02.01.expected.json"
+    },
+    {
       "id": "C03",
       "family": "C03",
       "title": "Subsequent exposure without reaction",
@@ -41,6 +51,46 @@
       "attachment_config": "config/attachment/clinical/C03.json",
       "builder": null,
       "expected_contents": "expectations/clinical/C03.expected.json"
+    },
+    {
+      "id": "C03.02",
+      "family": "C03",
+      "title": "Later exposure without reaction with an inactive allergy label",
+      "reality_fixture": "R03",
+      "documentation_profile": "R03",
+      "attachment_config": "config/attachment/clinical/C03.02.json",
+      "builder": null,
+      "expected_contents": "expectations/clinical/C03.02.expected.json"
+    },
+    {
+      "id": "C03.03",
+      "family": "C03",
+      "title": "Exposure without reaction only before allergy onset",
+      "reality_fixture": "R09",
+      "documentation_profile": "R09",
+      "attachment_config": "config/attachment/clinical/C03.03.json",
+      "builder": null,
+      "expected_contents": "expectations/clinical/C03.03.expected.json"
+    },
+    {
+      "id": "C03.04",
+      "family": "C03",
+      "title": "Allergic reactions on both exposures",
+      "reality_fixture": "R10",
+      "documentation_profile": "R10",
+      "attachment_config": "config/attachment/clinical/C03.04.json",
+      "builder": null,
+      "expected_contents": "expectations/clinical/C03.04.expected.json"
+    },
+    {
+      "id": "C03.05",
+      "family": "C03",
+      "title": "Medicine identification missing from later administration",
+      "reality_fixture": "R03",
+      "documentation_profile": "R03",
+      "attachment_config": "config/attachment/clinical/C03.05.json",
+      "builder": null,
+      "expected_contents": "expectations/clinical/C03.05.expected.json"
     },
     {
       "id": "C04",
