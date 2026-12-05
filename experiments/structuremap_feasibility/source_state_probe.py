@@ -66,14 +66,19 @@ def main():
     status,meta = req("metadata","/metadata")
     assert ok(status) and meta.get("fhirVersion")=="4.0.1"
     extension = read("source-state-extension.json")
-    # Generate a real R4 snapshot; retain both attempted responses if needed.
-    status,snapshot = req("snapshot","/StructureDefinition/$snapshot",
-        {"resourceType":"Parameters","parameter":[{"name":"definition","resource":extension}]},"POST")
-    if not (ok(status) and isinstance(snapshot,dict) and snapshot.get("snapshot",{}).get("element")):
-        status,snapshot = req("snapshot-direct","/StructureDefinition/$snapshot",extension,"POST")
-    assert ok(status) and isinstance(snapshot,dict) and snapshot.get("snapshot",{}).get("element"), "snapshot generation failed"
+    # Pinned Matchbox v4.1.21 generates missing snapshots on create/update,
+    # not via the unsupported StructureDefinition/$snapshot REST operation.
+    status,created = req("install-extension","/StructureDefinition",extension,"POST")
+    print("extension registration:",status,json.dumps(created)[:8000],flush=True)
+    assert ok(status), "extension registration failed"
+    query = urllib.parse.urlencode({"url":extension["url"],"version":extension["version"]})
+    status,bundle = req("retrieve-extension","/StructureDefinition?"+query)
+    matches = [e.get("resource",{}) for e in bundle.get("entry",[])] if isinstance(bundle,dict) else []
+    matches = [r for r in matches if r.get("resourceType")=="StructureDefinition" and r.get("url")==extension["url"] and r.get("version")==extension["version"]]
+    print("extension retrieval:",status,"matching definitions:",len(matches),"snapshot lengths:",[len(r.get("snapshot",{}).get("element",[])) for r in matches],flush=True)
+    assert ok(status) and len(matches)==1 and matches[0].get("snapshot",{}).get("element"), "registered definition lacks unique generated snapshot"
+    snapshot=matches[0]
     save("extension-effective",snapshot)
-    install("extension",snapshot)
     model,mapping = read("source-state-model.json"),read("source-state-map.json")
     install("state-model",model)
     install("state-map",mapping)
