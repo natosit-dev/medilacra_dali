@@ -1,0 +1,132 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "DaliPractitionerContext",
+  "url": "https://natosit-dev.github.io/medilacra_dali/fhir/StructureDefinition/DaliPractitionerContext",
+  "version": "1.0.0",
+  "name": "DaliPractitionerContext",
+  "status": "draft",
+  "fhirVersion": "4.0.1",
+  "kind": "logical",
+  "abstract": false,
+  "type": "DaliPractitionerContext",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Element",
+  "derivation": "specialization",
+  "snapshot": {
+    "element": [
+      {
+        "id": "DaliPractitionerContext",
+        "path": "DaliPractitionerContext",
+        "short": "DALI normalized Practitioner context",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "DaliPractitionerContext.fhir_id",
+        "path": "DaliPractitionerContext.fhir_id",
+        "short": "fhir_id",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliPractitionerContext.identifier_system",
+        "path": "DaliPractitionerContext.identifier_system",
+        "short": "identifier_system",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "uri"
+          }
+        ]
+      },
+      {
+        "id": "DaliPractitionerContext.source_identifier",
+        "path": "DaliPractitionerContext.source_identifier",
+        "short": "source_identifier",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliPractitionerContext.name_text",
+        "path": "DaliPractitionerContext.name_text",
+        "short": "name_text",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "differential": {
+    "element": [
+      {
+        "id": "DaliPractitionerContext",
+        "path": "DaliPractitionerContext",
+        "short": "DALI normalized Practitioner context",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "DaliPractitionerContext.fhir_id",
+        "path": "DaliPractitionerContext.fhir_id",
+        "short": "fhir_id",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliPractitionerContext.identifier_system",
+        "path": "DaliPractitionerContext.identifier_system",
+        "short": "identifier_system",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "uri"
+          }
+        ]
+      },
+      {
+        "id": "DaliPractitionerContext.source_identifier",
+        "path": "DaliPractitionerContext.source_identifier",
+        "short": "source_identifier",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliPractitionerContext.name_text",
+        "path": "DaliPractitionerContext.name_text",
+        "short": "name_text",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}

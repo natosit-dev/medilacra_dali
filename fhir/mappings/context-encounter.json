@@ -1,0 +1,326 @@
+{
+  "resourceType": "StructureMap",
+  "id": "DaliEncounterContextMap",
+  "url": "https://natosit-dev.github.io/medilacra_dali/fhir/StructureMap/DaliEncounterContextMap",
+  "version": "1.0.0",
+  "name": "DaliEncounterContextMap",
+  "status": "draft",
+  "structure": [
+    {
+      "url": "https://natosit-dev.github.io/medilacra_dali/fhir/StructureDefinition/DaliEncounterContext",
+      "mode": "source",
+      "alias": "DaliEncounterContext"
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/Encounter",
+      "mode": "target",
+      "alias": "Encounter"
+    }
+  ],
+  "group": [
+    {
+      "name": "main",
+      "typeMode": "none",
+      "input": [
+        {
+          "name": "src",
+          "type": "DaliEncounterContext",
+          "mode": "source"
+        },
+        {
+          "name": "tgt",
+          "type": "Encounter",
+          "mode": "target"
+        }
+      ],
+      "rule": [
+        {
+          "name": "identity",
+          "source": [
+            {
+              "context": "src",
+              "element": "fhir_id",
+              "variable": "v"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "id",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "v"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "identifier",
+          "source": [
+            {
+              "context": "src",
+              "element": "source_identifier",
+              "variable": "v"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "identifier",
+              "transform": "create",
+              "parameter": [
+                {
+                  "valueString": "Identifier"
+                }
+              ],
+              "variable": "ident"
+            },
+            {
+              "context": "ident",
+              "contextType": "variable",
+              "element": "value",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "v"
+                }
+              ]
+            },
+            {
+              "context": "ident",
+              "contextType": "variable",
+              "element": "system",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueString": "https://natosit-dev.github.io/medilacra_dali/identifier/encounter"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "class",
+          "source": [
+            {
+              "context": "src",
+              "element": "encounter_class",
+              "variable": "v"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "class",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "v"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "status",
+          "source": [
+            {
+              "context": "src",
+              "element": "status",
+              "variable": "v"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "status",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "v"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "subject",
+          "source": [
+            {
+              "context": "src",
+              "element": "patient_reference",
+              "variable": "v"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "subject",
+              "transform": "create",
+              "parameter": [
+                {
+                  "valueString": "Reference"
+                }
+              ],
+              "variable": "ref"
+            },
+            {
+              "context": "ref",
+              "contextType": "variable",
+              "element": "reference",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "v"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "provider",
+          "source": [
+            {
+              "context": "src",
+              "element": "organization_reference",
+              "variable": "v"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "serviceProvider",
+              "transform": "create",
+              "parameter": [
+                {
+                  "valueString": "Reference"
+                }
+              ],
+              "variable": "ref"
+            },
+            {
+              "context": "ref",
+              "contextType": "variable",
+              "element": "reference",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "v"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "location",
+          "source": [
+            {
+              "context": "src",
+              "element": "location_reference",
+              "variable": "v"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "location",
+              "variable": "loc"
+            },
+            {
+              "context": "loc",
+              "contextType": "variable",
+              "element": "location",
+              "transform": "create",
+              "parameter": [
+                {
+                  "valueString": "Reference"
+                }
+              ],
+              "variable": "ref"
+            },
+            {
+              "context": "ref",
+              "contextType": "variable",
+              "element": "reference",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "v"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "period",
+          "source": [
+            {
+              "context": "src",
+              "element": "period_start",
+              "variable": "v"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "period",
+              "transform": "create",
+              "parameter": [
+                {
+                  "valueString": "Period"
+                }
+              ],
+              "variable": "period"
+            },
+            {
+              "context": "period",
+              "contextType": "variable",
+              "element": "start",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "v"
+                }
+              ]
+            }
+          ],
+          "rule": [
+            {
+              "name": "end",
+              "source": [
+                {
+                  "context": "src",
+                  "element": "period_end",
+                  "variable": "v"
+                }
+              ],
+              "target": [
+                {
+                  "context": "period",
+                  "contextType": "variable",
+                  "element": "end",
+                  "transform": "copy",
+                  "parameter": [
+                    {
+                      "valueId": "v"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

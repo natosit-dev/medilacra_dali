@@ -1,0 +1,276 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "DaliEncounterContext",
+  "url": "https://natosit-dev.github.io/medilacra_dali/fhir/StructureDefinition/DaliEncounterContext",
+  "version": "1.0.0",
+  "name": "DaliEncounterContext",
+  "status": "draft",
+  "fhirVersion": "4.0.1",
+  "kind": "logical",
+  "abstract": false,
+  "type": "DaliEncounterContext",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Element",
+  "derivation": "specialization",
+  "snapshot": {
+    "element": [
+      {
+        "id": "DaliEncounterContext",
+        "path": "DaliEncounterContext",
+        "short": "DALI normalized Encounter context",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "DaliEncounterContext.fhir_id",
+        "path": "DaliEncounterContext.fhir_id",
+        "short": "fhir_id",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliEncounterContext.identifier_system",
+        "path": "DaliEncounterContext.identifier_system",
+        "short": "identifier_system",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "uri"
+          }
+        ]
+      },
+      {
+        "id": "DaliEncounterContext.source_identifier",
+        "path": "DaliEncounterContext.source_identifier",
+        "short": "source_identifier",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliEncounterContext.patient_reference",
+        "path": "DaliEncounterContext.patient_reference",
+        "short": "patient_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliEncounterContext.organization_reference",
+        "path": "DaliEncounterContext.organization_reference",
+        "short": "organization_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliEncounterContext.location_reference",
+        "path": "DaliEncounterContext.location_reference",
+        "short": "location_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliEncounterContext.encounter_class",
+        "path": "DaliEncounterContext.encounter_class",
+        "short": "encounter_class",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "DaliEncounterContext.status",
+        "path": "DaliEncounterContext.status",
+        "short": "status",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "DaliEncounterContext.period_start",
+        "path": "DaliEncounterContext.period_start",
+        "short": "period_start",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "DaliEncounterContext.period_end",
+        "path": "DaliEncounterContext.period_end",
+        "short": "period_end",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      }
+    ]
+  },
+  "differential": {
+    "element": [
+      {
+        "id": "DaliEncounterContext",
+        "path": "DaliEncounterContext",
+        "short": "DALI normalized Encounter context",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "DaliEncounterContext.fhir_id",
+        "path": "DaliEncounterContext.fhir_id",
+        "short": "fhir_id",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliEncounterContext.identifier_system",
+        "path": "DaliEncounterContext.identifier_system",
+        "short": "identifier_system",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "uri"
+          }
+        ]
+      },
+      {
+        "id": "DaliEncounterContext.source_identifier",
+        "path": "DaliEncounterContext.source_identifier",
+        "short": "source_identifier",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliEncounterContext.patient_reference",
+        "path": "DaliEncounterContext.patient_reference",
+        "short": "patient_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliEncounterContext.organization_reference",
+        "path": "DaliEncounterContext.organization_reference",
+        "short": "organization_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliEncounterContext.location_reference",
+        "path": "DaliEncounterContext.location_reference",
+        "short": "location_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliEncounterContext.encounter_class",
+        "path": "DaliEncounterContext.encounter_class",
+        "short": "encounter_class",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "DaliEncounterContext.status",
+        "path": "DaliEncounterContext.status",
+        "short": "status",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "DaliEncounterContext.period_start",
+        "path": "DaliEncounterContext.period_start",
+        "short": "period_start",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "DaliEncounterContext.period_end",
+        "path": "DaliEncounterContext.period_end",
+        "short": "period_end",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      }
+    ]
+  }
+}

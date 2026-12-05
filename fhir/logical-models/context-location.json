@@ -1,0 +1,204 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "DaliLocationContext",
+  "url": "https://natosit-dev.github.io/medilacra_dali/fhir/StructureDefinition/DaliLocationContext",
+  "version": "1.0.0",
+  "name": "DaliLocationContext",
+  "status": "draft",
+  "fhirVersion": "4.0.1",
+  "kind": "logical",
+  "abstract": false,
+  "type": "DaliLocationContext",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Element",
+  "derivation": "specialization",
+  "snapshot": {
+    "element": [
+      {
+        "id": "DaliLocationContext",
+        "path": "DaliLocationContext",
+        "short": "DALI normalized Location context",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "DaliLocationContext.fhir_id",
+        "path": "DaliLocationContext.fhir_id",
+        "short": "fhir_id",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliLocationContext.identifier_system",
+        "path": "DaliLocationContext.identifier_system",
+        "short": "identifier_system",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "uri"
+          }
+        ]
+      },
+      {
+        "id": "DaliLocationContext.source_identifier",
+        "path": "DaliLocationContext.source_identifier",
+        "short": "source_identifier",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliLocationContext.name",
+        "path": "DaliLocationContext.name",
+        "short": "name",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliLocationContext.status",
+        "path": "DaliLocationContext.status",
+        "short": "status",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "DaliLocationContext.mode",
+        "path": "DaliLocationContext.mode",
+        "short": "mode",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "DaliLocationContext.organization_reference",
+        "path": "DaliLocationContext.organization_reference",
+        "short": "organization_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "differential": {
+    "element": [
+      {
+        "id": "DaliLocationContext",
+        "path": "DaliLocationContext",
+        "short": "DALI normalized Location context",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "DaliLocationContext.fhir_id",
+        "path": "DaliLocationContext.fhir_id",
+        "short": "fhir_id",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliLocationContext.identifier_system",
+        "path": "DaliLocationContext.identifier_system",
+        "short": "identifier_system",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "uri"
+          }
+        ]
+      },
+      {
+        "id": "DaliLocationContext.source_identifier",
+        "path": "DaliLocationContext.source_identifier",
+        "short": "source_identifier",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliLocationContext.name",
+        "path": "DaliLocationContext.name",
+        "short": "name",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliLocationContext.status",
+        "path": "DaliLocationContext.status",
+        "short": "status",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "DaliLocationContext.mode",
+        "path": "DaliLocationContext.mode",
+        "short": "mode",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "DaliLocationContext.organization_reference",
+        "path": "DaliLocationContext.organization_reference",
+        "short": "organization_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      }
+    ]
+  }
+}
