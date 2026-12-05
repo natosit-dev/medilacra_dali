@@ -1,0 +1,10 @@
+# D.0 verified image. No permanent server state; keep evidence in local execution store.
+services:
+  matchbox:
+    image: europe-west6-docker.pkg.dev/ahdis-ch/ahdis/matchbox@sha256:d73b558b87ead55a63c35174b53bca655d48f77abdd22db3ca5f68032533f51a
+    ports:
+      - "127.0.0.1:8080:8080"
+    mem_limit: 4g
+    command:
+      - --matchbox.fhir.context.onlyOneEngine=true
+      - --hapi.fhir.fhir_version=R4
