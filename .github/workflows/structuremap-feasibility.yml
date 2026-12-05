@@ -1,0 +1,35 @@
+name: DALI StructureMap feasibility
+on:
+  pull_request:
+    paths:
+      - 'experiments/structuremap_feasibility/**'
+      - '.github/workflows/structuremap-feasibility.yml'
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start pinned Matchbox
+        run: |
+          mkdir -p probe-environment
+          image=europe-west6-docker.pkg.dev/ahdis-ch/ahdis/matchbox:v4.1.21
+          docker pull "$image"
+          docker image inspect "$image" > probe-environment/image.json
+          docker run -d --name dali-matchbox -m 4g -p 127.0.0.1:8080:8080 "$image" --matchbox.fhir.context.onlyOneEngine=true --hapi.fhir.fhir_version=R4
+      - name: Execute logical model mapping
+        run: python experiments/structuremap_feasibility/probe.py --out probe-evidence
+      - name: Capture server log
+        if: always()
+        run: |
+          mkdir -p probe-environment
+          docker logs dali-matchbox > probe-environment/server.log 2>&1 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: structuremap-feasibility-evidence
+          path: |
+            probe-environment/
+            probe-evidence/

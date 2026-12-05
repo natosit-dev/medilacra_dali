@@ -1,0 +1,156 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "RecordedAllergyProbe",
+  "url": "https://natosit-dev.github.io/medilacra_dali/fhir/StructureDefinition/RecordedAllergyProbe",
+  "version": "0.1.0",
+  "name": "RecordedAllergyProbe",
+  "status": "draft",
+  "fhirVersion": "4.0.1",
+  "kind": "logical",
+  "abstract": false,
+  "type": "RecordedAllergyProbe",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Element",
+  "derivation": "specialization",
+  "snapshot": {
+    "element": [
+      {
+        "id": "RecordedAllergyProbe",
+        "path": "RecordedAllergyProbe",
+        "short": "Bounded DALI allergy probe",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "RecordedAllergyProbe.patient_id",
+        "path": "RecordedAllergyProbe.patient_id",
+        "short": "patient_id",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyProbe.asserted_type",
+        "path": "RecordedAllergyProbe.asserted_type",
+        "short": "asserted_type",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyProbe.clinical_status",
+        "path": "RecordedAllergyProbe.clinical_status",
+        "short": "clinical_status",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyProbe.verification_status",
+        "path": "RecordedAllergyProbe.verification_status",
+        "short": "verification_status",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyProbe.substance",
+        "path": "RecordedAllergyProbe.substance",
+        "short": "substance",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      }
+    ]
+  },
+  "differential": {
+    "element": [
+      {
+        "id": "RecordedAllergyProbe",
+        "path": "RecordedAllergyProbe",
+        "short": "Bounded DALI allergy probe",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "RecordedAllergyProbe.patient_id",
+        "path": "RecordedAllergyProbe.patient_id",
+        "short": "patient_id",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyProbe.asserted_type",
+        "path": "RecordedAllergyProbe.asserted_type",
+        "short": "asserted_type",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyProbe.clinical_status",
+        "path": "RecordedAllergyProbe.clinical_status",
+        "short": "clinical_status",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyProbe.verification_status",
+        "path": "RecordedAllergyProbe.verification_status",
+        "short": "verification_status",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "RecordedAllergyProbe.substance",
+        "path": "RecordedAllergyProbe.substance",
+        "short": "substance",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "control": {
+    "resourceType": "RecordedAllergyProbe",
+    "patient_id": "synthetic-probe",
+    "asserted_type": "allergy",
+    "clinical_status": "active",
+    "verification_status": "confirmed",
+    "substance": {
+      "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+      "code": "7980",
+      "display": "Penicillin G"
+    }
+  },
+  "missing_status": {
+    "resourceType": "RecordedAllergyProbe",
+    "patient_id": "synthetic-probe",
+    "asserted_type": "allergy",
+    "verification_status": "confirmed",
+    "substance": {
+      "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+      "code": "7980",
+      "display": "Penicillin G"
+    }
+  },
+  "malformed_code": {
+    "resourceType": "RecordedAllergyProbe",
+    "patient_id": "synthetic-probe",
+    "asserted_type": "allergy",
+    "clinical_status": "active",
+    "verification_status": "confirmed",
+    "substance": {
+      "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+      "code": "not-a-rxnorm-identifier",
+      "display": "Penicillin G"
+    }
+  }
+}

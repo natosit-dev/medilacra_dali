@@ -1,0 +1,8 @@
+# Checkpoint D preflight — StructureMap feasibility
+Disposable, non-production experiment. No changes to accepted C artifacts or runtime. The five source fields mirror a subset of RecordedAllergy in documentation/models.py. Three hand-authored synthetic probes are not the C corpus. The only added input metadata is resourceType for logical-model parsing. The complete control is complete only for the probe. No source truth or baseline access. No defaults, repair, extension, date conversion, identity normalization or storage. No Python-generated FHIR: the R4 StructureMap JSON is the executable artifact.
+ 
+Matchbox v4.1.21 is a pinned initial candidate, not a production dependency. Verify server fhirVersion and image digest. Raw responses and request evidence are retained. Checks concern preservation of the selected fields; validation is independent of transform success. Terminology validation may be inconclusive if the service is unavailable. The malformed RxNorm identifier is deliberately non-numeric. A non-2xx or any loss is a feasibility finding, not a reason to repair fixtures. Server logs are collected but do not yet prove field-level trace coverage. No HAPI import in this probe.
+ 
+Local run with Docker: use the start command from .github/workflows/structuremap-feasibility.yml, then python experiments/structuremap_feasibility/probe.py --out /tmp/dali-structuremap-probe (fresh path). Only a disposable localhost server should be used. The provisional logical model canonical is not a published IG. No real data.
+ 
+References: https://hl7.org/fhir/R4/structuremap.html ; https://hl7.org/fhir/R4/mapping-tutorial.html ; https://ahdis.github.io/matchbox/docker/ ; https://github.com/ahdis/matchbox/releases/tag/v4.1.21 .
