@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "scenario_id": "C03",
+  "scenario_id": "C02.01",
   "assertions": [
     {
       "layer": "reality",
@@ -14,14 +14,14 @@
       "entity": "medication_orders",
       "selector": {},
       "assertion": "record_count",
-      "expected": 2
+      "expected": 1
     },
     {
       "layer": "reality",
       "entity": "medication_administrations",
       "selector": {},
       "assertion": "record_count",
-      "expected": 2
+      "expected": 1
     },
     {
       "layer": "reality",
@@ -35,7 +35,7 @@
       "entity": "medication_outcomes",
       "selector": {},
       "assertion": "record_count",
-      "expected": 2
+      "expected": 1
     },
     {
       "layer": "clinical",
@@ -49,14 +49,14 @@
       "entity": "recorded_orders",
       "selector": {},
       "assertion": "record_count",
-      "expected": 2
+      "expected": 1
     },
     {
       "layer": "clinical",
       "entity": "recorded_administrations",
       "selector": {},
       "assertion": "record_count",
-      "expected": 2
+      "expected": 1
     },
     {
       "layer": "clinical",
@@ -70,14 +70,14 @@
       "entity": "recorded_outcomes",
       "selector": {},
       "assertion": "record_count",
-      "expected": 2
+      "expected": 1
     },
     {
       "layer": "clinical",
       "entity": "clinical_notes",
       "selector": {},
       "assertion": "record_count",
-      "expected": 2
+      "expected": 1
     },
     {
       "layer": "clinical",
@@ -106,19 +106,7 @@
     },
     {
       "layer": "clinical",
-      "entity": "recorded_reactions",
-      "selector": {},
-      "assertion": "unchanged"
-    },
-    {
-      "layer": "clinical",
       "entity": "recorded_outcomes",
-      "selector": {},
-      "assertion": "unchanged"
-    },
-    {
-      "layer": "clinical",
-      "entity": "clinical_notes",
       "selector": {},
       "assertion": "unchanged"
     },
@@ -133,24 +121,93 @@
       "entity": "recorded_allergies",
       "selector": {},
       "assertion": "field_equals",
+      "field": "substance.code",
+      "expected": "723"
+    },
+    {
+      "layer": "clinical",
+      "entity": "recorded_allergies",
+      "selector": {},
+      "assertion": "field_equals",
+      "field": "substance.display",
+      "expected": "Amoxicillin"
+    },
+    {
+      "layer": "clinical",
+      "entity": "recorded_allergies",
+      "selector": {},
+      "assertion": "field_equals",
       "field": "clinical_status",
       "expected": "active"
     },
     {
       "layer": "clinical",
-      "entity": "recorded_outcomes",
-      "selector": {
-        "outcome_type": "no_reaction"
-      },
-      "assertion": "record_count",
-      "expected": 1
+      "entity": "recorded_allergies",
+      "selector": {},
+      "assertion": "field_equals",
+      "field": "verification_status",
+      "expected": "confirmed"
     },
     {
       "layer": "clinical",
-      "entity": "recorded_outcomes",
-      "selector": {
-        "outcome_type": "no_reaction"
-      },
+      "entity": "recorded_allergies",
+      "selector": {},
+      "assertion": "field_equals",
+      "field": "criticality",
+      "expected": "low"
+    },
+    {
+      "layer": "clinical",
+      "entity": "recorded_allergies",
+      "selector": {},
+      "assertion": "field_equals",
+      "field": "reaction_details.0.manifestation.code",
+      "expected": "126485001"
+    },
+    {
+     "layer": "clinical",
+     "entity": "recorded_reactions",
+     "selector": {},
+     "assertion": "field_absent",
+     "field": "classification"
+    },
+    {
+      "layer": "clinical",
+      "entity": "recorded_reactions",
+      "selector": {},
+      "assertion": "field_equals",
+      "field": "severity",
+      "expected": "moderate"
+    },
+    {
+      "layer": "clinical",
+      "entity": "recorded_reactions",
+      "selector": {},
+      "assertion": "field_equals",
+      "field": "manifestation.code",
+      "expected": "126485001"
+    },
+    {
+      "layer": "clinical",
+      "entity": "recorded_conditions",
+      "selector": {},
+      "assertion": "field_equals",
+      "field": "condition.code",
+      "expected": "Z88.0"
+    },
+    {
+      "layer": "clinical",
+      "entity": "recorded_allergies",
+      "selector": {},
+      "assertion": "reference_resolves",
+      "field": "reaction_details.0.reaction_documentation_id",
+      "target_entity": "recorded_reactions",
+      "target_selector": {}
+    },
+    {
+      "layer": "clinical",
+      "entity": "recorded_reactions",
+      "selector": {},
       "assertion": "reference_resolves",
       "field": "administration_documentation_id",
       "target_entity": "recorded_administrations",
@@ -158,15 +215,11 @@
     },
     {
       "layer": "clinical",
-      "entity": "recorded_reactions",
+      "entity": "clinical_notes",
       "selector": {},
-      "assertion": "before",
-      "field": "onset_at",
-      "target_entity": "recorded_outcomes",
-      "target_field": "observation_start_at",
-      "target_selector": {
-        "outcome_type": "no_reaction"
-      }
+      "assertion": "text_contains",
+      "field": "text",
+      "expected": "reaction history Urticaria"
     }
   ]
 }

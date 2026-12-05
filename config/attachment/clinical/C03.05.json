@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "case_id": "C03.05",
+  "description": "Medicine identification missing from later administration",
+  "default_attachment": "include",
+  "operations": [
+    {
+      "operation": "omit_field",
+      "entity": "recorded_administrations",
+      "field": "medication",
+      "selector": {
+        "administered_at": "2025-08-10 09:20:00"
+      },
+      "expected_matches": 1
+    }
+  ]
+}

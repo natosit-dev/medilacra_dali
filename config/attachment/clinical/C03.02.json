@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "case_id": "C03.02",
+  "description": "Later exposure without reaction with an inactive allergy label",
+  "default_attachment": "include",
+  "operations": [
+    {
+      "operation": "replace_field",
+      "entity": "recorded_allergies",
+      "field": "clinical_status",
+      "value": "inactive",
+      "selector": {},
+      "expected_matches": 1
+    }
+  ]
+}

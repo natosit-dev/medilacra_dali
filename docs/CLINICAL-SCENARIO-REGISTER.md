@@ -6,7 +6,12 @@ Generated from `config/scenarios/scenario-register.json`. Research-only; not bli
 |---|---|---|---|
 | C01 | Genuine drug allergy | R01 | R01 |
 | C02 | Nonallergic effect labeled allergy | R02 | R02 |
-| C03 | Subsequent exposure without reaction | R03 | R03 |
+| C02.01 | Allergy label with reaction classification unavailable | R01 | R01 |
+| C03.01 | Subsequent exposure without reaction | R03 | R03 |
+| C03.02 | Later exposure without reaction with an inactive allergy label | R03 | R03 |
+| C03.03 | Exposure without reaction only before allergy onset | R09 | R09 |
+| C03.04 | Allergic reactions on both exposures | R10 | R10 |
+| C03.05 | Medicine identification missing from later administration | R03 | R03 |
 | C04 | Subsequent exposure outcome unavailable | R03 | R03 |
 | C05 | Exposure before susceptibility onset | R04 | R04 |
 | C06.01 | Allergen text without coding | R01 | R01 |

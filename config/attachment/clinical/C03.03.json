@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "case_id": "C03.03",
+  "description": "Exposure without reaction only before allergy onset",
+  "default_attachment": "include",
+  "operations": []
+}

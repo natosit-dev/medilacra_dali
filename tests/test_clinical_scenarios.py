@@ -15,7 +15,7 @@ CASES = tuple(scenario_catalog())
 
 
 def test_register_coverage():
-    assert len(CASES) == 27
+    assert len(CASES) == 32
     assert {s.split(".")[0] for s in CASES} == {"C01","C02","C03","C04","C05","C06",
         "C07","C09","C11","C12","C13"}
     assert {s for s in CASES if s.startswith("C06.")} == {f"C06.{i:02}" for i in range(1,16)}

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "case_id": "C02.01",
+  "description": "Allergy label with reaction classification unavailable",
+  "default_attachment": "include",
+  "operations": [
+    {
+      "operation": "omit_field",
+      "entity": "recorded_reactions",
+      "field": "classification",
+      "selector": {},
+      "expected_matches": 1
+    }
+  ]
+}
