@@ -22,6 +22,11 @@ def execute(engine, mapping, dependencies, source, config, pairs=()):
     for structure in mapping.get("structure",[]):
         if structure["url"] not in urls and not structure["url"].startswith("http://hl7.org/fhir/StructureDefinition/"):
             raise ValueError("Missing declared mapping structure: "+structure["url"])
+    if config["preservation_paths"]:
+        source_urls={s["url"] for s in mapping.get("structure",[]) if s.get("mode")=="source"}
+        models=[a for a in dependencies if a.get("url") in source_urls]
+        if not any(any(e.get("path")==m.get("type","")+".preservation" for e in m.get("snapshot",{}).get("element",[])) for m in models):
+            raise ValueError("Preservation adapter requires a declared logical model preservation field")
     projection, ops=project(source,config)
     pairs=list(pairs)
     # Validate pointer shape before performing server operations.

@@ -36,3 +36,26 @@ def make_config(mapping, configuration_id="local", version="1", preservation_pat
     return {"schema_version":1,"configuration_id":configuration_id,"version":version,
             "target_fhir_version":"4.0.1","mapping_sha256":identify(mapping)["sha256"],
             "defaults":map_defaults(mapping),"preservation_paths":list(preservation_paths)}
+
+class ConfigStore:
+    """Immutable versioned executable configurations."""
+    def __init__(self,root):
+        from pathlib import Path
+        self.root=Path(root)/"configurations"
+    def list(self):
+        from .registry import read_json
+        rows=[]
+        for p in sorted(self.root.glob("*.json")):
+            row=read_json(p)
+            if digest(row)!=p.stem:
+                raise ValueError("Configuration digest mismatch")
+            rows.append(row)
+        return rows
+    def save(self,config,mapping):
+        from .registry import canonical,write_immutable
+        sha=validate_config(config,mapping)
+        for row in self.list():
+            if (row["configuration_id"],row["version"])==(config["configuration_id"],config["version"]) and row!=config:
+                raise ValueError("Configuration version already exists; increment version")
+        write_immutable(self.root/(sha+".json"),canonical(config))
+        return sha

@@ -1,0 +1,11 @@
+{
+  "resourceType": "RecordedAllergyExtendedProbe",
+  "patient_id": "synthetic-probe",
+  "asserted_type": "allergy",
+  "verification_status": "confirmed",
+  "substance": {
+    "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+    "code": "7980",
+    "display": "Penicillin G"
+  }
+}
