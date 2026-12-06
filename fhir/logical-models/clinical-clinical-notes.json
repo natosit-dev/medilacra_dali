@@ -1,0 +1,492 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "DaliClinicalNotesSource",
+  "url": "https://natosit-dev.github.io/medilacra_dali/fhir/StructureDefinition/DaliClinicalNotesSource",
+  "version": "1.0.0",
+  "name": "DaliClinicalNotesSource",
+  "status": "draft",
+  "fhirVersion": "4.0.1",
+  "kind": "logical",
+  "abstract": false,
+  "type": "DaliClinicalNotesSource",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Element",
+  "derivation": "specialization",
+  "snapshot": {
+    "element": [
+      {
+        "id": "DaliClinicalNotesSource",
+        "path": "DaliClinicalNotesSource",
+        "short": "DALI documented clinical logical source",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "DaliClinicalNotesSource.fhir_id",
+        "path": "DaliClinicalNotesSource.fhir_id",
+        "short": "fhir_id",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliClinicalNotesSource.source_identifier",
+        "path": "DaliClinicalNotesSource.source_identifier",
+        "short": "source_identifier",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliClinicalNotesSource.patient_reference",
+        "path": "DaliClinicalNotesSource.patient_reference",
+        "short": "patient_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliClinicalNotesSource.encounter_reference",
+        "path": "DaliClinicalNotesSource.encounter_reference",
+        "short": "encounter_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliClinicalNotesSource.author_reference",
+        "path": "DaliClinicalNotesSource.author_reference",
+        "short": "author_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliClinicalNotesSource.recorded_time",
+        "path": "DaliClinicalNotesSource.recorded_time",
+        "short": "recorded_time",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "instant"
+          }
+        ]
+      },
+      {
+        "id": "DaliClinicalNotesSource.document_concept",
+        "path": "DaliClinicalNotesSource.document_concept",
+        "short": "document_concept",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ]
+      },
+      {
+        "id": "DaliClinicalNotesSource.note_data",
+        "path": "DaliClinicalNotesSource.note_data",
+        "short": "note_data",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "base64Binary"
+          }
+        ]
+      },
+      {
+        "id": "DaliClinicalNotesSource.status",
+        "path": "DaliClinicalNotesSource.status",
+        "short": "status",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "DaliClinicalNotesSource.residual",
+        "path": "DaliClinicalNotesSource.residual",
+        "short": "residual",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "DaliClinicalNotesSource.residual.path",
+        "path": "DaliClinicalNotesSource.residual.path",
+        "short": "residual.path",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliClinicalNotesSource.residual.state",
+        "path": "DaliClinicalNotesSource.residual.state",
+        "short": "residual.state",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliClinicalNotesSource.residual.value_json",
+        "path": "DaliClinicalNotesSource.residual.value_json",
+        "short": "residual.value_json",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliClinicalNotesSource.residual.string_value",
+        "path": "DaliClinicalNotesSource.residual.string_value",
+        "short": "residual.string_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliClinicalNotesSource.residual.boolean_value",
+        "path": "DaliClinicalNotesSource.residual.boolean_value",
+        "short": "residual.boolean_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "DaliClinicalNotesSource.residual.integer_value",
+        "path": "DaliClinicalNotesSource.residual.integer_value",
+        "short": "residual.integer_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "DaliClinicalNotesSource.residual.decimal_value",
+        "path": "DaliClinicalNotesSource.residual.decimal_value",
+        "short": "residual.decimal_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "DaliClinicalNotesSource.residual.coding_value",
+        "path": "DaliClinicalNotesSource.residual.coding_value",
+        "short": "residual.coding_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "DaliClinicalNotesSource.residual.reference_value",
+        "path": "DaliClinicalNotesSource.residual.reference_value",
+        "short": "residual.reference_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      }
+    ]
+  },
+  "differential": {
+    "element": [
+      {
+        "id": "DaliClinicalNotesSource",
+        "path": "DaliClinicalNotesSource",
+        "short": "DALI documented clinical logical source",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "DaliClinicalNotesSource.fhir_id",
+        "path": "DaliClinicalNotesSource.fhir_id",
+        "short": "fhir_id",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliClinicalNotesSource.source_identifier",
+        "path": "DaliClinicalNotesSource.source_identifier",
+        "short": "source_identifier",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliClinicalNotesSource.patient_reference",
+        "path": "DaliClinicalNotesSource.patient_reference",
+        "short": "patient_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliClinicalNotesSource.encounter_reference",
+        "path": "DaliClinicalNotesSource.encounter_reference",
+        "short": "encounter_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliClinicalNotesSource.author_reference",
+        "path": "DaliClinicalNotesSource.author_reference",
+        "short": "author_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliClinicalNotesSource.recorded_time",
+        "path": "DaliClinicalNotesSource.recorded_time",
+        "short": "recorded_time",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "instant"
+          }
+        ]
+      },
+      {
+        "id": "DaliClinicalNotesSource.document_concept",
+        "path": "DaliClinicalNotesSource.document_concept",
+        "short": "document_concept",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ]
+      },
+      {
+        "id": "DaliClinicalNotesSource.note_data",
+        "path": "DaliClinicalNotesSource.note_data",
+        "short": "note_data",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "base64Binary"
+          }
+        ]
+      },
+      {
+        "id": "DaliClinicalNotesSource.status",
+        "path": "DaliClinicalNotesSource.status",
+        "short": "status",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "DaliClinicalNotesSource.residual",
+        "path": "DaliClinicalNotesSource.residual",
+        "short": "residual",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "DaliClinicalNotesSource.residual.path",
+        "path": "DaliClinicalNotesSource.residual.path",
+        "short": "residual.path",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliClinicalNotesSource.residual.state",
+        "path": "DaliClinicalNotesSource.residual.state",
+        "short": "residual.state",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliClinicalNotesSource.residual.value_json",
+        "path": "DaliClinicalNotesSource.residual.value_json",
+        "short": "residual.value_json",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliClinicalNotesSource.residual.string_value",
+        "path": "DaliClinicalNotesSource.residual.string_value",
+        "short": "residual.string_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliClinicalNotesSource.residual.boolean_value",
+        "path": "DaliClinicalNotesSource.residual.boolean_value",
+        "short": "residual.boolean_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "DaliClinicalNotesSource.residual.integer_value",
+        "path": "DaliClinicalNotesSource.residual.integer_value",
+        "short": "residual.integer_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "DaliClinicalNotesSource.residual.decimal_value",
+        "path": "DaliClinicalNotesSource.residual.decimal_value",
+        "short": "residual.decimal_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "DaliClinicalNotesSource.residual.coding_value",
+        "path": "DaliClinicalNotesSource.residual.coding_value",
+        "short": "residual.coding_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "DaliClinicalNotesSource.residual.reference_value",
+        "path": "DaliClinicalNotesSource.residual.reference_value",
+        "short": "residual.reference_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      }
+    ]
+  }
+}

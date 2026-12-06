@@ -1,0 +1,564 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "DaliRecordedOutcomesSource",
+  "url": "https://natosit-dev.github.io/medilacra_dali/fhir/StructureDefinition/DaliRecordedOutcomesSource",
+  "version": "1.0.0",
+  "name": "DaliRecordedOutcomesSource",
+  "status": "draft",
+  "fhirVersion": "4.0.1",
+  "kind": "logical",
+  "abstract": false,
+  "type": "DaliRecordedOutcomesSource",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Element",
+  "derivation": "specialization",
+  "snapshot": {
+    "element": [
+      {
+        "id": "DaliRecordedOutcomesSource",
+        "path": "DaliRecordedOutcomesSource",
+        "short": "DALI documented clinical logical source",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "DaliRecordedOutcomesSource.fhir_id",
+        "path": "DaliRecordedOutcomesSource.fhir_id",
+        "short": "fhir_id",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOutcomesSource.source_identifier",
+        "path": "DaliRecordedOutcomesSource.source_identifier",
+        "short": "source_identifier",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOutcomesSource.patient_reference",
+        "path": "DaliRecordedOutcomesSource.patient_reference",
+        "short": "patient_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOutcomesSource.encounter_reference",
+        "path": "DaliRecordedOutcomesSource.encounter_reference",
+        "short": "encounter_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOutcomesSource.reporter_reference",
+        "path": "DaliRecordedOutcomesSource.reporter_reference",
+        "short": "reporter_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOutcomesSource.administration_reference",
+        "path": "DaliRecordedOutcomesSource.administration_reference",
+        "short": "administration_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOutcomesSource.reaction_reference",
+        "path": "DaliRecordedOutcomesSource.reaction_reference",
+        "short": "reaction_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOutcomesSource.recorded_time",
+        "path": "DaliRecordedOutcomesSource.recorded_time",
+        "short": "recorded_time",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "instant"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOutcomesSource.observation_code",
+        "path": "DaliRecordedOutcomesSource.observation_code",
+        "short": "observation_code",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOutcomesSource.observation_value",
+        "path": "DaliRecordedOutcomesSource.observation_value",
+        "short": "observation_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOutcomesSource.effective_period",
+        "path": "DaliRecordedOutcomesSource.effective_period",
+        "short": "effective_period",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Period"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOutcomesSource.status",
+        "path": "DaliRecordedOutcomesSource.status",
+        "short": "status",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOutcomesSource.residual",
+        "path": "DaliRecordedOutcomesSource.residual",
+        "short": "residual",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOutcomesSource.residual.path",
+        "path": "DaliRecordedOutcomesSource.residual.path",
+        "short": "residual.path",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOutcomesSource.residual.state",
+        "path": "DaliRecordedOutcomesSource.residual.state",
+        "short": "residual.state",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOutcomesSource.residual.value_json",
+        "path": "DaliRecordedOutcomesSource.residual.value_json",
+        "short": "residual.value_json",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOutcomesSource.residual.string_value",
+        "path": "DaliRecordedOutcomesSource.residual.string_value",
+        "short": "residual.string_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOutcomesSource.residual.boolean_value",
+        "path": "DaliRecordedOutcomesSource.residual.boolean_value",
+        "short": "residual.boolean_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOutcomesSource.residual.integer_value",
+        "path": "DaliRecordedOutcomesSource.residual.integer_value",
+        "short": "residual.integer_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOutcomesSource.residual.decimal_value",
+        "path": "DaliRecordedOutcomesSource.residual.decimal_value",
+        "short": "residual.decimal_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOutcomesSource.residual.coding_value",
+        "path": "DaliRecordedOutcomesSource.residual.coding_value",
+        "short": "residual.coding_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOutcomesSource.residual.reference_value",
+        "path": "DaliRecordedOutcomesSource.residual.reference_value",
+        "short": "residual.reference_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      }
+    ]
+  },
+  "differential": {
+    "element": [
+      {
+        "id": "DaliRecordedOutcomesSource",
+        "path": "DaliRecordedOutcomesSource",
+        "short": "DALI documented clinical logical source",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "DaliRecordedOutcomesSource.fhir_id",
+        "path": "DaliRecordedOutcomesSource.fhir_id",
+        "short": "fhir_id",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOutcomesSource.source_identifier",
+        "path": "DaliRecordedOutcomesSource.source_identifier",
+        "short": "source_identifier",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOutcomesSource.patient_reference",
+        "path": "DaliRecordedOutcomesSource.patient_reference",
+        "short": "patient_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOutcomesSource.encounter_reference",
+        "path": "DaliRecordedOutcomesSource.encounter_reference",
+        "short": "encounter_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOutcomesSource.reporter_reference",
+        "path": "DaliRecordedOutcomesSource.reporter_reference",
+        "short": "reporter_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOutcomesSource.administration_reference",
+        "path": "DaliRecordedOutcomesSource.administration_reference",
+        "short": "administration_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOutcomesSource.reaction_reference",
+        "path": "DaliRecordedOutcomesSource.reaction_reference",
+        "short": "reaction_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOutcomesSource.recorded_time",
+        "path": "DaliRecordedOutcomesSource.recorded_time",
+        "short": "recorded_time",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "instant"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOutcomesSource.observation_code",
+        "path": "DaliRecordedOutcomesSource.observation_code",
+        "short": "observation_code",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOutcomesSource.observation_value",
+        "path": "DaliRecordedOutcomesSource.observation_value",
+        "short": "observation_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOutcomesSource.effective_period",
+        "path": "DaliRecordedOutcomesSource.effective_period",
+        "short": "effective_period",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Period"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOutcomesSource.status",
+        "path": "DaliRecordedOutcomesSource.status",
+        "short": "status",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOutcomesSource.residual",
+        "path": "DaliRecordedOutcomesSource.residual",
+        "short": "residual",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOutcomesSource.residual.path",
+        "path": "DaliRecordedOutcomesSource.residual.path",
+        "short": "residual.path",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOutcomesSource.residual.state",
+        "path": "DaliRecordedOutcomesSource.residual.state",
+        "short": "residual.state",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOutcomesSource.residual.value_json",
+        "path": "DaliRecordedOutcomesSource.residual.value_json",
+        "short": "residual.value_json",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOutcomesSource.residual.string_value",
+        "path": "DaliRecordedOutcomesSource.residual.string_value",
+        "short": "residual.string_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOutcomesSource.residual.boolean_value",
+        "path": "DaliRecordedOutcomesSource.residual.boolean_value",
+        "short": "residual.boolean_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOutcomesSource.residual.integer_value",
+        "path": "DaliRecordedOutcomesSource.residual.integer_value",
+        "short": "residual.integer_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOutcomesSource.residual.decimal_value",
+        "path": "DaliRecordedOutcomesSource.residual.decimal_value",
+        "short": "residual.decimal_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOutcomesSource.residual.coding_value",
+        "path": "DaliRecordedOutcomesSource.residual.coding_value",
+        "short": "residual.coding_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOutcomesSource.residual.reference_value",
+        "path": "DaliRecordedOutcomesSource.residual.reference_value",
+        "short": "residual.reference_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      }
+    ]
+  }
+}

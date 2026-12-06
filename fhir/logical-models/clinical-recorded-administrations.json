@@ -1,0 +1,564 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "DaliRecordedAdministrationsSource",
+  "url": "https://natosit-dev.github.io/medilacra_dali/fhir/StructureDefinition/DaliRecordedAdministrationsSource",
+  "version": "1.0.0",
+  "name": "DaliRecordedAdministrationsSource",
+  "status": "draft",
+  "fhirVersion": "4.0.1",
+  "kind": "logical",
+  "abstract": false,
+  "type": "DaliRecordedAdministrationsSource",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Element",
+  "derivation": "specialization",
+  "snapshot": {
+    "element": [
+      {
+        "id": "DaliRecordedAdministrationsSource",
+        "path": "DaliRecordedAdministrationsSource",
+        "short": "DALI documented clinical logical source",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "DaliRecordedAdministrationsSource.fhir_id",
+        "path": "DaliRecordedAdministrationsSource.fhir_id",
+        "short": "fhir_id",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAdministrationsSource.source_identifier",
+        "path": "DaliRecordedAdministrationsSource.source_identifier",
+        "short": "source_identifier",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAdministrationsSource.patient_reference",
+        "path": "DaliRecordedAdministrationsSource.patient_reference",
+        "short": "patient_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAdministrationsSource.encounter_reference",
+        "path": "DaliRecordedAdministrationsSource.encounter_reference",
+        "short": "encounter_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAdministrationsSource.actor_reference",
+        "path": "DaliRecordedAdministrationsSource.actor_reference",
+        "short": "actor_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAdministrationsSource.administered_time",
+        "path": "DaliRecordedAdministrationsSource.administered_time",
+        "short": "administered_time",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAdministrationsSource.status",
+        "path": "DaliRecordedAdministrationsSource.status",
+        "short": "status",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAdministrationsSource.order_reference",
+        "path": "DaliRecordedAdministrationsSource.order_reference",
+        "short": "order_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAdministrationsSource.medication_reference",
+        "path": "DaliRecordedAdministrationsSource.medication_reference",
+        "short": "medication_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAdministrationsSource.residual",
+        "path": "DaliRecordedAdministrationsSource.residual",
+        "short": "residual",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAdministrationsSource.residual.path",
+        "path": "DaliRecordedAdministrationsSource.residual.path",
+        "short": "residual.path",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAdministrationsSource.residual.state",
+        "path": "DaliRecordedAdministrationsSource.residual.state",
+        "short": "residual.state",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAdministrationsSource.residual.value_json",
+        "path": "DaliRecordedAdministrationsSource.residual.value_json",
+        "short": "residual.value_json",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAdministrationsSource.residual.string_value",
+        "path": "DaliRecordedAdministrationsSource.residual.string_value",
+        "short": "residual.string_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAdministrationsSource.residual.boolean_value",
+        "path": "DaliRecordedAdministrationsSource.residual.boolean_value",
+        "short": "residual.boolean_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAdministrationsSource.residual.integer_value",
+        "path": "DaliRecordedAdministrationsSource.residual.integer_value",
+        "short": "residual.integer_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAdministrationsSource.residual.decimal_value",
+        "path": "DaliRecordedAdministrationsSource.residual.decimal_value",
+        "short": "residual.decimal_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAdministrationsSource.residual.coding_value",
+        "path": "DaliRecordedAdministrationsSource.residual.coding_value",
+        "short": "residual.coding_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAdministrationsSource.residual.reference_value",
+        "path": "DaliRecordedAdministrationsSource.residual.reference_value",
+        "short": "residual.reference_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAdministrationsSource.administration_dosage",
+        "path": "DaliRecordedAdministrationsSource.administration_dosage",
+        "short": "administration_dosage",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAdministrationsSource.administration_dosage.dose_quantity",
+        "path": "DaliRecordedAdministrationsSource.administration_dosage.dose_quantity",
+        "short": "administration_dosage.dose_quantity",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Quantity"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAdministrationsSource.administration_dosage.route_concept",
+        "path": "DaliRecordedAdministrationsSource.administration_dosage.route_concept",
+        "short": "administration_dosage.route_concept",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ]
+      }
+    ]
+  },
+  "differential": {
+    "element": [
+      {
+        "id": "DaliRecordedAdministrationsSource",
+        "path": "DaliRecordedAdministrationsSource",
+        "short": "DALI documented clinical logical source",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "DaliRecordedAdministrationsSource.fhir_id",
+        "path": "DaliRecordedAdministrationsSource.fhir_id",
+        "short": "fhir_id",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAdministrationsSource.source_identifier",
+        "path": "DaliRecordedAdministrationsSource.source_identifier",
+        "short": "source_identifier",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAdministrationsSource.patient_reference",
+        "path": "DaliRecordedAdministrationsSource.patient_reference",
+        "short": "patient_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAdministrationsSource.encounter_reference",
+        "path": "DaliRecordedAdministrationsSource.encounter_reference",
+        "short": "encounter_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAdministrationsSource.actor_reference",
+        "path": "DaliRecordedAdministrationsSource.actor_reference",
+        "short": "actor_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAdministrationsSource.administered_time",
+        "path": "DaliRecordedAdministrationsSource.administered_time",
+        "short": "administered_time",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAdministrationsSource.status",
+        "path": "DaliRecordedAdministrationsSource.status",
+        "short": "status",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAdministrationsSource.order_reference",
+        "path": "DaliRecordedAdministrationsSource.order_reference",
+        "short": "order_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAdministrationsSource.medication_reference",
+        "path": "DaliRecordedAdministrationsSource.medication_reference",
+        "short": "medication_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAdministrationsSource.residual",
+        "path": "DaliRecordedAdministrationsSource.residual",
+        "short": "residual",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAdministrationsSource.residual.path",
+        "path": "DaliRecordedAdministrationsSource.residual.path",
+        "short": "residual.path",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAdministrationsSource.residual.state",
+        "path": "DaliRecordedAdministrationsSource.residual.state",
+        "short": "residual.state",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAdministrationsSource.residual.value_json",
+        "path": "DaliRecordedAdministrationsSource.residual.value_json",
+        "short": "residual.value_json",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAdministrationsSource.residual.string_value",
+        "path": "DaliRecordedAdministrationsSource.residual.string_value",
+        "short": "residual.string_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAdministrationsSource.residual.boolean_value",
+        "path": "DaliRecordedAdministrationsSource.residual.boolean_value",
+        "short": "residual.boolean_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAdministrationsSource.residual.integer_value",
+        "path": "DaliRecordedAdministrationsSource.residual.integer_value",
+        "short": "residual.integer_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAdministrationsSource.residual.decimal_value",
+        "path": "DaliRecordedAdministrationsSource.residual.decimal_value",
+        "short": "residual.decimal_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAdministrationsSource.residual.coding_value",
+        "path": "DaliRecordedAdministrationsSource.residual.coding_value",
+        "short": "residual.coding_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAdministrationsSource.residual.reference_value",
+        "path": "DaliRecordedAdministrationsSource.residual.reference_value",
+        "short": "residual.reference_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAdministrationsSource.administration_dosage",
+        "path": "DaliRecordedAdministrationsSource.administration_dosage",
+        "short": "administration_dosage",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAdministrationsSource.administration_dosage.dose_quantity",
+        "path": "DaliRecordedAdministrationsSource.administration_dosage.dose_quantity",
+        "short": "administration_dosage.dose_quantity",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Quantity"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAdministrationsSource.administration_dosage.route_concept",
+        "path": "DaliRecordedAdministrationsSource.administration_dosage.route_concept",
+        "short": "administration_dosage.route_concept",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ]
+      }
+    ]
+  }
+}

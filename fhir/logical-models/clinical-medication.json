@@ -1,0 +1,84 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "DaliMedicationSource",
+  "url": "https://natosit-dev.github.io/medilacra_dali/fhir/StructureDefinition/DaliMedicationSource",
+  "version": "1.0.0",
+  "name": "DaliMedicationSource",
+  "status": "draft",
+  "fhirVersion": "4.0.1",
+  "kind": "logical",
+  "abstract": false,
+  "type": "DaliMedicationSource",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Element",
+  "derivation": "specialization",
+  "snapshot": {
+    "element": [
+      {
+        "id": "DaliMedicationSource",
+        "path": "DaliMedicationSource",
+        "short": "DALI documented clinical logical source",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "DaliMedicationSource.fhir_id",
+        "path": "DaliMedicationSource.fhir_id",
+        "short": "fhir_id",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliMedicationSource.medication_code",
+        "path": "DaliMedicationSource.medication_code",
+        "short": "medication_code",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ]
+      }
+    ]
+  },
+  "differential": {
+    "element": [
+      {
+        "id": "DaliMedicationSource",
+        "path": "DaliMedicationSource",
+        "short": "DALI documented clinical logical source",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "DaliMedicationSource.fhir_id",
+        "path": "DaliMedicationSource.fhir_id",
+        "short": "fhir_id",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliMedicationSource.medication_code",
+        "path": "DaliMedicationSource.medication_code",
+        "short": "medication_code",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ]
+      }
+    ]
+  }
+}

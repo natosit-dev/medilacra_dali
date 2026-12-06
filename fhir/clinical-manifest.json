@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "residual_extension": "fhir/extensions/clinical-source-residual.json",
+  "resources": {
+    "recorded_allergies": {
+      "target": "AllergyIntolerance",
+      "model": "fhir/logical-models/clinical-recorded-allergies.json",
+      "maps": {
+        "strict": "fhir/mappings/clinical-recorded-allergies-strict.json",
+        "workflow": "fhir/mappings/clinical-recorded-allergies-workflow.json"
+      }
+    },
+    "recorded_orders": {
+      "target": "MedicationRequest",
+      "model": "fhir/logical-models/clinical-recorded-orders.json",
+      "maps": {
+        "strict": "fhir/mappings/clinical-recorded-orders-strict.json",
+        "workflow": "fhir/mappings/clinical-recorded-orders-workflow.json"
+      }
+    },
+    "recorded_administrations": {
+      "target": "MedicationAdministration",
+      "model": "fhir/logical-models/clinical-recorded-administrations.json",
+      "maps": {
+        "strict": "fhir/mappings/clinical-recorded-administrations-strict.json",
+        "workflow": "fhir/mappings/clinical-recorded-administrations-workflow.json"
+      }
+    },
+    "recorded_reactions": {
+      "target": "Observation",
+      "model": "fhir/logical-models/clinical-recorded-reactions.json",
+      "maps": {
+        "strict": "fhir/mappings/clinical-recorded-reactions-strict.json",
+        "workflow": "fhir/mappings/clinical-recorded-reactions-workflow.json"
+      }
+    },
+    "recorded_outcomes": {
+      "target": "Observation",
+      "model": "fhir/logical-models/clinical-recorded-outcomes.json",
+      "maps": {
+        "strict": "fhir/mappings/clinical-recorded-outcomes-strict.json",
+        "workflow": "fhir/mappings/clinical-recorded-outcomes-workflow.json"
+      }
+    },
+    "recorded_conditions": {
+      "target": "Condition",
+      "model": "fhir/logical-models/clinical-recorded-conditions.json",
+      "maps": {
+        "strict": "fhir/mappings/clinical-recorded-conditions-strict.json",
+        "workflow": "fhir/mappings/clinical-recorded-conditions-workflow.json"
+      }
+    },
+    "clinical_notes": {
+      "target": "DocumentReference",
+      "model": "fhir/logical-models/clinical-clinical-notes.json",
+      "maps": {
+        "strict": "fhir/mappings/clinical-clinical-notes-strict.json",
+        "workflow": "fhir/mappings/clinical-clinical-notes-workflow.json"
+      }
+    },
+    "medication": {
+      "target": "Medication",
+      "model": "fhir/logical-models/clinical-medication.json",
+      "maps": {
+        "strict": "fhir/mappings/clinical-medication-strict.json",
+        "workflow": "fhir/mappings/clinical-medication-workflow.json"
+      }
+    }
+  }
+}

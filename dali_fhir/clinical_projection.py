@@ -112,7 +112,11 @@ def project_clinical(context,variant="workflow"):
         def link(field,target,expected):
             mark(field)
             if r.get(field) is not None:
-                s[target]=docref(r[field],expected,r["patient_id"])
+                ref=docref(r[field],expected,r["patient_id"])
+                if table in ("recorded_reactions","recorded_outcomes"):
+                    rr=residual_entry("/"+field,r[field]);rr.pop("string_value",None)
+                    rr["reference_value"]={"reference":ref};residual.append(rr)
+                else:s[target]=ref
         def actor(field,target,allowed=None):
             mark(field)
             ref=refs.get(field)
@@ -159,6 +163,7 @@ def project_clinical(context,variant="workflow"):
                     if key=="reaction_documentation_id" and value is not ... and value is not None:
                         ref=docref(value,("recorded_reactions",),r["patient_id"])
                         residual.append(residual_entry(p+"/"+key,value))
+                        residual[-1].pop("string_value",None)
                         residual[-1]["reference_value"]={"reference":ref}
                     elif key not in detail or value is None or value in ("",[],{}) or key=="severity" and "severity" not in out:
                         retain(p+"/"+key,value)
@@ -212,7 +217,16 @@ def project_clinical(context,variant="workflow"):
                 for j,key in enumerate(sec["documentation_ids"]):
                     ref=docref(key,TABLES,r["patient_id"])
                     rr=residual_entry("/sections/"+str(i)+"/documentation_ids/"+str(j),key)
-                    rr["reference_value"]={"reference":ref};residual.append(rr)
+                    rr.pop("string_value",None);rr["reference_value"]={"reference":ref};residual.append(rr)
+        if table=="recorded_orders":
+            q=s.pop("dose_quantity",None);route=s.pop("route_concept",None)
+            dosage={}
+            if q:dosage["doseAndRate"]=[{"doseQuantity":q}]
+            if route:dosage["route"]=route
+            if dosage:s["dosage"]=dosage
+        if table=="recorded_administrations":
+            dosage={k:s.pop(k) for k in ("dose_quantity","route_concept") if k in s}
+            if dosage:s["administration_dosage"]=dosage
         # Explicit missing/null/empty states for all defined fields, plus any unmapped content.
         # Don't double-capture a residual path already emitted.
         schema=2 if table=="recorded_conditions" or "criticality" in r or "reaction_uncertainty" in r else 1

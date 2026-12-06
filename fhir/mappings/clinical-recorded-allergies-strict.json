@@ -1,0 +1,921 @@
+{
+  "resourceType": "StructureMap",
+  "id": "DaliRecordedAllergiesSourceMapStrict",
+  "url": "https://natosit-dev.github.io/medilacra_dali/fhir/StructureMap/DaliRecordedAllergiesSourceMapStrict",
+  "version": "1.0.0",
+  "name": "DaliRecordedAllergiesSourceMapStrict",
+  "status": "draft",
+  "structure": [
+    {
+      "url": "https://natosit-dev.github.io/medilacra_dali/fhir/StructureDefinition/DaliRecordedAllergiesSource",
+      "mode": "source",
+      "alias": "DaliRecordedAllergiesSource"
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/AllergyIntolerance",
+      "mode": "target",
+      "alias": "AllergyIntolerance"
+    }
+  ],
+  "group": [
+    {
+      "name": "main",
+      "typeMode": "none",
+      "input": [
+        {
+          "name": "src",
+          "type": "DaliRecordedAllergiesSource",
+          "mode": "source"
+        },
+        {
+          "name": "tgt",
+          "type": "AllergyIntolerance",
+          "mode": "target"
+        }
+      ],
+      "rule": [
+        {
+          "name": "identity",
+          "source": [
+            {
+              "context": "src",
+              "element": "fhir_id",
+              "variable": "v"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "id",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "v"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "identifier",
+          "source": [
+            {
+              "context": "src",
+              "element": "source_identifier",
+              "variable": "v"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "identifier",
+              "transform": "create",
+              "parameter": [
+                {
+                  "valueString": "Identifier"
+                }
+              ],
+              "variable": "ident"
+            },
+            {
+              "context": "ident",
+              "contextType": "variable",
+              "element": "value",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "v"
+                }
+              ]
+            },
+            {
+              "context": "ident",
+              "contextType": "variable",
+              "element": "system",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueString": "https://natosit-dev.github.io/medilacra_dali/identifier/documentation"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "patient",
+          "source": [
+            {
+              "context": "src",
+              "element": "patient_reference",
+              "variable": "v"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "patient",
+              "transform": "create",
+              "parameter": [
+                {
+                  "valueString": "Reference"
+                }
+              ],
+              "variable": "ref"
+            },
+            {
+              "context": "ref",
+              "contextType": "variable",
+              "element": "reference",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "v"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "encounter",
+          "source": [
+            {
+              "context": "src",
+              "element": "encounter_reference",
+              "variable": "v"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "encounter",
+              "transform": "create",
+              "parameter": [
+                {
+                  "valueString": "Reference"
+                }
+              ],
+              "variable": "ref"
+            },
+            {
+              "context": "ref",
+              "contextType": "variable",
+              "element": "reference",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "v"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "recorder",
+          "source": [
+            {
+              "context": "src",
+              "element": "author_reference",
+              "variable": "v"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "recorder",
+              "transform": "create",
+              "parameter": [
+                {
+                  "valueString": "Reference"
+                }
+              ],
+              "variable": "ref"
+            },
+            {
+              "context": "ref",
+              "contextType": "variable",
+              "element": "reference",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "v"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "recorded",
+          "source": [
+            {
+              "context": "src",
+              "element": "recorded_time",
+              "variable": "v"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "recordedDate",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "v"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "onset",
+          "source": [
+            {
+              "context": "src",
+              "element": "onset_time",
+              "variable": "v"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "onset",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "v"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "type",
+          "source": [
+            {
+              "context": "src",
+              "element": "asserted_type",
+              "variable": "v"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "type",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "v"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "clinical",
+          "source": [
+            {
+              "context": "src",
+              "element": "clinical_status",
+              "variable": "v"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "clinicalStatus",
+              "transform": "cc",
+              "parameter": [
+                {
+                  "valueString": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical"
+                },
+                {
+                  "valueId": "v"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "verification",
+          "source": [
+            {
+              "context": "src",
+              "element": "verification_status",
+              "variable": "v"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "verificationStatus",
+              "transform": "cc",
+              "parameter": [
+                {
+                  "valueString": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification"
+                },
+                {
+                  "valueId": "v"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "criticality",
+          "source": [
+            {
+              "context": "src",
+              "element": "criticality",
+              "variable": "v"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "criticality",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "v"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "substance",
+          "source": [
+            {
+              "context": "src",
+              "element": "substance_concept",
+              "variable": "v"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "code",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "v"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "reaction",
+          "source": [
+            {
+              "context": "src",
+              "element": "reactions",
+              "variable": "r"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "reaction",
+              "variable": "rx"
+            }
+          ],
+          "rule": [
+            {
+              "name": "manifestation",
+              "source": [
+                {
+                  "context": "r",
+                  "element": "manifestation_concept",
+                  "variable": "v"
+                }
+              ],
+              "target": [
+                {
+                  "context": "rx",
+                  "contextType": "variable",
+                  "element": "manifestation",
+                  "transform": "copy",
+                  "parameter": [
+                    {
+                      "valueId": "v"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "severity",
+              "source": [
+                {
+                  "context": "r",
+                  "element": "severity",
+                  "variable": "v"
+                }
+              ],
+              "target": [
+                {
+                  "context": "rx",
+                  "contextType": "variable",
+                  "element": "severity",
+                  "transform": "copy",
+                  "parameter": [
+                    {
+                      "valueId": "v"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "sourceState",
+          "source": [
+            {
+              "context": "src",
+              "element": "residual",
+              "variable": "r"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "extension",
+              "transform": "create",
+              "parameter": [
+                {
+                  "valueString": "Extension"
+                }
+              ],
+              "variable": "ex"
+            },
+            {
+              "context": "ex",
+              "contextType": "variable",
+              "element": "url",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueString": "https://natosit-dev.github.io/medilacra_dali/fhir/StructureDefinition/ClinicalSourceResidual"
+                }
+              ]
+            },
+            {
+              "context": "ex",
+              "contextType": "variable",
+              "element": "extension",
+              "transform": "create",
+              "parameter": [
+                {
+                  "valueString": "Extension"
+                }
+              ],
+              "variable": "f"
+            },
+            {
+              "context": "f",
+              "contextType": "variable",
+              "element": "url",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueString": "field"
+                }
+              ]
+            }
+          ],
+          "rule": [
+            {
+              "name": "path",
+              "source": [
+                {
+                  "context": "r",
+                  "element": "path",
+                  "variable": "v"
+                }
+              ],
+              "target": [
+                {
+                  "context": "f",
+                  "contextType": "variable",
+                  "element": "extension",
+                  "transform": "create",
+                  "parameter": [
+                    {
+                      "valueString": "Extension"
+                    }
+                  ],
+                  "variable": "leaf"
+                },
+                {
+                  "context": "leaf",
+                  "contextType": "variable",
+                  "element": "url",
+                  "transform": "copy",
+                  "parameter": [
+                    {
+                      "valueString": "path"
+                    }
+                  ]
+                },
+                {
+                  "context": "leaf",
+                  "contextType": "variable",
+                  "element": "value",
+                  "transform": "copy",
+                  "parameter": [
+                    {
+                      "valueId": "v"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "state",
+              "source": [
+                {
+                  "context": "r",
+                  "element": "state",
+                  "variable": "v"
+                }
+              ],
+              "target": [
+                {
+                  "context": "f",
+                  "contextType": "variable",
+                  "element": "extension",
+                  "transform": "create",
+                  "parameter": [
+                    {
+                      "valueString": "Extension"
+                    }
+                  ],
+                  "variable": "leaf"
+                },
+                {
+                  "context": "leaf",
+                  "contextType": "variable",
+                  "element": "url",
+                  "transform": "copy",
+                  "parameter": [
+                    {
+                      "valueString": "state"
+                    }
+                  ]
+                },
+                {
+                  "context": "leaf",
+                  "contextType": "variable",
+                  "element": "value",
+                  "transform": "copy",
+                  "parameter": [
+                    {
+                      "valueId": "v"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "value",
+              "source": [
+                {
+                  "context": "r",
+                  "element": "value_json",
+                  "variable": "v"
+                }
+              ],
+              "target": [
+                {
+                  "context": "f",
+                  "contextType": "variable",
+                  "element": "extension",
+                  "transform": "create",
+                  "parameter": [
+                    {
+                      "valueString": "Extension"
+                    }
+                  ],
+                  "variable": "leaf"
+                },
+                {
+                  "context": "leaf",
+                  "contextType": "variable",
+                  "element": "url",
+                  "transform": "copy",
+                  "parameter": [
+                    {
+                      "valueString": "value"
+                    }
+                  ]
+                },
+                {
+                  "context": "leaf",
+                  "contextType": "variable",
+                  "element": "value",
+                  "transform": "copy",
+                  "parameter": [
+                    {
+                      "valueId": "v"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "typedstringvalue",
+              "source": [
+                {
+                  "context": "r",
+                  "element": "string_value",
+                  "variable": "v"
+                }
+              ],
+              "target": [
+                {
+                  "context": "f",
+                  "contextType": "variable",
+                  "element": "extension",
+                  "transform": "create",
+                  "parameter": [
+                    {
+                      "valueString": "Extension"
+                    }
+                  ],
+                  "variable": "leaf"
+                },
+                {
+                  "context": "leaf",
+                  "contextType": "variable",
+                  "element": "url",
+                  "transform": "copy",
+                  "parameter": [
+                    {
+                      "valueString": "typed"
+                    }
+                  ]
+                },
+                {
+                  "context": "leaf",
+                  "contextType": "variable",
+                  "element": "value",
+                  "transform": "copy",
+                  "parameter": [
+                    {
+                      "valueId": "v"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "typedbooleanvalue",
+              "source": [
+                {
+                  "context": "r",
+                  "element": "boolean_value",
+                  "variable": "v"
+                }
+              ],
+              "target": [
+                {
+                  "context": "f",
+                  "contextType": "variable",
+                  "element": "extension",
+                  "transform": "create",
+                  "parameter": [
+                    {
+                      "valueString": "Extension"
+                    }
+                  ],
+                  "variable": "leaf"
+                },
+                {
+                  "context": "leaf",
+                  "contextType": "variable",
+                  "element": "url",
+                  "transform": "copy",
+                  "parameter": [
+                    {
+                      "valueString": "typed"
+                    }
+                  ]
+                },
+                {
+                  "context": "leaf",
+                  "contextType": "variable",
+                  "element": "value",
+                  "transform": "copy",
+                  "parameter": [
+                    {
+                      "valueId": "v"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "typedintegervalue",
+              "source": [
+                {
+                  "context": "r",
+                  "element": "integer_value",
+                  "variable": "v"
+                }
+              ],
+              "target": [
+                {
+                  "context": "f",
+                  "contextType": "variable",
+                  "element": "extension",
+                  "transform": "create",
+                  "parameter": [
+                    {
+                      "valueString": "Extension"
+                    }
+                  ],
+                  "variable": "leaf"
+                },
+                {
+                  "context": "leaf",
+                  "contextType": "variable",
+                  "element": "url",
+                  "transform": "copy",
+                  "parameter": [
+                    {
+                      "valueString": "typed"
+                    }
+                  ]
+                },
+                {
+                  "context": "leaf",
+                  "contextType": "variable",
+                  "element": "value",
+                  "transform": "copy",
+                  "parameter": [
+                    {
+                      "valueId": "v"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "typeddecimalvalue",
+              "source": [
+                {
+                  "context": "r",
+                  "element": "decimal_value",
+                  "variable": "v"
+                }
+              ],
+              "target": [
+                {
+                  "context": "f",
+                  "contextType": "variable",
+                  "element": "extension",
+                  "transform": "create",
+                  "parameter": [
+                    {
+                      "valueString": "Extension"
+                    }
+                  ],
+                  "variable": "leaf"
+                },
+                {
+                  "context": "leaf",
+                  "contextType": "variable",
+                  "element": "url",
+                  "transform": "copy",
+                  "parameter": [
+                    {
+                      "valueString": "typed"
+                    }
+                  ]
+                },
+                {
+                  "context": "leaf",
+                  "contextType": "variable",
+                  "element": "value",
+                  "transform": "copy",
+                  "parameter": [
+                    {
+                      "valueId": "v"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "typedcodingvalue",
+              "source": [
+                {
+                  "context": "r",
+                  "element": "coding_value",
+                  "variable": "v"
+                }
+              ],
+              "target": [
+                {
+                  "context": "f",
+                  "contextType": "variable",
+                  "element": "extension",
+                  "transform": "create",
+                  "parameter": [
+                    {
+                      "valueString": "Extension"
+                    }
+                  ],
+                  "variable": "leaf"
+                },
+                {
+                  "context": "leaf",
+                  "contextType": "variable",
+                  "element": "url",
+                  "transform": "copy",
+                  "parameter": [
+                    {
+                      "valueString": "typed"
+                    }
+                  ]
+                },
+                {
+                  "context": "leaf",
+                  "contextType": "variable",
+                  "element": "value",
+                  "transform": "copy",
+                  "parameter": [
+                    {
+                      "valueId": "v"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "typedreferencevalue",
+              "source": [
+                {
+                  "context": "r",
+                  "element": "reference_value",
+                  "variable": "v"
+                }
+              ],
+              "target": [
+                {
+                  "context": "f",
+                  "contextType": "variable",
+                  "element": "extension",
+                  "transform": "create",
+                  "parameter": [
+                    {
+                      "valueString": "Extension"
+                    }
+                  ],
+                  "variable": "leaf"
+                },
+                {
+                  "context": "leaf",
+                  "contextType": "variable",
+                  "element": "url",
+                  "transform": "copy",
+                  "parameter": [
+                    {
+                      "valueString": "typed"
+                    }
+                  ]
+                },
+                {
+                  "context": "leaf",
+                  "contextType": "variable",
+                  "element": "value",
+                  "transform": "copy",
+                  "parameter": [
+                    {
+                      "valueId": "v"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

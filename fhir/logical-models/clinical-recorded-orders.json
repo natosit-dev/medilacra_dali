@@ -1,0 +1,516 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "DaliRecordedOrdersSource",
+  "url": "https://natosit-dev.github.io/medilacra_dali/fhir/StructureDefinition/DaliRecordedOrdersSource",
+  "version": "1.0.0",
+  "name": "DaliRecordedOrdersSource",
+  "status": "draft",
+  "fhirVersion": "4.0.1",
+  "kind": "logical",
+  "abstract": false,
+  "type": "DaliRecordedOrdersSource",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Element",
+  "derivation": "specialization",
+  "snapshot": {
+    "element": [
+      {
+        "id": "DaliRecordedOrdersSource",
+        "path": "DaliRecordedOrdersSource",
+        "short": "DALI documented clinical logical source",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "DaliRecordedOrdersSource.fhir_id",
+        "path": "DaliRecordedOrdersSource.fhir_id",
+        "short": "fhir_id",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOrdersSource.source_identifier",
+        "path": "DaliRecordedOrdersSource.source_identifier",
+        "short": "source_identifier",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOrdersSource.patient_reference",
+        "path": "DaliRecordedOrdersSource.patient_reference",
+        "short": "patient_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOrdersSource.encounter_reference",
+        "path": "DaliRecordedOrdersSource.encounter_reference",
+        "short": "encounter_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOrdersSource.author_reference",
+        "path": "DaliRecordedOrdersSource.author_reference",
+        "short": "author_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOrdersSource.ordered_time",
+        "path": "DaliRecordedOrdersSource.ordered_time",
+        "short": "ordered_time",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOrdersSource.status",
+        "path": "DaliRecordedOrdersSource.status",
+        "short": "status",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOrdersSource.intent",
+        "path": "DaliRecordedOrdersSource.intent",
+        "short": "intent",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOrdersSource.medication_reference",
+        "path": "DaliRecordedOrdersSource.medication_reference",
+        "short": "medication_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOrdersSource.residual",
+        "path": "DaliRecordedOrdersSource.residual",
+        "short": "residual",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOrdersSource.residual.path",
+        "path": "DaliRecordedOrdersSource.residual.path",
+        "short": "residual.path",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOrdersSource.residual.state",
+        "path": "DaliRecordedOrdersSource.residual.state",
+        "short": "residual.state",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOrdersSource.residual.value_json",
+        "path": "DaliRecordedOrdersSource.residual.value_json",
+        "short": "residual.value_json",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOrdersSource.residual.string_value",
+        "path": "DaliRecordedOrdersSource.residual.string_value",
+        "short": "residual.string_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOrdersSource.residual.boolean_value",
+        "path": "DaliRecordedOrdersSource.residual.boolean_value",
+        "short": "residual.boolean_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOrdersSource.residual.integer_value",
+        "path": "DaliRecordedOrdersSource.residual.integer_value",
+        "short": "residual.integer_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOrdersSource.residual.decimal_value",
+        "path": "DaliRecordedOrdersSource.residual.decimal_value",
+        "short": "residual.decimal_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOrdersSource.residual.coding_value",
+        "path": "DaliRecordedOrdersSource.residual.coding_value",
+        "short": "residual.coding_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOrdersSource.residual.reference_value",
+        "path": "DaliRecordedOrdersSource.residual.reference_value",
+        "short": "residual.reference_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOrdersSource.dosage",
+        "path": "DaliRecordedOrdersSource.dosage",
+        "short": "dosage",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Dosage"
+          }
+        ]
+      }
+    ]
+  },
+  "differential": {
+    "element": [
+      {
+        "id": "DaliRecordedOrdersSource",
+        "path": "DaliRecordedOrdersSource",
+        "short": "DALI documented clinical logical source",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "DaliRecordedOrdersSource.fhir_id",
+        "path": "DaliRecordedOrdersSource.fhir_id",
+        "short": "fhir_id",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOrdersSource.source_identifier",
+        "path": "DaliRecordedOrdersSource.source_identifier",
+        "short": "source_identifier",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOrdersSource.patient_reference",
+        "path": "DaliRecordedOrdersSource.patient_reference",
+        "short": "patient_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOrdersSource.encounter_reference",
+        "path": "DaliRecordedOrdersSource.encounter_reference",
+        "short": "encounter_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOrdersSource.author_reference",
+        "path": "DaliRecordedOrdersSource.author_reference",
+        "short": "author_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOrdersSource.ordered_time",
+        "path": "DaliRecordedOrdersSource.ordered_time",
+        "short": "ordered_time",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOrdersSource.status",
+        "path": "DaliRecordedOrdersSource.status",
+        "short": "status",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOrdersSource.intent",
+        "path": "DaliRecordedOrdersSource.intent",
+        "short": "intent",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOrdersSource.medication_reference",
+        "path": "DaliRecordedOrdersSource.medication_reference",
+        "short": "medication_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOrdersSource.residual",
+        "path": "DaliRecordedOrdersSource.residual",
+        "short": "residual",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOrdersSource.residual.path",
+        "path": "DaliRecordedOrdersSource.residual.path",
+        "short": "residual.path",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOrdersSource.residual.state",
+        "path": "DaliRecordedOrdersSource.residual.state",
+        "short": "residual.state",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOrdersSource.residual.value_json",
+        "path": "DaliRecordedOrdersSource.residual.value_json",
+        "short": "residual.value_json",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOrdersSource.residual.string_value",
+        "path": "DaliRecordedOrdersSource.residual.string_value",
+        "short": "residual.string_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOrdersSource.residual.boolean_value",
+        "path": "DaliRecordedOrdersSource.residual.boolean_value",
+        "short": "residual.boolean_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOrdersSource.residual.integer_value",
+        "path": "DaliRecordedOrdersSource.residual.integer_value",
+        "short": "residual.integer_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOrdersSource.residual.decimal_value",
+        "path": "DaliRecordedOrdersSource.residual.decimal_value",
+        "short": "residual.decimal_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOrdersSource.residual.coding_value",
+        "path": "DaliRecordedOrdersSource.residual.coding_value",
+        "short": "residual.coding_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOrdersSource.residual.reference_value",
+        "path": "DaliRecordedOrdersSource.residual.reference_value",
+        "short": "residual.reference_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedOrdersSource.dosage",
+        "path": "DaliRecordedOrdersSource.dosage",
+        "short": "dosage",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Dosage"
+          }
+        ]
+      }
+    ]
+  }
+}

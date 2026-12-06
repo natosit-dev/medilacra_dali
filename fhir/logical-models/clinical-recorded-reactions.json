@@ -1,0 +1,540 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "DaliRecordedReactionsSource",
+  "url": "https://natosit-dev.github.io/medilacra_dali/fhir/StructureDefinition/DaliRecordedReactionsSource",
+  "version": "1.0.0",
+  "name": "DaliRecordedReactionsSource",
+  "status": "draft",
+  "fhirVersion": "4.0.1",
+  "kind": "logical",
+  "abstract": false,
+  "type": "DaliRecordedReactionsSource",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Element",
+  "derivation": "specialization",
+  "snapshot": {
+    "element": [
+      {
+        "id": "DaliRecordedReactionsSource",
+        "path": "DaliRecordedReactionsSource",
+        "short": "DALI documented clinical logical source",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "DaliRecordedReactionsSource.fhir_id",
+        "path": "DaliRecordedReactionsSource.fhir_id",
+        "short": "fhir_id",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedReactionsSource.source_identifier",
+        "path": "DaliRecordedReactionsSource.source_identifier",
+        "short": "source_identifier",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedReactionsSource.patient_reference",
+        "path": "DaliRecordedReactionsSource.patient_reference",
+        "short": "patient_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedReactionsSource.encounter_reference",
+        "path": "DaliRecordedReactionsSource.encounter_reference",
+        "short": "encounter_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedReactionsSource.reporter_reference",
+        "path": "DaliRecordedReactionsSource.reporter_reference",
+        "short": "reporter_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedReactionsSource.administration_reference",
+        "path": "DaliRecordedReactionsSource.administration_reference",
+        "short": "administration_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedReactionsSource.recorded_time",
+        "path": "DaliRecordedReactionsSource.recorded_time",
+        "short": "recorded_time",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "instant"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedReactionsSource.observation_code",
+        "path": "DaliRecordedReactionsSource.observation_code",
+        "short": "observation_code",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedReactionsSource.observation_value",
+        "path": "DaliRecordedReactionsSource.observation_value",
+        "short": "observation_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedReactionsSource.effective_period",
+        "path": "DaliRecordedReactionsSource.effective_period",
+        "short": "effective_period",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Period"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedReactionsSource.status",
+        "path": "DaliRecordedReactionsSource.status",
+        "short": "status",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedReactionsSource.residual",
+        "path": "DaliRecordedReactionsSource.residual",
+        "short": "residual",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedReactionsSource.residual.path",
+        "path": "DaliRecordedReactionsSource.residual.path",
+        "short": "residual.path",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedReactionsSource.residual.state",
+        "path": "DaliRecordedReactionsSource.residual.state",
+        "short": "residual.state",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedReactionsSource.residual.value_json",
+        "path": "DaliRecordedReactionsSource.residual.value_json",
+        "short": "residual.value_json",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedReactionsSource.residual.string_value",
+        "path": "DaliRecordedReactionsSource.residual.string_value",
+        "short": "residual.string_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedReactionsSource.residual.boolean_value",
+        "path": "DaliRecordedReactionsSource.residual.boolean_value",
+        "short": "residual.boolean_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedReactionsSource.residual.integer_value",
+        "path": "DaliRecordedReactionsSource.residual.integer_value",
+        "short": "residual.integer_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedReactionsSource.residual.decimal_value",
+        "path": "DaliRecordedReactionsSource.residual.decimal_value",
+        "short": "residual.decimal_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedReactionsSource.residual.coding_value",
+        "path": "DaliRecordedReactionsSource.residual.coding_value",
+        "short": "residual.coding_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedReactionsSource.residual.reference_value",
+        "path": "DaliRecordedReactionsSource.residual.reference_value",
+        "short": "residual.reference_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      }
+    ]
+  },
+  "differential": {
+    "element": [
+      {
+        "id": "DaliRecordedReactionsSource",
+        "path": "DaliRecordedReactionsSource",
+        "short": "DALI documented clinical logical source",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "DaliRecordedReactionsSource.fhir_id",
+        "path": "DaliRecordedReactionsSource.fhir_id",
+        "short": "fhir_id",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedReactionsSource.source_identifier",
+        "path": "DaliRecordedReactionsSource.source_identifier",
+        "short": "source_identifier",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedReactionsSource.patient_reference",
+        "path": "DaliRecordedReactionsSource.patient_reference",
+        "short": "patient_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedReactionsSource.encounter_reference",
+        "path": "DaliRecordedReactionsSource.encounter_reference",
+        "short": "encounter_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedReactionsSource.reporter_reference",
+        "path": "DaliRecordedReactionsSource.reporter_reference",
+        "short": "reporter_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedReactionsSource.administration_reference",
+        "path": "DaliRecordedReactionsSource.administration_reference",
+        "short": "administration_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedReactionsSource.recorded_time",
+        "path": "DaliRecordedReactionsSource.recorded_time",
+        "short": "recorded_time",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "instant"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedReactionsSource.observation_code",
+        "path": "DaliRecordedReactionsSource.observation_code",
+        "short": "observation_code",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedReactionsSource.observation_value",
+        "path": "DaliRecordedReactionsSource.observation_value",
+        "short": "observation_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedReactionsSource.effective_period",
+        "path": "DaliRecordedReactionsSource.effective_period",
+        "short": "effective_period",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Period"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedReactionsSource.status",
+        "path": "DaliRecordedReactionsSource.status",
+        "short": "status",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedReactionsSource.residual",
+        "path": "DaliRecordedReactionsSource.residual",
+        "short": "residual",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedReactionsSource.residual.path",
+        "path": "DaliRecordedReactionsSource.residual.path",
+        "short": "residual.path",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedReactionsSource.residual.state",
+        "path": "DaliRecordedReactionsSource.residual.state",
+        "short": "residual.state",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedReactionsSource.residual.value_json",
+        "path": "DaliRecordedReactionsSource.residual.value_json",
+        "short": "residual.value_json",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedReactionsSource.residual.string_value",
+        "path": "DaliRecordedReactionsSource.residual.string_value",
+        "short": "residual.string_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedReactionsSource.residual.boolean_value",
+        "path": "DaliRecordedReactionsSource.residual.boolean_value",
+        "short": "residual.boolean_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedReactionsSource.residual.integer_value",
+        "path": "DaliRecordedReactionsSource.residual.integer_value",
+        "short": "residual.integer_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedReactionsSource.residual.decimal_value",
+        "path": "DaliRecordedReactionsSource.residual.decimal_value",
+        "short": "residual.decimal_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedReactionsSource.residual.coding_value",
+        "path": "DaliRecordedReactionsSource.residual.coding_value",
+        "short": "residual.coding_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedReactionsSource.residual.reference_value",
+        "path": "DaliRecordedReactionsSource.residual.reference_value",
+        "short": "residual.reference_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      }
+    ]
+  }
+}
