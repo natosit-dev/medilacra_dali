@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "version": "1.0.0",
+  "source_register": "config/scenarios/scenario-register.json",
+  "variant": "workflow",
+  "case_count": 32,
+  "source_assertion_count": 732,
+  "expected_validation_errors": {
+    "C03.05": [
+      "MedicationAdministration.medication"
+    ],
+    "C06.13": [
+      "AllergyIntolerance"
+    ]
+  },
+  "default_fields": {
+    "MedicationRequest": {
+      "intent": "order"
+    },
+    "MedicationAdministration": {
+      "status": "completed"
+    },
+    "Observation": {
+      "status": "final"
+    },
+    "DocumentReference": {
+      "status": "current"
+    }
+  },
+  "terminology": "unverified",
+  "source_zone": "America/New_York"
+}
