@@ -56,7 +56,7 @@ def check_evidence(data):
             if key in seen:raise ValueError("Duplicate source execution")
             seen.add(key)
             target=record["target"]
-            if (record["source"]!=item["source"] or record["execution_fingerprint"]!=entry["execution_fingerprint"] or
+            if (record["source"]!=item["source"] or record.get("execution_fingerprint")!=entry["execution_fingerprint"] or
                 digest(target)!=entry["target_sha256"] or record["validation"]["status"]!=entry["validation_status"] or
                 record["transform_status"]!=entry["transform_status"] or record["error"]!=entry["error"] or target!=actual.get(key)):
                 raise ValueError("Execution evidence differs from aggregate: "+key)

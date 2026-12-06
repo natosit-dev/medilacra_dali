@@ -1,0 +1,51 @@
+name: Patient transaction transformation
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'dali_fhir/**'
+      - 'transformation/**'
+      - 'fhir/**'
+      - 'config/transformation/**'
+      - 'tests/test_dali_transaction*.py'
+      - 'infrastructure/compose.matchbox.yml'
+      - '.github/workflows/patient-transaction.yml'
+permissions:
+  contents: read
+jobs:
+  clinical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.18'
+      - run: python -m pip install -r requirements-ui.txt -c constraints.txt
+      - name: Transaction envelope contracts
+        run: python -m pytest -xq tests/test_dali_transaction.py
+      - name: Start pinned engine
+        run: |
+          mkdir -p d4-evidence
+          docker compose -p dali-transaction -f infrastructure/compose.matchbox.yml up -d
+          docker compose -p dali-transaction -f infrastructure/compose.matchbox.yml images > d4-evidence/images.txt
+          for i in $(seq 1 60); do
+            if curl -fsS --max-time 10 http://127.0.0.1:8080/matchboxv3/fhir/metadata > d4-evidence/metadata.json; then exit 0; fi
+            sleep 5
+          done
+          exit 1
+      - name: First complete C01 patient transaction
+        run: DALI_MATCHBOX_LIVE=1 python -m pytest -xq -s tests/test_dali_transaction_live.py --basetemp=d4-evidence/pytest
+      - name: Capture engine logs
+        if: always()
+        run: |
+          mkdir -p d4-evidence
+          docker compose -p dali-transaction -f infrastructure/compose.matchbox.yml logs --no-color > d4-evidence/engine.log 2>&1 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d4-transaction-evidence
+          path: d4-evidence/
+      - name: Stop disposable engine
+        if: always()
+        run: docker compose -p dali-transaction -f infrastructure/compose.matchbox.yml down -v
