@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "configuration_id": "dali-clinical",
+  "version": "1.0.0",
+  "default_variant": "workflow",
+  "variants": {
+    "strict": "No defaults",
+    "workflow": "Explicit structural workflow defaults only"
+  },
+  "workflow_defaults": {
+    "recorded_orders": {
+      "intent": "order"
+    },
+    "recorded_administrations": {
+      "status": "completed"
+    },
+    "recorded_reactions": {
+      "status": "final"
+    },
+    "recorded_outcomes": {
+      "status": "final"
+    },
+    "clinical_notes": {
+      "status": "current"
+    }
+  },
+  "residual_policy": "typed-json-fallback-v1",
+  "medication_identity": "exact-documented-coding-per-attachment",
+  "observation_code_system": "https://natosit-dev.github.io/medilacra_dali/CodeSystem/clinical-observation"
+}
