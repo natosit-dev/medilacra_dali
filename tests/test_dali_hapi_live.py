@@ -16,6 +16,6 @@ def test_receiving_corpus(tmp_path):
     assert corpus["passed"],corpus
     r=persist_corpus(root,corpus["corpus_run_id"],BASE,MATCHBOX)
     assert r["passed"],r
-    assert r["totals"]=={"stored_cases":30,"blocked_cases":2,"resource_instances":462,"unique_resources":404,"readback_fhir_assertions":3599}
+    assert r["totals"]=={"stored_cases":30,"blocked_cases":2,"resource_instances":462,"unique_resources":404,"readback_fhir_assertions":3647}
     assert r["repeat"]["passed"] and r["strict"]["passed"]
     assert r["final_recheck"]["passed"]
