@@ -1,0 +1,40 @@
+# Dedicated synthetic-data lab only. Do not expose on a public interface.
+services:
+  hapi:
+    image: hapiproject/hapi:v8.8.0-1@sha256:34c86fd5805df77c2b9d9c10538050b16ac3dc244352da0ebe4717f931330775
+    ports:
+      - "127.0.0.1:${DALI_HAPI_PORT:-8090}:8080"
+    mem_limit: 3g
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/dali
+      SPRING_DATASOURCE_USERNAME: dali
+      SPRING_DATASOURCE_PASSWORD: dali-local-lab
+      SPRING_DATASOURCE_DRIVER_CLASS_NAME: org.postgresql.Driver
+      SPRING_JPA_PROPERTIES_HIBERNATE_DIALECT: ca.uhn.fhir.jpa.model.dialect.HapiFhirPostgresDialect
+      SPRING_AI_MCP_SERVER_ENABLED: "false"
+      HAPI_FHIR_FHIR_VERSION: R4
+      HAPI_FHIR_CLIENT_ID_STRATEGY: ALPHANUMERIC
+      HAPI_FHIR_ENFORCE_REFERENTIAL_INTEGRITY_ON_WRITE: "true"
+      HAPI_FHIR_AUTO_CREATE_PLACEHOLDER_REFERENCE_TARGETS: "false"
+      HAPI_FHIR_ALLOW_EXTERNAL_REFERENCES: "false"
+      HAPI_FHIR_NARRATIVE_ENABLED: "false"
+      HAPI_FHIR_REUSE_CACHED_SEARCH_RESULTS_MILLIS: "0"
+    depends_on:
+      postgres:
+        condition: service_healthy
+  postgres:
+    image: postgres:16-alpine
+    mem_limit: 512m
+    environment:
+      POSTGRES_DB: dali
+      POSTGRES_USER: dali
+      POSTGRES_PASSWORD: dali-local-lab
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dali -d dali"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    volumes:
+      - hapi-data:/var/lib/postgresql/data
+volumes:
+  hapi-data:
