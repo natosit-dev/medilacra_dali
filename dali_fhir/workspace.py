@@ -14,7 +14,7 @@ def pretty(value):
 
 def transformation_page(db):
     st.header("Transformation")
-    st.caption("D.1 · synthetic logical sources only. Clinical projection follows D.2. Terminology unverified.")
+    st.caption("D.1–D.2 · synthetic logical sources and attached clinical context. Terminology unverified.")
     default=str(Path(db).with_suffix(".transformation"))
     root=Path(st.text_input("Transformation evidence directory",default,key="transform_store")).expanduser()
     base=st.text_input("Local Matchbox endpoint",DEFAULT_BASE,key="transform_base")
@@ -26,7 +26,11 @@ def transformation_page(db):
             st.json(Matchbox(base,timeout=5).metadata())
         except Exception as exc:
             st.error(str(exc))
-    page=st.radio("Transformation workspace",["Artifacts","Configuration","Execute","Executions"],horizontal=True,key="transform_page")
+    page=st.radio("Transformation workspace",["Artifacts","Configuration","Execute","Executions","Clinical context"],horizontal=True,key="transform_page")
+    if page=="Clinical context":
+        from .context_workspace import context_page
+        context_page(db,root,base)
+        return
     artifacts={a["sha256"]:a for a in registry.list()}
     def label(sha):
         a=artifacts[sha]

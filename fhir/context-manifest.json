@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "resources": {
+    "Patient": {
+      "model": "fhir/logical-models/context-patient.json",
+      "mapping": "fhir/mappings/context-patient.json"
+    },
+    "Practitioner": {
+      "model": "fhir/logical-models/context-practitioner.json",
+      "mapping": "fhir/mappings/context-practitioner.json"
+    },
+    "Organization": {
+      "model": "fhir/logical-models/context-organization.json",
+      "mapping": "fhir/mappings/context-organization.json"
+    },
+    "Location": {
+      "model": "fhir/logical-models/context-location.json",
+      "mapping": "fhir/mappings/context-location.json"
+    },
+    "Encounter": {
+      "model": "fhir/logical-models/context-encounter.json",
+      "mapping": "fhir/mappings/context-encounter.json"
+    }
+  }
+}

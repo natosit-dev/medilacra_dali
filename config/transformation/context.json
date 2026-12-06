@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "configuration_id": "dali-context",
+  "version": "1.0.0",
+  "timezone": {
+    "naive_source": "America/New_York",
+    "output": "America/New_York",
+    "display": "America/New_York",
+    "ambiguous_time": "reject",
+    "nonexistent_time": "reject"
+  },
+  "identity": {
+    "strategy": "uuid5",
+    "scope": "attachment_run_id",
+    "fixed_context_scope": "fixture_id"
+  },
+  "encounter_class": {
+    "OUTPATIENT": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "AMB",
+      "display": "ambulatory"
+    },
+    "EMERGENCY": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "EMER",
+      "display": "emergency"
+    }
+  },
+  "encounter_status_policy": "finished_if_discharge_recorded"
+}

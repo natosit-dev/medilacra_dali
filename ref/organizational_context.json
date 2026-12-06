@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "fixture_id": "dali-fixed-context",
+  "version": "1.0.0",
+  "organization": {
+    "identifier": "DALI-ORG-001",
+    "name": "MediLacra Medical Center",
+    "active": true,
+    "type": {
+      "system": "http://terminology.hl7.org/CodeSystem/organization-type",
+      "code": "prov",
+      "display": "Healthcare Provider"
+    }
+  },
+  "location": {
+    "identifier": "DALI-LOC-001",
+    "name": "MediLacra Outpatient Clinic",
+    "status": "active",
+    "mode": "instance",
+    "managing_organization": "DALI-ORG-001"
+  }
+}

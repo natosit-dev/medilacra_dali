@@ -1,0 +1,213 @@
+{
+  "resourceType": "StructureMap",
+  "id": "DaliLocationContextMap",
+  "url": "https://natosit-dev.github.io/medilacra_dali/fhir/StructureMap/DaliLocationContextMap",
+  "version": "1.0.0",
+  "name": "DaliLocationContextMap",
+  "status": "draft",
+  "structure": [
+    {
+      "url": "https://natosit-dev.github.io/medilacra_dali/fhir/StructureDefinition/DaliLocationContext",
+      "mode": "source",
+      "alias": "DaliLocationContext"
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/Location",
+      "mode": "target",
+      "alias": "Location"
+    }
+  ],
+  "group": [
+    {
+      "name": "main",
+      "typeMode": "none",
+      "input": [
+        {
+          "name": "src",
+          "type": "DaliLocationContext",
+          "mode": "source"
+        },
+        {
+          "name": "tgt",
+          "type": "Location",
+          "mode": "target"
+        }
+      ],
+      "rule": [
+        {
+          "name": "identity",
+          "source": [
+            {
+              "context": "src",
+              "element": "fhir_id",
+              "variable": "v"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "id",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "v"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "identifier",
+          "source": [
+            {
+              "context": "src",
+              "element": "source_identifier",
+              "variable": "v"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "identifier",
+              "transform": "create",
+              "parameter": [
+                {
+                  "valueString": "Identifier"
+                }
+              ],
+              "variable": "ident"
+            },
+            {
+              "context": "ident",
+              "contextType": "variable",
+              "element": "value",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "v"
+                }
+              ]
+            },
+            {
+              "context": "ident",
+              "contextType": "variable",
+              "element": "system",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueString": "https://natosit-dev.github.io/medilacra_dali/identifier/location"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "name",
+          "source": [
+            {
+              "context": "src",
+              "element": "name",
+              "variable": "v"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "name",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "v"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "status",
+          "source": [
+            {
+              "context": "src",
+              "element": "status",
+              "variable": "v"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "status",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "v"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "mode",
+          "source": [
+            {
+              "context": "src",
+              "element": "mode",
+              "variable": "v"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "mode",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "v"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "organization",
+          "source": [
+            {
+              "context": "src",
+              "element": "organization_reference",
+              "variable": "v"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "managingOrganization",
+              "transform": "create",
+              "parameter": [
+                {
+                  "valueString": "Reference"
+                }
+              ],
+              "variable": "ref"
+            },
+            {
+              "context": "ref",
+              "contextType": "variable",
+              "element": "reference",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "v"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
