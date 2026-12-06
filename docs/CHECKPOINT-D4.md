@@ -1,5 +1,5 @@
 # D.4 — first complete patient transaction
-Status: implementation submitted for review; runtime acceptance pending. Base 3c14716 (D.3 merged PR #25).
+Status: first live C01 assembly and Bundle validation passed; archive verification failed. Canonical traversal correction submitted; runtime acceptance pending. Base 3c14716 (D.3 merged PR #25).
 
 ## Accepted foundation
 D.3 final d1442e9, CI 47589750207 / job 145893088102: 6 contracts, 8 live executions, 76 clinical resource instances, 1116 verification assertions, all passed; 26.28s live. Archive 15961779578 (5540975 bytes, sha256 b6e3f1a9a30f412cc9cbf8f47df4aa1844451fece996c782ee09af3bb0669fe8). Full regression 212 passed, 3 live suites separately, 32 cases/732 source assertions and repeat restore. Owner local 6 passed in 4.37s, live suite 11.41s, identical counts and statuses, UI accepted, PR merged. D.3 roadmap includes investigate using medilacra.systems as a FHIR endpoint; no deployment action.
@@ -24,3 +24,7 @@ python -m dali_fhir --store "$HOME/dali-lab/d4" transaction-run --db "$DALI_DB" 
 python -m dali_fhir --store "$HOME/dali-lab/d4" transaction-inspect "$HOME/dali-lab/c01.research.zip"
 ```
 Use new output filenames for distinct attempts. CLI success means assembly/verification passed; inspect submission_candidate separately. D.4 owner gate: inspect actual C01 payload and separate evidence before D.5.
+
+## First live run and correction
+- Head 4ca69a6: all five prior/regression workflows passed. D.4 run 47593333536 / job 145904562125: 14 envelope contracts passed (2.75s); C01 workflow assembled 14 entries, 105/105 checks, 37/37 references resolved; Bundle validation no_errors, submission_candidate true. Archive export failed at exact recomputed Bundle verification equality, after resource evidence and digest checks. Repeat/strict probes were not reached. Failed-run artifact 15964021493 (1080994 bytes; SHA256 e7cdd566d3b464987b17d22f6942cc0d5c6697af1a4122271956e1ea14c2289e) retained.
+- Cause identified in source: reference traversal followed insertion order of JSON object keys, whereas immutable persistence uses canonical sorted object keys. The reference report is an ordered array; identical references in different traversal order fail exact equality. Correction sorts object keys at traversal, preserves array indices/order, and retains exact archive comparison. New regression explicitly compares verification before and after canonical JSON roundtrip, with multiple typed references in an array. No change to clinical resources, Bundle assembly, validation, identity or accepted checks. Old failed-run evidence is not overwritten or migrated; fresh runs required. CI retest pending.

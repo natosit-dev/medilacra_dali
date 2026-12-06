@@ -6,7 +6,7 @@ from documentation.scenarios import prepare,run as run_scenario
 from dali_fhir.context import context_rows,project_context
 from dali_fhir.clinical_projection import project_clinical
 from dali_fhir.transaction import assemble,verify_bundle,expected_sources,FULL_URL_BASE
-from transformation.registry import digest
+from transformation.registry import digest,canonical,parse_json
 
 @pytest.fixture
 def projected():
@@ -82,3 +82,17 @@ def test_transaction_ui(tmp_path,monkeypatch):
     app.radio(key="transform_page").set_value("Patient transaction").run()
     assert not app.exception and not app.error
     assert app.selectbox(key="transaction_attachment").value==receipt["attachment_run_id"]
+
+def test_reference_verification_survives_canonical_roundtrip(projected):
+    ctx,proj,rs=projected
+    allergy=next(r for r in rs if r["resourceType"]=="AllergyIntolerance")
+    observations=[r for r in rs if r["resourceType"]=="Observation"]
+    # Insertion order intentionally differs from canonical JSON; list order remains significant.
+    allergy["extension"]=[{"url":"urn:example","valueReference":{"reference":"Observation/"+r["id"]}} for r in observations]
+    b=assemble(rs)
+    before=verify_bundle(b,ctx,proj,rs)
+    after=verify_bundle(parse_json(canonical(b)),parse_json(canonical(ctx)),parse_json(canonical(proj)),parse_json(canonical(rs)))
+    assert before["passed"] and after==before
+    edges=[e for e in before["references"] if e["source"]=="AllergyIntolerance/"+allergy["id"]]
+    assert [e["path"] for e in edges]==["/extension/0/valueReference/reference","/extension/1/valueReference/reference","/patient/reference"]
+    assert [e["target"] for e in edges[:2]]==["Observation/"+r["id"] for r in observations]

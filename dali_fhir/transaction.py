@@ -42,7 +42,10 @@ def index_resources(resources):
 
 def pointers(node,path=""):
     if isinstance(node,dict):
-        for k,v in node.items():
+        # JSON object member order is not semantic. Canonical persistence sorts
+        # keys; traversal must agree before and after that round trip.
+        for k in sorted(node):
+            v=node[k]
             p=path+"/"+k.replace("~","~0").replace("/","~1")
             if k=="reference":yield p,v
             else:yield from pointers(v,p)
