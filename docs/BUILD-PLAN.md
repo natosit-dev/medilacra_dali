@@ -58,3 +58,11 @@ These are deferred improvements, not acceptance requirements for the initial con
 
 ### Deployment investigation — deferred roadmap (owner decision 2026-12-05)
 - Investigate using medilacra.systems as a FHIR endpoint. Evaluate existing hosting and deployment architecture, R4 capability and persistence, access controls, dataset isolation, synthetic-data-only scope, and reproducible evidence. This is an investigation, not authorization to deploy or expose a service. D.6 local HAPI acceptance remains unchanged.
+
+### Clinical evidence expansion — deferred roadmap (owner decision 2026-12-06)
+Following review of the clinical collaborator's rough notes (pp. 26–29), record two future clinical representation requirements:
+- Explicit documented tolerance: represent a clinician's documented tolerance assessment separately from an administration and its bounded `no_reaction` observation. Preserve assessment source, timing, scope and supporting evidence; never infer tolerance from an absent outcome or silently upgrade an existing no-reaction assertion.
+- Formal allergy evaluation (C08): represent a documented evaluation, such as a supervised drug challenge, and its explicit conclusion, including uncertainty and relevant follow-up evidence. Keep ordinary exposure distinct from formal evaluation.
+- Before implementation, agree the clinical representation and positive/negative/insufficient-evidence fixtures with the clinical collaborator; extend documentation, attachment, FHIR mapping and independent expectations as appropriate. Exact schema, resource mapping, terminology, case allocation and implementation checkpoint are not decided.
+
+These are deferred additions, not D.7 acceptance requirements. D.7 prioritizes understanding, inventorying and organizing the existing apparatus, preserving its accepted behavior and evidence. PIQITT remains a separate project; no integration or assessment-engine implementation is in scope. The existing MVP does not establish explicit tolerance or a negative formal evaluation from bounded no-reaction observations.
