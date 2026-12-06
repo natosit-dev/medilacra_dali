@@ -67,6 +67,21 @@ def verify_clinical(context,projection,resources):
         check(r.get("identifier")==[{"system":"https://natosit-dev.github.io/medilacra_dali/identifier/documentation","value":row["documentation_id"]}],key+" source identity")
         pfield="patient" if table=="recorded_allergies" else "subject"
         check(r.get(pfield,{}).get("reference")==refs["patient_id"],key+" patient")
+        encounter=refs.get("encounter_id")
+        if table=="clinical_notes":
+            check(r.get("context",{}).get("encounter",[])==([{"reference":encounter}] if encounter else []),key+" encounter")
+        else:
+            field="context" if table=="recorded_administrations" else "encounter"
+            check(r.get(field)==({"reference":encounter} if encounter else None),key+" encounter")
+        author=refs.get("author_id")
+        if table in ("recorded_allergies","recorded_conditions","recorded_orders"):
+            field="requester" if table=="recorded_orders" else "recorder"
+            check(r.get(field)==({"reference":author} if author and author.startswith("Practitioner/") else None),key+" recording actor")
+        elif table=="clinical_notes":
+            check(r.get("author",[])==([{"reference":author}] if author else []),key+" document author")
+        elif table in ("recorded_reactions","recorded_outcomes"):
+            reporter=refs.get("reporter_id")
+            check(r.get("performer",[])==([{"reference":reporter}] if reporter else []),key+" reporter")
         try:res=read_residual(r)
         except (KeyError,ValueError,TypeError) as exc:
             failures.append(key+" residual parse: "+str(exc));res={}
@@ -85,7 +100,7 @@ def verify_clinical(context,projection,resources):
         def check_status(field,target,system):
             v=row.get(field)
             if v is not None and field in s:
-                check(r.get(target)=={"coding":[{"system":system,"code":v}]},key+" "+target)
+                check(r.get(target)=={"coding":[{"system":system,"code":v}]},key+" "+target+" expected "+repr({"coding":[{"system":system,"code":v}]})+" actual "+repr(r.get(target)))
             else:check(target not in r,key+" absent "+target)
         def check_date(field,target):
             v=row.get(field)

@@ -29,7 +29,7 @@ def transform_clinical(root,context,variant="workflow",base=DEFAULT_BASE):
             "policy_sha256":projection["policy_sha256"],"variant":variant,"executions":[],"resources":[]}
     for item in projection["sources"]:
         mapping,deps=artifacts(item["table"],variant)
-        config=make_config(mapping,"dali-clinical-"+item["table"]+"-"+variant,"1")
+        config=make_config(mapping,"dali-clinical-"+item["table"]+"-"+variant,mapping["version"])
         pairs=[{"source":"/fhir_id","target":"/id"}]
         if item["table"]!="medication":pairs.append({"source":"/source_identifier","target":"/identifier/0/value"})
         record=run(root,mapping,deps,item["source"],config,base,pairs)

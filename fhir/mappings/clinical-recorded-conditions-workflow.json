@@ -2,7 +2,7 @@
   "resourceType": "StructureMap",
   "id": "DaliRecordedConditionsSourceMapWorkflow",
   "url": "https://natosit-dev.github.io/medilacra_dali/fhir/StructureMap/DaliRecordedConditionsSourceMapWorkflow",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": "DaliRecordedConditionsSourceMapWorkflow",
   "status": "draft",
   "structure": [
@@ -245,11 +245,43 @@
               "context": "tgt",
               "contextType": "variable",
               "element": "clinicalStatus",
-              "transform": "cc",
+              "transform": "create",
+              "parameter": [
+                {
+                  "valueString": "CodeableConcept"
+                }
+              ],
+              "variable": "cc"
+            },
+            {
+              "context": "cc",
+              "contextType": "variable",
+              "element": "coding",
+              "transform": "create",
+              "parameter": [
+                {
+                  "valueString": "Coding"
+                }
+              ],
+              "variable": "coding"
+            },
+            {
+              "context": "coding",
+              "contextType": "variable",
+              "element": "system",
+              "transform": "copy",
               "parameter": [
                 {
                   "valueString": "http://terminology.hl7.org/CodeSystem/condition-clinical"
-                },
+                }
+              ]
+            },
+            {
+              "context": "coding",
+              "contextType": "variable",
+              "element": "code",
+              "transform": "copy",
+              "parameter": [
                 {
                   "valueId": "v"
                 }
@@ -271,11 +303,43 @@
               "context": "tgt",
               "contextType": "variable",
               "element": "verificationStatus",
-              "transform": "cc",
+              "transform": "create",
+              "parameter": [
+                {
+                  "valueString": "CodeableConcept"
+                }
+              ],
+              "variable": "cc"
+            },
+            {
+              "context": "cc",
+              "contextType": "variable",
+              "element": "coding",
+              "transform": "create",
+              "parameter": [
+                {
+                  "valueString": "Coding"
+                }
+              ],
+              "variable": "coding"
+            },
+            {
+              "context": "coding",
+              "contextType": "variable",
+              "element": "system",
+              "transform": "copy",
               "parameter": [
                 {
                   "valueString": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
-                },
+                }
+              ]
+            },
+            {
+              "context": "coding",
+              "contextType": "variable",
+              "element": "code",
+              "transform": "copy",
+              "parameter": [
                 {
                   "valueId": "v"
                 }

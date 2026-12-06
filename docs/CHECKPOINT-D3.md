@@ -1,5 +1,5 @@
 # D.3 — clinical assertion mapping
-Status: implemented for draft review; runtime acceptance pending. Base 50ddf7e (D.2 merged).
+Status: initial projection contracts and regressions passed; first live control failed four status equality assertions despite no validation errors. Correction submitted; runtime acceptance pending. Base 50ddf7e (D.2 merged).
 
 ## Accepted foundation
 D.2 PR #24: CI 47573456477 / 145841335785, 10 contracts, 32 contexts, 202 resource instances, 1,889 checks, live 22.47s; artifact 15955560783 (6,750,650 bytes, sha256 0e400184942e1cdbb659cae40c7c77b7f8d7f3160f91c9fde4b590e8aec08818). Full regression 206 passed / 2 skipped / 732 source assertions, repeat restoration. Owner local 10 passed 4.91s and same 32/202/1889 live counts in 16.07s; UI exported C01/R01 and R08 multiple-drug context with 6 and 7 resources, 52 and 85 verification assertions, no unresolved references. Owner merged PR #24. No changes to historical source corpus.
@@ -32,3 +32,8 @@ python -m dali_fhir --store "$HOME/dali-lab/d3" clinical-project --db "$DALI_DB"
 python -m dali_fhir --store "$HOME/dali-lab/d3" clinical-run --db "$DALI_DB" --attachment-id "$ATTACHMENT_ID" --variant workflow
 ```
 No schema migration or new dependency. D.4 owner review first complete C01 per-patient transaction.
+
+## First runtime findings and correction (2026-12-05 local / 2026-12-06 UTC)
+- Head 3de860b: D.1 (47589236991), D.2 (47589236958), and full regressions (47589236932 / 47589232222) passed. D.3 run 47589237032 / job 145891441228: 6 projection contracts passed, C01 workflow returned 8 resources with no validation errors, but 4 of 104 independent output checks failed (Condition and AllergyIntolerance clinicalStatus and verificationStatus). Artifact 15961519183 / 738773 bytes / sha256 f47b4b13623f2289800b4392cc3776d127c4522640d782f31583f767b282fc66 retained. Logs identify the failing paths, not the actual values; suspected implicit cc transform display enrichment is not established from logs alone.
+- Replace cc transforms in the four affected status map variants with explicit CodeableConcept/Coding construction and literal system plus copied code; map versions 1.0.1, config version follows map version. Preserve exact equality checks and log actual/expected values if mismatch recurs. Add native encounter, author and reporter reference equality checks (not merely resolution). No default changes or relaxation of clinical equality checks. Fresh engine required if earlier map canonical was registered. Retest pending.
+- Owner roadmap addition: investigate using medilacra.systems as a FHIR endpoint (BUILD-PLAN.md); not deployment authorization or current acceptance gate.
