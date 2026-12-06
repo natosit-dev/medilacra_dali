@@ -22,8 +22,28 @@ def main():
         a=sub.add_parser(command); a.add_argument("--db",required=True); a.add_argument("--attachment-id",required=True); a.add_argument("--policy",type=Path); a.add_argument("--out",type=Path)
     for command in ("clinical-project","clinical-run"):
         a=sub.add_parser(command);a.add_argument("--db",required=True);a.add_argument("--attachment-id",required=True);a.add_argument("--variant",choices=("workflow","strict"),default="workflow");a.add_argument("--out",type=Path)
+    a=sub.add_parser("transaction-run");a.add_argument("--db",required=True);a.add_argument("--attachment-id",required=True);a.add_argument("--variant",choices=("workflow","strict"),default="workflow");a.add_argument("--bundle-out",type=Path);a.add_argument("--research-out",type=Path)
+    a=sub.add_parser("transaction-show");a.add_argument("run_id")
+    a=sub.add_parser("transaction-export");a.add_argument("run_id");a.add_argument("output",type=Path)
+    a=sub.add_parser("transaction-inspect");a.add_argument("package",type=Path)
     args=p.parse_args()
     store=ExecutionStore(args.store)
+    if args.command.startswith("transaction-"):
+        from .context import from_db
+        from .transaction import run_transaction,load_transaction
+        from .transaction_package import export_transaction,inspect_transaction
+        from transformation.registry import canonical
+        if args.command=="transaction-run":
+            result=run_transaction(args.store,from_db(args.db,args.attachment_id),args.variant,args.base)
+            if args.bundle_out and result["bundle"] is not None:write_immutable(args.bundle_out,canonical(result["bundle"]))
+            if args.research_out:write_immutable(args.research_out,export_transaction(args.store,result["transaction_run_id"]))
+        elif args.command=="transaction-show":result=load_transaction(args.store,args.run_id)
+        elif args.command=="transaction-export":
+            write_immutable(args.output,export_transaction(args.store,args.run_id))
+            result={"export":str(args.output),"passed":True}
+        else:result=inspect_transaction(args.package.read_bytes())
+        print(json.dumps(result,indent=2))
+        return 0 if result["passed"] else 1
     if args.command in ("clinical-project","clinical-run"):
         from .context import from_db
         from .clinical_projection import project_clinical

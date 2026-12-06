@@ -14,7 +14,7 @@ def pretty(value):
 
 def transformation_page(db):
     st.header("Transformation")
-    st.caption("D.1–D.3 · synthetic logical sources, clinical context and clinical mappings. Terminology unverified.")
+    st.caption("D.1–D.4 · logical sources, clinical mappings and patient transactions. Terminology unverified.")
     default=str(Path(db).with_suffix(".transformation"))
     root=Path(st.text_input("Transformation evidence directory",default,key="transform_store")).expanduser()
     base=st.text_input("Local Matchbox endpoint",DEFAULT_BASE,key="transform_base")
@@ -26,7 +26,11 @@ def transformation_page(db):
             st.json(Matchbox(base,timeout=5).metadata())
         except Exception as exc:
             st.error(str(exc))
-    page=st.radio("Transformation workspace",["Artifacts","Configuration","Execute","Executions","Clinical context","Clinical mappings"],horizontal=True,key="transform_page")
+    page=st.radio("Transformation workspace",["Artifacts","Configuration","Execute","Executions","Clinical context","Clinical mappings","Patient transaction"],horizontal=True,key="transform_page")
+    if page=="Patient transaction":
+        from .transaction_workspace import transaction_page
+        transaction_page(db,root,base)
+        return
     if page=="Clinical mappings":
         from .clinical_workspace import clinical_page
         clinical_page(db,root,base)
