@@ -68,7 +68,7 @@ def transaction_page(db,root,base):
     if result["passed"]:st.success("Transaction assembly and reference closure passed.")
     else:st.error(result["assembly_error"] or "Transaction assembly failed.")
     if result["submission_candidate"]:
-        st.success("No resource or Bundle validation errors reported. HAPI submission not yet tested.")
+        st.success("No resource or Bundle validation errors reported. Receiving-system submission is separate; use Local HAPI receiver.")
     else:st.warning("Research only: validation errors, unavailable validation or incomplete assembly. Not a submission candidate.")
     st.json({"bundle_validation":result["validation"]["status"],"server_submission":result["server_submission"],"bundle_sha256":result["bundle_sha256"]})
     if result["bundle"] is not None:
