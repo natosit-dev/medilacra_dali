@@ -1,0 +1,78 @@
+name: HAPI receiving system integration
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'dali_fhir/**'
+      - 'transformation/**'
+      - 'fhir/**'
+      - 'config/transformation/**'
+      - 'expectations/**'
+      - 'documentation/**'
+      - 'tests/test_dali_hapi*.py'
+      - 'infrastructure/compose.*.yml'
+      - '.github/workflows/hapi-integration.yml'
+permissions:
+  contents: read
+jobs:
+  receiver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.18'
+      - run: python -m pip install -r requirements-ui.txt -c constraints.txt
+      - name: Local receiver boundary contracts
+        run: python -m pytest -xq tests/test_dali_hapi.py
+      - name: Start dedicated local servers
+        run: |
+          mkdir -p d6-evidence
+          docker compose -p dali-d6-transform -f infrastructure/compose.matchbox.yml up -d
+          docker compose -p dali-d6-hapi -f infrastructure/compose.hapi.yml up -d
+          docker compose -p dali-d6-transform -f infrastructure/compose.matchbox.yml images > d6-evidence/matchbox-images.txt
+          docker compose -p dali-d6-hapi -f infrastructure/compose.hapi.yml images > d6-evidence/hapi-images.txt
+          docker compose -p dali-d6-hapi -f infrastructure/compose.hapi.yml images -q | sort -u | xargs docker image inspect > d6-evidence/hapi-image-inspect.json
+          for url in http://127.0.0.1:8080/matchboxv3/fhir/metadata http://127.0.0.1:8090/fhir/metadata; do
+            ready=0
+            for i in $(seq 1 100); do
+              if curl -fsS --max-time 10 "$url" >/dev/null; then ready=1; break; fi
+              sleep 5
+            done
+            test "$ready" = 1
+          done
+      - name: Full receiving corpus, strict gate and repeat PUT
+        run: DALI_HAPI_LIVE=1 python -m pytest -xq -s tests/test_dali_hapi_live.py --basetemp=d6-evidence/pytest
+      - name: Recreate receiving containers without deleting database volume
+        run: |
+          docker compose -p dali-d6-hapi -f infrastructure/compose.hapi.yml logs --no-color > d6-evidence/hapi-before-restart.log
+          docker compose -p dali-d6-hapi -f infrastructure/compose.hapi.yml down
+          docker compose -p dali-d6-hapi -f infrastructure/compose.hapi.yml up -d
+          for i in $(seq 1 100); do
+            if curl -fsS --max-time 10 http://127.0.0.1:8090/fhir/metadata >/dev/null; then exit 0; fi
+            sleep 5
+          done
+          exit 1
+      - name: Read all stored identities after recreation
+        run: |
+          inventory=$(find d6-evidence/pytest -path '*/hapi-lab-runs/*/inventory.json' -type f)
+          test -n "$inventory"
+          root=$(dirname "$(dirname "$(dirname "$inventory")")")
+          python -m dali_fhir.hapi_lab --store "$root" recheck "$inventory"
+      - name: Capture server logs
+        if: always()
+        run: |
+          mkdir -p d6-evidence
+          docker compose -p dali-d6-transform -f infrastructure/compose.matchbox.yml logs --no-color > d6-evidence/matchbox.log 2>&1 || true
+          docker compose -p dali-d6-hapi -f infrastructure/compose.hapi.yml logs --no-color > d6-evidence/hapi.log 2>&1 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d6-hapi-evidence
+          path: d6-evidence/
+      - name: Remove disposable CI lab only
+        if: always()
+        run: |
+          docker compose -p dali-d6-transform -f infrastructure/compose.matchbox.yml down -v
+          docker compose -p dali-d6-hapi -f infrastructure/compose.hapi.yml down -v
