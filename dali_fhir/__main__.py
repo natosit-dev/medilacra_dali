@@ -20,8 +20,20 @@ def main():
     a=sub.add_parser("restore"); a.add_argument("package",type=Path)
     for command in ("context-project","context-run"):
         a=sub.add_parser(command); a.add_argument("--db",required=True); a.add_argument("--attachment-id",required=True); a.add_argument("--policy",type=Path); a.add_argument("--out",type=Path)
+    for command in ("clinical-project","clinical-run"):
+        a=sub.add_parser(command);a.add_argument("--db",required=True);a.add_argument("--attachment-id",required=True);a.add_argument("--variant",choices=("workflow","strict"),default="workflow");a.add_argument("--out",type=Path)
     args=p.parse_args()
     store=ExecutionStore(args.store)
+    if args.command in ("clinical-project","clinical-run"):
+        from .context import from_db
+        from .clinical_projection import project_clinical
+        from .clinical_execution import transform_clinical
+        from transformation.registry import canonical
+        context=from_db(args.db,args.attachment_id)
+        result=project_clinical(context,args.variant) if args.command=="clinical-project" else transform_clinical(args.store,context,args.variant,args.base)
+        if args.out:write_immutable(args.out,canonical(result))
+        print(json.dumps(result,indent=2))
+        return 0 if result.get("passed",True) else 1
     if args.command in ("context-project","context-run"):
         from .context import from_db
         from .context_execution import transform_context

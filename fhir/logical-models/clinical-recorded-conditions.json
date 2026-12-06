@@ -1,0 +1,492 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "DaliRecordedConditionsSource",
+  "url": "https://natosit-dev.github.io/medilacra_dali/fhir/StructureDefinition/DaliRecordedConditionsSource",
+  "version": "1.0.0",
+  "name": "DaliRecordedConditionsSource",
+  "status": "draft",
+  "fhirVersion": "4.0.1",
+  "kind": "logical",
+  "abstract": false,
+  "type": "DaliRecordedConditionsSource",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Element",
+  "derivation": "specialization",
+  "snapshot": {
+    "element": [
+      {
+        "id": "DaliRecordedConditionsSource",
+        "path": "DaliRecordedConditionsSource",
+        "short": "DALI documented clinical logical source",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "DaliRecordedConditionsSource.fhir_id",
+        "path": "DaliRecordedConditionsSource.fhir_id",
+        "short": "fhir_id",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedConditionsSource.source_identifier",
+        "path": "DaliRecordedConditionsSource.source_identifier",
+        "short": "source_identifier",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedConditionsSource.patient_reference",
+        "path": "DaliRecordedConditionsSource.patient_reference",
+        "short": "patient_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedConditionsSource.encounter_reference",
+        "path": "DaliRecordedConditionsSource.encounter_reference",
+        "short": "encounter_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedConditionsSource.author_reference",
+        "path": "DaliRecordedConditionsSource.author_reference",
+        "short": "author_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedConditionsSource.recorded_time",
+        "path": "DaliRecordedConditionsSource.recorded_time",
+        "short": "recorded_time",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedConditionsSource.clinical_status",
+        "path": "DaliRecordedConditionsSource.clinical_status",
+        "short": "clinical_status",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedConditionsSource.verification_status",
+        "path": "DaliRecordedConditionsSource.verification_status",
+        "short": "verification_status",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedConditionsSource.condition_concept",
+        "path": "DaliRecordedConditionsSource.condition_concept",
+        "short": "condition_concept",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedConditionsSource.residual",
+        "path": "DaliRecordedConditionsSource.residual",
+        "short": "residual",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedConditionsSource.residual.path",
+        "path": "DaliRecordedConditionsSource.residual.path",
+        "short": "residual.path",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedConditionsSource.residual.state",
+        "path": "DaliRecordedConditionsSource.residual.state",
+        "short": "residual.state",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedConditionsSource.residual.value_json",
+        "path": "DaliRecordedConditionsSource.residual.value_json",
+        "short": "residual.value_json",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedConditionsSource.residual.string_value",
+        "path": "DaliRecordedConditionsSource.residual.string_value",
+        "short": "residual.string_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedConditionsSource.residual.boolean_value",
+        "path": "DaliRecordedConditionsSource.residual.boolean_value",
+        "short": "residual.boolean_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedConditionsSource.residual.integer_value",
+        "path": "DaliRecordedConditionsSource.residual.integer_value",
+        "short": "residual.integer_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedConditionsSource.residual.decimal_value",
+        "path": "DaliRecordedConditionsSource.residual.decimal_value",
+        "short": "residual.decimal_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedConditionsSource.residual.coding_value",
+        "path": "DaliRecordedConditionsSource.residual.coding_value",
+        "short": "residual.coding_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedConditionsSource.residual.reference_value",
+        "path": "DaliRecordedConditionsSource.residual.reference_value",
+        "short": "residual.reference_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      }
+    ]
+  },
+  "differential": {
+    "element": [
+      {
+        "id": "DaliRecordedConditionsSource",
+        "path": "DaliRecordedConditionsSource",
+        "short": "DALI documented clinical logical source",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "DaliRecordedConditionsSource.fhir_id",
+        "path": "DaliRecordedConditionsSource.fhir_id",
+        "short": "fhir_id",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedConditionsSource.source_identifier",
+        "path": "DaliRecordedConditionsSource.source_identifier",
+        "short": "source_identifier",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedConditionsSource.patient_reference",
+        "path": "DaliRecordedConditionsSource.patient_reference",
+        "short": "patient_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedConditionsSource.encounter_reference",
+        "path": "DaliRecordedConditionsSource.encounter_reference",
+        "short": "encounter_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedConditionsSource.author_reference",
+        "path": "DaliRecordedConditionsSource.author_reference",
+        "short": "author_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedConditionsSource.recorded_time",
+        "path": "DaliRecordedConditionsSource.recorded_time",
+        "short": "recorded_time",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedConditionsSource.clinical_status",
+        "path": "DaliRecordedConditionsSource.clinical_status",
+        "short": "clinical_status",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedConditionsSource.verification_status",
+        "path": "DaliRecordedConditionsSource.verification_status",
+        "short": "verification_status",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedConditionsSource.condition_concept",
+        "path": "DaliRecordedConditionsSource.condition_concept",
+        "short": "condition_concept",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedConditionsSource.residual",
+        "path": "DaliRecordedConditionsSource.residual",
+        "short": "residual",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedConditionsSource.residual.path",
+        "path": "DaliRecordedConditionsSource.residual.path",
+        "short": "residual.path",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedConditionsSource.residual.state",
+        "path": "DaliRecordedConditionsSource.residual.state",
+        "short": "residual.state",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedConditionsSource.residual.value_json",
+        "path": "DaliRecordedConditionsSource.residual.value_json",
+        "short": "residual.value_json",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedConditionsSource.residual.string_value",
+        "path": "DaliRecordedConditionsSource.residual.string_value",
+        "short": "residual.string_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedConditionsSource.residual.boolean_value",
+        "path": "DaliRecordedConditionsSource.residual.boolean_value",
+        "short": "residual.boolean_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedConditionsSource.residual.integer_value",
+        "path": "DaliRecordedConditionsSource.residual.integer_value",
+        "short": "residual.integer_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedConditionsSource.residual.decimal_value",
+        "path": "DaliRecordedConditionsSource.residual.decimal_value",
+        "short": "residual.decimal_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedConditionsSource.residual.coding_value",
+        "path": "DaliRecordedConditionsSource.residual.coding_value",
+        "short": "residual.coding_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedConditionsSource.residual.reference_value",
+        "path": "DaliRecordedConditionsSource.residual.reference_value",
+        "short": "residual.reference_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      }
+    ]
+  }
+}

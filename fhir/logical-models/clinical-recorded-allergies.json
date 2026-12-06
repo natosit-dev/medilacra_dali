@@ -1,0 +1,636 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "DaliRecordedAllergiesSource",
+  "url": "https://natosit-dev.github.io/medilacra_dali/fhir/StructureDefinition/DaliRecordedAllergiesSource",
+  "version": "1.0.0",
+  "name": "DaliRecordedAllergiesSource",
+  "status": "draft",
+  "fhirVersion": "4.0.1",
+  "kind": "logical",
+  "abstract": false,
+  "type": "DaliRecordedAllergiesSource",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Element",
+  "derivation": "specialization",
+  "snapshot": {
+    "element": [
+      {
+        "id": "DaliRecordedAllergiesSource",
+        "path": "DaliRecordedAllergiesSource",
+        "short": "DALI documented clinical logical source",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.fhir_id",
+        "path": "DaliRecordedAllergiesSource.fhir_id",
+        "short": "fhir_id",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.source_identifier",
+        "path": "DaliRecordedAllergiesSource.source_identifier",
+        "short": "source_identifier",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.patient_reference",
+        "path": "DaliRecordedAllergiesSource.patient_reference",
+        "short": "patient_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.encounter_reference",
+        "path": "DaliRecordedAllergiesSource.encounter_reference",
+        "short": "encounter_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.author_reference",
+        "path": "DaliRecordedAllergiesSource.author_reference",
+        "short": "author_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.recorded_time",
+        "path": "DaliRecordedAllergiesSource.recorded_time",
+        "short": "recorded_time",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.onset_time",
+        "path": "DaliRecordedAllergiesSource.onset_time",
+        "short": "onset_time",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.asserted_type",
+        "path": "DaliRecordedAllergiesSource.asserted_type",
+        "short": "asserted_type",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.clinical_status",
+        "path": "DaliRecordedAllergiesSource.clinical_status",
+        "short": "clinical_status",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.verification_status",
+        "path": "DaliRecordedAllergiesSource.verification_status",
+        "short": "verification_status",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.criticality",
+        "path": "DaliRecordedAllergiesSource.criticality",
+        "short": "criticality",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.substance_concept",
+        "path": "DaliRecordedAllergiesSource.substance_concept",
+        "short": "substance_concept",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.reactions",
+        "path": "DaliRecordedAllergiesSource.reactions",
+        "short": "reactions",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.reactions.manifestation_concept",
+        "path": "DaliRecordedAllergiesSource.reactions.manifestation_concept",
+        "short": "reactions.manifestation_concept",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.reactions.severity",
+        "path": "DaliRecordedAllergiesSource.reactions.severity",
+        "short": "reactions.severity",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.residual",
+        "path": "DaliRecordedAllergiesSource.residual",
+        "short": "residual",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.residual.path",
+        "path": "DaliRecordedAllergiesSource.residual.path",
+        "short": "residual.path",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.residual.state",
+        "path": "DaliRecordedAllergiesSource.residual.state",
+        "short": "residual.state",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.residual.value_json",
+        "path": "DaliRecordedAllergiesSource.residual.value_json",
+        "short": "residual.value_json",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.residual.string_value",
+        "path": "DaliRecordedAllergiesSource.residual.string_value",
+        "short": "residual.string_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.residual.boolean_value",
+        "path": "DaliRecordedAllergiesSource.residual.boolean_value",
+        "short": "residual.boolean_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.residual.integer_value",
+        "path": "DaliRecordedAllergiesSource.residual.integer_value",
+        "short": "residual.integer_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.residual.decimal_value",
+        "path": "DaliRecordedAllergiesSource.residual.decimal_value",
+        "short": "residual.decimal_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.residual.coding_value",
+        "path": "DaliRecordedAllergiesSource.residual.coding_value",
+        "short": "residual.coding_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.residual.reference_value",
+        "path": "DaliRecordedAllergiesSource.residual.reference_value",
+        "short": "residual.reference_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      }
+    ]
+  },
+  "differential": {
+    "element": [
+      {
+        "id": "DaliRecordedAllergiesSource",
+        "path": "DaliRecordedAllergiesSource",
+        "short": "DALI documented clinical logical source",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.fhir_id",
+        "path": "DaliRecordedAllergiesSource.fhir_id",
+        "short": "fhir_id",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.source_identifier",
+        "path": "DaliRecordedAllergiesSource.source_identifier",
+        "short": "source_identifier",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.patient_reference",
+        "path": "DaliRecordedAllergiesSource.patient_reference",
+        "short": "patient_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.encounter_reference",
+        "path": "DaliRecordedAllergiesSource.encounter_reference",
+        "short": "encounter_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.author_reference",
+        "path": "DaliRecordedAllergiesSource.author_reference",
+        "short": "author_reference",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.recorded_time",
+        "path": "DaliRecordedAllergiesSource.recorded_time",
+        "short": "recorded_time",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.onset_time",
+        "path": "DaliRecordedAllergiesSource.onset_time",
+        "short": "onset_time",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.asserted_type",
+        "path": "DaliRecordedAllergiesSource.asserted_type",
+        "short": "asserted_type",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.clinical_status",
+        "path": "DaliRecordedAllergiesSource.clinical_status",
+        "short": "clinical_status",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.verification_status",
+        "path": "DaliRecordedAllergiesSource.verification_status",
+        "short": "verification_status",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.criticality",
+        "path": "DaliRecordedAllergiesSource.criticality",
+        "short": "criticality",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.substance_concept",
+        "path": "DaliRecordedAllergiesSource.substance_concept",
+        "short": "substance_concept",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.reactions",
+        "path": "DaliRecordedAllergiesSource.reactions",
+        "short": "reactions",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.reactions.manifestation_concept",
+        "path": "DaliRecordedAllergiesSource.reactions.manifestation_concept",
+        "short": "reactions.manifestation_concept",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.reactions.severity",
+        "path": "DaliRecordedAllergiesSource.reactions.severity",
+        "short": "reactions.severity",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.residual",
+        "path": "DaliRecordedAllergiesSource.residual",
+        "short": "residual",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.residual.path",
+        "path": "DaliRecordedAllergiesSource.residual.path",
+        "short": "residual.path",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.residual.state",
+        "path": "DaliRecordedAllergiesSource.residual.state",
+        "short": "residual.state",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.residual.value_json",
+        "path": "DaliRecordedAllergiesSource.residual.value_json",
+        "short": "residual.value_json",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.residual.string_value",
+        "path": "DaliRecordedAllergiesSource.residual.string_value",
+        "short": "residual.string_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.residual.boolean_value",
+        "path": "DaliRecordedAllergiesSource.residual.boolean_value",
+        "short": "residual.boolean_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.residual.integer_value",
+        "path": "DaliRecordedAllergiesSource.residual.integer_value",
+        "short": "residual.integer_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.residual.decimal_value",
+        "path": "DaliRecordedAllergiesSource.residual.decimal_value",
+        "short": "residual.decimal_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.residual.coding_value",
+        "path": "DaliRecordedAllergiesSource.residual.coding_value",
+        "short": "residual.coding_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "DaliRecordedAllergiesSource.residual.reference_value",
+        "path": "DaliRecordedAllergiesSource.residual.reference_value",
+        "short": "residual.reference_value",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      }
+    ]
+  }
+}

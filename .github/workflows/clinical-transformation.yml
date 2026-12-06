@@ -1,0 +1,51 @@
+name: Clinical assertion transformation
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'dali_fhir/**'
+      - 'transformation/**'
+      - 'fhir/**'
+      - 'config/transformation/**'
+      - 'tests/test_dali_clinical*.py'
+      - 'infrastructure/compose.matchbox.yml'
+      - '.github/workflows/clinical-transformation.yml'
+permissions:
+  contents: read
+jobs:
+  clinical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.18'
+      - run: python -m pip install -r requirements-ui.txt -c constraints.txt
+      - name: Clinical projection contracts
+        run: python -m pytest -xq tests/test_dali_clinical.py
+      - name: Start pinned engine
+        run: |
+          mkdir -p d3-evidence
+          docker compose -p dali-clinical -f infrastructure/compose.matchbox.yml up -d
+          docker compose -p dali-clinical -f infrastructure/compose.matchbox.yml images > d3-evidence/images.txt
+          for i in $(seq 1 60); do
+            if curl -fsS --max-time 10 http://127.0.0.1:8080/matchboxv3/fhir/metadata > d3-evidence/metadata.json; then exit 0; fi
+            sleep 5
+          done
+          exit 1
+      - name: Clinical control, strict defaults and defect probes
+        run: DALI_MATCHBOX_LIVE=1 python -m pytest -xq -s tests/test_dali_clinical_live.py --basetemp=d3-evidence/pytest
+      - name: Capture engine logs
+        if: always()
+        run: |
+          mkdir -p d3-evidence
+          docker compose -p dali-clinical -f infrastructure/compose.matchbox.yml logs --no-color > d3-evidence/engine.log 2>&1 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d3-clinical-evidence
+          path: d3-evidence/
+      - name: Stop disposable engine
+        if: always()
+        run: docker compose -p dali-clinical -f infrastructure/compose.matchbox.yml down -v

@@ -1,0 +1,86 @@
+{
+  "resourceType": "StructureMap",
+  "id": "DaliMedicationSourceMapStrict",
+  "url": "https://natosit-dev.github.io/medilacra_dali/fhir/StructureMap/DaliMedicationSourceMapStrict",
+  "version": "1.0.0",
+  "name": "DaliMedicationSourceMapStrict",
+  "status": "draft",
+  "structure": [
+    {
+      "url": "https://natosit-dev.github.io/medilacra_dali/fhir/StructureDefinition/DaliMedicationSource",
+      "mode": "source",
+      "alias": "DaliMedicationSource"
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/Medication",
+      "mode": "target",
+      "alias": "Medication"
+    }
+  ],
+  "group": [
+    {
+      "name": "main",
+      "typeMode": "none",
+      "input": [
+        {
+          "name": "src",
+          "type": "DaliMedicationSource",
+          "mode": "source"
+        },
+        {
+          "name": "tgt",
+          "type": "Medication",
+          "mode": "target"
+        }
+      ],
+      "rule": [
+        {
+          "name": "identity",
+          "source": [
+            {
+              "context": "src",
+              "element": "fhir_id",
+              "variable": "v"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "id",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "v"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "code",
+          "source": [
+            {
+              "context": "src",
+              "element": "medication_code",
+              "variable": "v"
+            }
+          ],
+          "target": [
+            {
+              "context": "tgt",
+              "contextType": "variable",
+              "element": "code",
+              "transform": "copy",
+              "parameter": [
+                {
+                  "valueId": "v"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

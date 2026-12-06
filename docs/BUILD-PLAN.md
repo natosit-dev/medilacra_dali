@@ -55,3 +55,6 @@ Nisha (Monisha Shaik) adds R09/R10 and C02.01, C03.02–C03.05 with 118 addition
 - C03.04: verify distinct reaction-to-administration attribution for both exposures.
 - C03.05: verify that the no-reaction outcome references the particular administration whose medication field is absent, rather than merely a valid administration.
 These are deferred improvements, not acceptance requirements for the initial contribution. Do not change the contributor's clinical configurations or expectation contracts in this integration.
+
+### Deployment investigation — deferred roadmap (owner decision 2026-12-05)
+- Investigate using medilacra.systems as a FHIR endpoint. Evaluate existing hosting and deployment architecture, R4 capability and persistence, access controls, dataset isolation, synthetic-data-only scope, and reproducible evidence. This is an investigation, not authorization to deploy or expose a service. D.6 local HAPI acceptance remains unchanged.
