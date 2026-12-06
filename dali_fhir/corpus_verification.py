@@ -219,7 +219,11 @@ def decode_bundle(bundle,variant="workflow",source_zone="America/New_York"):
             if state=="absent":
                 require(existing is MISSING,"Absent residual contradicts native field: "+p)
             else:
+                link_path=(p.endswith("/reaction_documentation_id") or p=="/administration_documentation_id" or (p.startswith("/sections/") and "/documentation_ids/" in p))
+                if link_path and state=="present":
+                    require(typed is not None and "valueReference" in typed,"Missing typed clinical association: "+p)
                 if typed and "valueReference" in typed:
+                    require(link_path,"Unexpected typed reference path: "+p)
                     require(ref(typed["valueReference"],clinical_ids)==value,"Residual reference contradicts original ID: "+p)
                 if existing is MISSING:
                     pointer_set(row,parts,value)
@@ -249,6 +253,17 @@ def verify_case(case_id,attachment,bundle,variant="workflow"):
             for field in sorted(set(row)|set(got)):
                 a=row.get(field,MISSING);b=got.get(field,MISSING)
                 check(table+"/"+did+"/"+field,a==b,{"expected":None if a is MISSING else a,"actual":None if b is MISSING else b,"expected_present":a is not MISSING,"actual_present":b is not MISSING})
+    # For each literal absence contract, require the explicit preservation
+    # marker as well as absence in the reconstructed chart (no silent drop).
+    by_doc={identifier(e["resource"],"documentation"):e["resource"] for e in bundle["entry"] if e["resource"]["resourceType"] in ALLOWED}
+    from documentation.expected_contents import select
+    for a in contract["assertions"]:
+        if a["layer"]!="clinical" or a["assertion"]!="field_absent":continue
+        matched=select(observed,a["entity"],a.get("selector",{}))
+        p="/"+a["field"].replace(".","/")
+        for row in matched:
+            residue=read_residuals(by_doc[row["documentation_id"]])
+            check("explicit absence "+row["documentation_id"]+p,p in residue and residue[p][0]=="absent")
     # Reuse the prior independently authored clinical literal expectations.
     # Unchanged baseline checks remain source-side; exact row checks above
     # verify the actual attachment-to-FHIR boundary instead.

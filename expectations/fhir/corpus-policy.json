@@ -10,7 +10,7 @@
       "MedicationAdministration.medication"
     ],
     "C06.13": [
-      "AllergyIntolerance"
+      "ait-1"
     ]
   },
   "default_fields": {
