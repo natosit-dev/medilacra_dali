@@ -37,7 +37,8 @@ def hapi_page(root, db=None):
             r=submit_saved(root,selected,base)
             st.session_state["hapi_latest"]=(str(root),selected,r["hapi_run_id"])
             if db:
-                note_attempt(db, "hapi", configuration=stage_config,
+                note_attempt(db, "hapi", status="succeeded" if r["passed"] else "failed",
+                             configuration=stage_config, error=None if r["passed"] else r.get("error") or r.get("status"),
                              inputs={"transaction_run_id": selected},
                              outputs={"hapi_run_id": r["hapi_run_id"]},
                              artifacts=[{"path": str(Path(root)/"hapi-runs"/r["hapi_run_id"]/"result.json")}])
