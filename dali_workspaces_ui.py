@@ -38,7 +38,7 @@ def sidebar_workspace(default_db):
         st.session_state["dali_workspace_choice"] = options[0] if by_id else "legacy"
     chosen = st.selectbox(
         "Workspace", options, key="dali_workspace_choice",
-        format_func=lambda key: by_id[key]["name"] if key in by_id else "Legacy / unregistered database",
+        format_func=lambda key: by_id[key]["name"] + " · " + key[:8] if key in by_id else "Legacy / unregistered database",
     )
     if chosen == "legacy":
         st.session_state.pop("dali_active_workspace", None)
@@ -74,6 +74,8 @@ def sidebar_workspace(default_db):
             config = None
         if st.button("Create run", key="dali_create_run"):
             try:
+                if not isinstance(config, dict):
+                    raise ValueError("Draft configuration must be a valid JSON object")
                 created = create_run(workspace, run_name, configuration=config)
                 st.session_state["dali_requested_run"] = created["run_id"]
                 st.rerun()
@@ -114,13 +116,17 @@ def active_run(db):
     return workspace, run_id
 
 
-def can_execute(db, stage, configuration=None):
+def can_execute(db, stage, configuration=None, inputs=None):
     """Check run's frozen stage settings BEFORE executing a side-effecting stage."""
     selected = active_run(db)
     if not selected:
         return True
-    from dali_workspaces import check_stage_configuration
+    from dali_workspaces import check_stage_configuration, load_run, resolved_ids
     try:
+        known = resolved_ids(load_run(*selected))
+        for key, value in (inputs or {}).items():
+            if key in known and known[key] != value:
+                raise ValueError(f"{key} differs from the selected run; fork or select its saved input")
         check_stage_configuration(*selected, stage, configuration)
         return True
     except ValueError as exc:
