@@ -47,3 +47,9 @@ This is an append-only account of implementation decisions and observed verifica
 ## Operator workflow at this stage
 
 Launch Streamlit exactly as before. In the sidebar, create a workspace (new DuckDB location) or register an existing `.duckdb` without moving it. Create a run; use current Reality / Clinical Workflow / Experiments / Transformation pages to execute stages. Select a run to inspect its saved IDs/configuration/attempt history. Fork a run to vary effective configuration while retaining upstream reality/documentation IDs. Existing standalone CLIs still accept the same `--db` and `--store` arguments.
+
+## Verification notes — 2026-12-06, continued
+
+- Initial branch regression [47726100947](https://github.com/natosit-dev/medilacra_dali/actions/runs/47726100947) reached **207 passed, 5 skipped** before a legacy UI assertion failed: `test_utilities_sql_examples_and_database_switch` still searched for the old removed `DuckDB path` sidebar input. This is a test adaptation needed by the approved D.7.1 UI change, not evidence of SQL or lineage failure; its prior SQL and lineage steps passed.
+- Updated the regression to switch to an empty **named workspace**, asserting the same cache/lineage state invalidation and absence of an unintended DuckDB file (commit `87fc7bf`).
+- Added a dedicated named-workspace Streamlit test for run creation, actual reality-stage binding and restarting/selecting the saved run. Fresh complete regression for this head remains pending; do not mark D.7.1 accepted on the earlier partial run.
