@@ -5,7 +5,7 @@ import streamlit as st
 from transformation.registry import read_json
 from .transaction import load_transaction
 from .hapi import Hapi,DEFAULT_HAPI,submit_saved
-from dali_workspaces_ui import can_execute, note_attempt
+from dali_workspaces_ui import can_execute, note_attempt, preferred_output, run_widget_suffix
 
 def hapi_page(root, db=None):
     st.subheader("Local HAPI receiver · D.6")
@@ -22,7 +22,10 @@ def hapi_page(root, db=None):
     if not saved:
         st.info("Build a patient transaction first.");return
     ids=sorted(saved,key=lambda k:saved[k]["completed_at"],reverse=True)
-    selected=st.selectbox("Saved transaction",ids,format_func=lambda k:saved[k]["completed_at"]+" · "+saved[k]["variant"]+" · "+k[:8],key="hapi_transaction")
+    preferred=preferred_output(db,"transaction_run_id") if db else None
+    selected=st.selectbox("Saved transaction",ids,index=ids.index(preferred) if preferred in ids else 0,
+                          format_func=lambda k:saved[k]["completed_at"]+" · "+saved[k]["variant"]+" · "+k[:8],
+                          key="hapi_transaction"+(run_widget_suffix(db) if db else ""))
     tx=saved[selected]
     st.json({"submission_candidate":tx["submission_candidate"],"variant":tx["variant"],"bundle_sha256":tx["bundle_sha256"]})
     if not tx["submission_candidate"] or tx["variant"]!="workflow":
