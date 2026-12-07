@@ -80,6 +80,10 @@ def create_workspace(name, *, root=None, existing_db=None, evidence_roots=None):
     name = name.strip()
     if not name or len(name) > 120:
         raise ValueError("Workspace name must contain 1–120 characters")
+    if existing_db is not None:
+        candidate = Path(existing_db).expanduser().resolve()
+        if not candidate.is_file() or candidate.suffix.lower() != ".duckdb":
+            raise ValueError("Existing workspace database must be an existing DuckDB file")
     home = workspace_root(root)
     home.mkdir(parents=True, exist_ok=True)
     slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:48] or "workspace"
