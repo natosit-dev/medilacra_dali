@@ -91,6 +91,19 @@ def sidebar_workspace(default_db):
                 st.error(str(exc))
     if run_id != "none":
         run = by_run[run_id]
+        # Restore the saved dataset selections on initial selection/restart,
+        # without forcing them again on every Streamlit rerun.
+        restored_key = (db, run_id)
+        if st.session_state.get("dali_last_restored_run") != restored_key:
+            refs = _references(run)
+            for key, state_name in (
+                ("reality_run_id", "active_realities"),
+                ("documentation_run_id", "active_clinical_runs"),
+                ("attachment_run_id", "active_experiment_runs"),
+            ):
+                if refs.get(key):
+                    st.session_state.setdefault(state_name, {})[db] = refs[key]
+            st.session_state["dali_last_restored_run"] = restored_key
         st.caption(f"Run created: {run['created_at']} · {len(run['attempts'])} saved attempts")
         with st.expander("Run history and saved references"):
             st.json({"sources": run["sources"], "effective_references": _references(run),
