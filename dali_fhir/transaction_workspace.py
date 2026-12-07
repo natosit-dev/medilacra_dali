@@ -8,6 +8,7 @@ from .context import from_db
 from .clinical_projection import project_clinical
 from .transaction import run_transaction,load_transaction
 from .transaction_package import export_transaction
+from dali_workspaces_ui import can_execute, note_attempt
 
 def review_layers(db,attachment_id):
     from storage_documentation import export_attachment,export_documentation
@@ -48,9 +49,18 @@ def transaction_page(db,root,base):
     with st.expander("Permitted projection, identity and policy"):
         st.json({"context_sources":context["sources"],"clinical_sources":projection["sources"],"policy":projection["policy"],"context_policy":context["policy"]})
     if st.button("Build patient transaction",type="primary"):
+        stage_config = {"attachment_run_id": selected, "policy": variant,
+                        "matchbox_url": base}
+        if not can_execute(db, "transformation", stage_config,
+                           inputs={"attachment_run_id": selected}):
+            return
         try:
             result=run_transaction(root,context,variant,base)
             st.session_state["transaction_latest"]=(str(root),digest(projection),base,result["transaction_run_id"])
+            note_attempt(db, "transformation", configuration=stage_config,
+                         inputs={"attachment_run_id": selected},
+                         outputs={"transaction_run_id": result["transaction_run_id"]},
+                         artifacts=[{"path": str(Path(root)/"transaction-runs"/result["transaction_run_id"]/"result.json")}])
         except Exception as exc:st.error(str(exc))
     latest=st.session_state.get("transaction_latest")
     # Persistent results remain available after refresh, scoped to selected input.
