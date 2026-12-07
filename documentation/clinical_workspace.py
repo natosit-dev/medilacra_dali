@@ -50,7 +50,7 @@ def generate_page(db, reality, row):
     if st.button("Generate and persist documentation", type="primary"):
         stage_config = {"generator_version": version, "assertion_profile": profile,
                         "reality_run_id": reality}
-        if not can_execute(db, "documentation", stage_config):
+        if not can_execute(db, "documentation", stage_config, inputs={"reality_run_id": reality}):
             return
         baseline, evidence = generators.generate_documentation(raw, version=version, profile=profile)
         result = persist_documentation(baseline, evidence, db)
