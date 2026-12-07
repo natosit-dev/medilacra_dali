@@ -196,6 +196,22 @@ def fork_run(workspace, run_id, name, *, configuration=None, reuse=None):
                       parent_run_id=run_id)
 
 
+def check_stage_configuration(workspace, run_id, stage, configuration=None):
+    """Reject changed settings before a saved stage is rerun."""
+    if stage not in STAGES:
+        raise ValueError("Unknown stage")
+    run = load_run(workspace, run_id)
+    old = run["stage_configuration_sha256"].get(stage)
+    if old is None:
+        _object(configuration if configuration is not None else {}, "Effective stage configuration")
+        return
+    if configuration is None:
+        return
+    proposed = _object(configuration, "Effective stage configuration")
+    if _sha(_json(proposed)) != old:
+        raise ValueError("Effective stage configuration changed; fork the run")
+
+
 def record_attempt(workspace, run_id, stage, status, *,
                    configuration=None, inputs=None, outputs=None, artifacts=None, error=None):
     """Append an attempt referencing authoritative IDs; never write clinical payloads.
