@@ -350,7 +350,7 @@ def configure(db, source, scope):
         confirmed = st.checkbox("I intend to save an empty clinical dataset", key="exp_confirm_empty:"+digest(preview["variant"]))
     if st.button("Apply approved experiment", type="primary", key=key+":apply", disabled=not confirmed):
         stage_config = {"documentation_run_id": source, "attachment": preview["configuration"]}
-        if not can_execute(db, "attachment", stage_config):
+        if not can_execute(db, "attachment", stage_config, inputs={"documentation_run_id": source}):
             return
         result = apply_preview(db, source, proposed, preview)
         activate_experiment(db, source, result["run_id"])
