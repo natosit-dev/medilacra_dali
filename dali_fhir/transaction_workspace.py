@@ -8,7 +8,7 @@ from .context import from_db
 from .clinical_projection import project_clinical
 from .transaction import run_transaction,load_transaction
 from .transaction_package import export_transaction
-from dali_workspaces_ui import can_execute, note_attempt
+from dali_workspaces_ui import can_execute, note_attempt, preferred_output, run_widget_suffix
 
 def review_layers(db,attachment_id):
     from storage_documentation import export_attachment,export_documentation
@@ -73,7 +73,10 @@ def transaction_page(db,root,base):
         except (ValueError,KeyError,OSError):continue
     if not saved:return
     ids=sorted(saved,key=lambda k:saved[k]["completed_at"],reverse=True)
-    chosen=st.selectbox("Saved transaction",ids,format_func=lambda k:saved[k]["completed_at"]+" · "+k[:8],key="transaction_saved:"+digest(projection))
+    preferred=preferred_output(db,"transaction_run_id")
+    chosen=st.selectbox("Saved transaction",ids,index=ids.index(preferred) if preferred in ids else 0,
+                        format_func=lambda k:saved[k]["completed_at"]+" · "+k[:8],
+                        key="transaction_saved:"+digest(projection)+run_widget_suffix(db))
     result=saved[chosen]
     if result["passed"]:st.success("Transaction assembly and reference closure passed.")
     else:st.error(result["assembly_error"] or "Transaction assembly failed.")
