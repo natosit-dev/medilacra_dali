@@ -29,7 +29,7 @@ def transformation_page(db):
     page=st.radio("Transformation workspace",["Artifacts","Configuration","Execute","Executions","Clinical context","Clinical mappings","Patient transaction","Local HAPI receiver"],horizontal=True,key="transform_page")
     if page=="Local HAPI receiver":
         from .hapi_workspace import hapi_page
-        hapi_page(root)
+        hapi_page(root, db)
         return
     if page=="Patient transaction":
         from .transaction_workspace import transaction_page
