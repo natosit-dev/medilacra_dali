@@ -1,0 +1,141 @@
+"""Thin D.7.1 Streamlit sidebar and opt-in stage bookkeeping."""
+import json
+from pathlib import Path
+
+import streamlit as st
+
+from dali_workspaces import (
+    create_run, create_workspace, fork_run, list_runs, list_workspaces,
+    load_run, record_attempt,
+)
+
+
+def sidebar_workspace(default_db):
+    """Named selection; keep pre-D.7 DBs usable without moving them."""
+    st.subheader("Workspace")
+    all_workspaces = list_workspaces()
+    by_id = {row["workspace_id"]: row for row in all_workspaces}
+    with st.expander("Create or register a workspace"):
+        name = st.text_input("Workspace name", key="dali_new_workspace_name")
+        if st.button("Create workspace", key="dali_create_workspace"):
+            try:
+                created = create_workspace(name)
+                st.session_state["dali_workspace_choice"] = created["workspace_id"]
+                st.rerun()
+            except ValueError as exc:
+                st.error(str(exc))
+        legacy_path = st.text_input("Existing DuckDB file to register", value=default_db,
+                                    key="dali_register_path")
+        if st.button("Register existing database", key="dali_register_workspace"):
+            try:
+                created = create_workspace(name, existing_db=legacy_path)
+                st.session_state["dali_workspace_choice"] = created["workspace_id"]
+                st.rerun()
+            except ValueError as exc:
+                st.error(str(exc))
+    options = list(by_id) + ["legacy"]
+    if st.session_state.get("dali_workspace_choice") not in options:
+        st.session_state["dali_workspace_choice"] = options[0] if by_id else "legacy"
+    chosen = st.selectbox(
+        "Workspace", options, key="dali_workspace_choice",
+        format_func=lambda key: by_id[key]["name"] if key in by_id else "Legacy / unregistered database",
+    )
+    if chosen == "legacy":
+        st.session_state.pop("dali_active_workspace", None)
+        st.session_state.pop("dali_active_run", None)
+        st.caption("Database: " + str(Path(default_db).expanduser().resolve()))
+        st.caption("Legacy mode: register this database above to create named runs without moving data.")
+        return default_db
+    workspace = by_id[chosen]
+    db = workspace["db_path"]
+    st.session_state["dali_active_workspace"] = workspace["directory"]
+    st.caption("Database: " + db)
+    st.caption("Created: " + workspace["created_at"])
+    if workspace["legacy"]:
+        st.caption("Registered legacy database · original location unchanged")
+    rows = list_runs(workspace)
+    by_run = {row["run_id"]: row for row in rows}
+    run_options = ["none"] + list(by_run)
+    requested = st.session_state.pop("dali_requested_run", None)
+    if requested in by_run:
+        st.session_state["dali_run_choice"] = requested
+    if st.session_state.get("dali_run_choice") not in run_options:
+        st.session_state["dali_run_choice"] = "none"
+    run_id = st.selectbox("Run", run_options, key="dali_run_choice",
+                          format_func=lambda x: by_run[x]["name"] + " · " + x[:8]
+                          if x in by_run else "No run selected")
+    st.session_state["dali_active_run"] = None if run_id == "none" else run_id
+    with st.expander("Create or fork a run"):
+        run_name = st.text_input("Run name", value="Research run", key="dali_new_run_name")
+        raw = st.text_area("Draft configuration JSON", "{}", key="dali_new_run_config")
+        try:
+            config = json.loads(raw)
+        except json.JSONDecodeError:
+            config = None
+        if st.button("Create run", key="dali_create_run"):
+            try:
+                created = create_run(workspace, run_name, configuration=config)
+                st.session_state["dali_requested_run"] = created["run_id"]
+                st.rerun()
+            except ValueError as exc:
+                st.error(str(exc))
+        if run_id != "none" and st.button("Fork selected run", key="dali_fork_run"):
+            try:
+                # Fork the saved effective configuration, not the unsaved JSON editor.
+                created = fork_run(workspace, run_id, run_name)
+                st.session_state["dali_requested_run"] = created["run_id"]
+                st.rerun()
+            except ValueError as exc:
+                st.error(str(exc))
+    if run_id != "none":
+        run = by_run[run_id]
+        st.caption(f"Run created: {run['created_at']} · {len(run['attempts'])} saved attempts")
+        with st.expander("Run history and saved references"):
+            st.json({"sources": run["sources"], "effective_references": _references(run),
+                     "configuration": run["configuration"],
+                     "attempts": run["attempts"]})
+    return db
+
+
+def _references(run):
+    from dali_workspaces import resolved_ids
+    return resolved_ids(run)
+
+
+def active_run(db):
+    directory = st.session_state.get("dali_active_workspace")
+    run_id = st.session_state.get("dali_active_run")
+    if not directory or not run_id:
+        return None
+    from dali_workspaces import _workspace
+    workspace = _workspace(directory)
+    if Path(workspace["db_path"]).resolve() != Path(db).resolve():
+        return None
+    return workspace, run_id
+
+
+def can_execute(db, stage, configuration=None):
+    """Check run's frozen stage settings BEFORE executing a side-effecting stage."""
+    selected = active_run(db)
+    if not selected:
+        return True
+    from dali_workspaces import check_stage_configuration
+    try:
+        check_stage_configuration(*selected, stage, configuration)
+        return True
+    except ValueError as exc:
+        st.error(f"Run not executed: {exc}")
+        return False
+
+
+def note_attempt(db, stage, status="succeeded", *, configuration=None,
+                 inputs=None, outputs=None, artifacts=None, error=None):
+    """No second persistence; record only already-saved stage IDs and pointers."""
+    selected = active_run(db)
+    if not selected:
+        return
+    try:
+        record_attempt(*selected, stage, status, configuration=configuration,
+                       inputs=inputs, outputs=outputs, artifacts=artifacts, error=error)
+    except (ValueError, OSError) as exc:
+        st.error(f"Stage completed but run manifest was not updated: {exc}")
