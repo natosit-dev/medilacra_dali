@@ -273,3 +273,33 @@ def test_utilities_complete_lineage(tmp_path, monkeypatch):
     click(app,"Load example query")
     click(app,"Run query")
     assert list(app.session_state["last_query"][3]["runs"])==[1,1,1,2]
+
+
+def test_d7_named_workspace_and_run_reopen(tmp_path, monkeypatch):
+    """D.7.1 integration: persistent selection over real stage outputs."""
+    from dali_workspaces import list_workspaces, load_run
+    monkeypatch.setenv("MEDILACRA_WORKSPACES_HOME", str(tmp_path / "named"))
+    app, legacy_db = launch(tmp_path, monkeypatch)
+    assert next(w for w in app.selectbox if w.label == "Workspace").value == "legacy"
+    next(w for w in app.text_input if w.label == "Workspace name").set_value("Shared study").run()
+    click(app, "Create workspace")
+    workspace = list_workspaces(tmp_path / "named")[0]
+    assert next(w for w in app.selectbox if w.label == "Workspace").value == workspace["workspace_id"]
+    assert not Path(workspace["db_path"]).exists()
+    click(app, "Create run")
+    run_id = next(w for w in app.selectbox if w.label == "Run").value
+    assert run_id != "none"
+    click(app, "Generate and persist")
+    saved = load_run(workspace, run_id)
+    assert len(saved["attempts"]) == 1
+    rid = saved["attempts"][0]["outputs"]["reality_run_id"]
+    assert rid in {r["run_id"] for r in dataset_registry(workspace["db_path"])}
+    assert not legacy_db.exists()
+
+    # Simulate new Streamlit session: run is selectable from persisted JSON.
+    restarted = AppTest.from_file(str(APP), default_timeout=30).run()
+    ws_widget = next(w for w in restarted.selectbox if w.label == "Workspace")
+    assert ws_widget.value == workspace["workspace_id"]
+    next(w for w in restarted.selectbox if w.label == "Run").set_value(run_id).run()
+    assert restarted.session_state["active_realities"][workspace["db_path"]] == rid
+    assert not restarted.exception and not restarted.error
