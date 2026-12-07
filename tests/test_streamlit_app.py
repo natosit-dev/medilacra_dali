@@ -227,6 +227,7 @@ def test_experiment_preset_selection_and_preview_guard(tmp_path, monkeypatch):
 
 
 def test_utilities_sql_examples_and_database_switch(tmp_path, monkeypatch):
+    monkeypatch.setenv("MEDILACRA_WORKSPACES_HOME", str(tmp_path / "named"))
     app, db = launch(tmp_path, monkeypatch)
     click(app, "Generate and persist")
     rid=dataset_registry(db)[0]["run_id"]
@@ -248,11 +249,17 @@ def test_utilities_sql_examples_and_database_switch(tmp_path, monkeypatch):
     click(app, "Verify selected lineage")
     assert any("Selected lineage verified" in s.value for s in app.success)
     assert app.session_state["utility_lineage_report"][1]["status"]=="verified"
-    next(w for w in app.text_input if w.label=="DuckDB path").set_value(str(tmp_path/"absent.duckdb")).run()
+    # D.7.1 replaces free-text DB switching with named workspaces. Verify
+    # switching to an empty workspace clears DB-scoped diagnostic state.
+    next(w for w in app.text_input if w.label=="Workspace name").set_value("Empty study").run()
+    click(app, "Create workspace")
+    from dali_workspaces import list_workspaces
+    selected = list_workspaces(tmp_path / "named")[0]
+    assert next(w for w in app.selectbox if w.label=="Workspace").value == selected["workspace_id"]
     assert not app.exception and not app.error
     assert "last_query" not in app.session_state
     assert "utility_lineage_report" not in app.session_state
-    assert not (tmp_path/"absent.duckdb").exists()
+    assert not Path(selected["db_path"]).exists()
 
 
 def test_utilities_complete_lineage(tmp_path, monkeypatch):
