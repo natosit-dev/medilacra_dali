@@ -43,7 +43,7 @@ The baseline passed six local tests and the initial medication/allergy phase pas
 
 ## Scope
 
-The local Streamlit workbench inspects raw synthetic reality. Deterministic documentation and attachment are available via CLI and workbench. FHIR, HL7 message serialization, PIQI, SMART on FHIR and clinical reconciliation are outside the current implementation. See [build plan](BUILD-PLAN.md). Existing upstream scenario YAML is retained unchanged; new configuration can use JSON.
+The local Streamlit workbench supports reality, documentation, attachment, FHIR R4 transaction construction and optional local Matchbox/HAPI testing. Matchbox executes the project's mappings; HAPI receives saved FHIR transactions and retains readback evidence. D.4–D.6 engineering acceptance is recorded in [Checkpoint D.7](CHECKPOINT-D7.md). PIQI assessment, SMART on FHIR, CDS, clinical reconciliation and general HL7 v2 message serialization are not part of this DALI implementation. Existing upstream scenario YAML is retained; DALI configuration uses JSON.
 
 ## Inspect raw longitudinal reality
 
@@ -71,7 +71,7 @@ python -m pip install -r requirements-ui.txt -c constraints.txt
 python -m streamlit run medi_lacra_app.py --server.address 127.0.0.1
 ```
 
-Set the DuckDB path in the sidebar (for example `output/dali.duckdb`). Reality → Generate / Explore / Datasets and Utilities → SQL Viewer / Reference Data use the same raw generation/persistence APIs as the CLI. See [DALI-015](DALI-015.md).
+Select a **Workspace** in the sidebar. Use **Create or register a workspace** to create a named folder/database or register an existing `.duckdb` without moving it; the database path appears as metadata below. Select or create a **Run** to retain stage execution IDs, configuration snapshots and evidence references. Unregistered legacy mode still opens the pre-D.7 database and leaves existing CLI commands unchanged. The current Reality → Generate / Explore / Datasets and Utilities → SQL Viewer / Reference Data pages still use the same raw APIs. The four-destination navigation comes later in D.7.2. See [DALI-015](DALI-015.md) and [D.7 log](D7-IMPLEMENTATION-LOG.md).
 
 ## Generate baseline clinical documentation
 

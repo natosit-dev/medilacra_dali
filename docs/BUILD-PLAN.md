@@ -1,6 +1,10 @@
 # DALI — Build plan v0.3
 Date: 2026-11-30. Scope decisions agreed following review of clinical collaborator's Drug Allergy Label Reconciliation plan (sections 4.1–4.5). This file is a planning register, not clinical validation.
 
+## D.7 implementation status (2026-12-06)
+
+D.4–D.6 engineering acceptance is complete, as recorded in [Checkpoint D.7](CHECKPOINT-D7.md); earlier checkpoint status lines below are historical. The owner approved D.7's twelve product defaults and 21-view navigation crosswalk. D.7.0 documentation reconciliation and D.7.1 named workspace/run manifests are under implementation review; no D.7 acceptance or final cohort allocation is claimed. See [running decisions and implementation log](D7-IMPLEMENTATION-LOG.md). This section is separate from PR #30's deferred clinical evidence expansion.
+
 ## Scope
 MVP stops at completed FHIR R4 4.0.1 transaction bundles and reproducible dataset handoff. Three existing medications, outpatient/emergency only, deterministic documentation and attachment. 100-patient delivery target after controlled cases pass. Drop C08 negative allergy evaluation and C10 relabeling for MVP; C11 prescription without administration optional fixture (supported by model). Defer inpatient, additional drug classes, complex diagnoses, laboratory tests and procedures, MedicationStatement, NCPDP/NDC, full terminology service, VSAC. Decisions about PIQI, CQL, SMART, CDS Hooks, assessment rules and application integration deferred until FHIR messages are complete. No claim of clinical safety, representativeness or clinical efficacy.
 

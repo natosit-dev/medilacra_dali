@@ -9,6 +9,7 @@ from reality_workbench import choose_dataset, active_reality, activate
 from clinical_registry import clinical_registry, clinical_name, clinical_label, save_clinical_name
 from clinical_context import active_clinical, activate_clinical
 from storage_dali import export_snapshot
+from dali_workspaces_ui import can_execute, note_attempt
 from storage_documentation import export_documentation, persist_documentation
 from . import generators
 from .chart import LABELS, identity_context
@@ -47,8 +48,15 @@ def generate_page(db, reality, row):
                  "or patient reports, bounded exposure outcomes and one note per encounter. "
                  "No automatic allergy removal. No mutation of reality.")
     if st.button("Generate and persist documentation", type="primary"):
+        stage_config = {"generator_version": version, "assertion_profile": profile,
+                        "reality_run_id": reality}
+        if not can_execute(db, "documentation", stage_config, inputs={"reality_run_id": reality}):
+            return
         baseline, evidence = generators.generate_documentation(raw, version=version, profile=profile)
         result = persist_documentation(baseline, evidence, db)
+        note_attempt(db, "documentation", configuration=stage_config,
+                     inputs={"reality_run_id": reality},
+                     outputs={"documentation_run_id": result["run_id"]})
         st.success(f"Persisted documentation run {result['run_id']} · generator v{evidence['generator_version']} "
                    f"({'created' if result['imported'] else 'existing identical run'})")
         activate_clinical(db, reality, result["run_id"])

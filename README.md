@@ -146,7 +146,7 @@ This provides a foundation for evaluating how clinical applications, information
 
 ## The research workbench
 
-DALI provides a local Streamlit application organized into four workspaces.
+DALI currently exposes five local tool categories (Reality, Clinical Workflow, Experiments, Transformation, Utilities). The approved [D.7 workbench plan](docs/CHECKPOINT-D7.md) will reorganize these into four operator destinations in D.7.2. D.7.1 begins with named workspace and run selection; the existing pages remain available.
 
 ### Reality
 
@@ -305,7 +305,7 @@ Internet access is required for cloning and initial dependency installation. Ord
 ### First experiment
 
 1. Open **Reality → Generate**.
-2. Select a local database, such as `output/dali.duckdb`.
+2. Select a named workspace (or use Legacy mode for an existing database). Use **Create or register a workspace** in the sidebar to add a named workspace; its DuckDB path is shown as metadata.
 3. Generate the default controlled exercise with three patients and three encounters per patient.
 4. Inspect their longitudinal histories under **Reality → Explore**.
 5. Open **Clinical Workflow → Generate** and create the baseline clinical documentation.
@@ -369,12 +369,12 @@ Controlled information mutations and portable experiment restoration have also b
 | Checkpoint | Scope | Status |
 |---|---|---|
 | A | Clinical documentation generation | Implemented |
-| B | Experimental transformations and research workbench | Implemented; final consolidation underway |
-| C | Controlled clinical scenario completion | Planned |
-| D | FHIR R4 representation and interoperability testing | Planned |
+| B | Experimental transformations and research workbench | Accepted |
+| C | Controlled clinical scenario completion | Accepted engineering baseline |
+| D | FHIR R4 transformation and local HAPI readback | D.4–D.6 accepted engineering baseline |\n| D.7 | Integrated dataset workbench, named runs and operator navigation | Implementation underway; not accepted |
 | E | Reproducible 100-patient research dataset and handoff | Planned |
 
-The current MVP ends with completed FHIR R4 transaction bundles and a reproducible research dataset.
+Current capabilities include saved FHIR R4 transaction Bundles, Matchbox transformation evidence, local HAPI submission/readback and independently verified D.4–D.6 corpus runs. The integrated population export and final 100-patient deliverable remain future work; see [D.7](docs/CHECKPOINT-D7.md) and the [implementation log](docs/D7-IMPLEMENTATION-LOG.md).
 
 Subsequent research may incorporate PIQI assessment, CQL, SMART on FHIR, clinical reconciliation applications, and other downstream evaluation mechanisms.
 
@@ -406,7 +406,7 @@ DALI builds on the principle that healthcare information should be evaluated not
 - Generation from identical configurations is not yet fully deterministic; preserved snapshots provide reproducible experimental inputs.
 - Terminology bindings are intentionally limited, and external release versions are not yet pinned.
 - The documentation model does not simulate the complete lifecycle of a clinical chart.
-- FHIR serialization and clinical assessment are not yet implemented.
+- DALI can construct FHIR R4 transaction Bundles and verify selected local Matchbox/HAPI behavior; it does not provide an implemented clinical assessment or CDS engine.
 - Integrity verification is not equivalent to clinical validity.
 - The application is a trusted local research workbench, not a production or multi-tenant clinical system.
 

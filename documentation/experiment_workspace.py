@@ -25,6 +25,7 @@ from .experiments import (PRESETS, preset_config, scalar_fields, preview_experim
                           configuration_label, custom_config, describe_operation, changed_fields)
 from .generators import snapshot_tables, digest
 from .experiment_packages import export_experiment_package, import_experiment_package
+from dali_workspaces_ui import can_execute, note_attempt
 
 
 def choose_experiment(db, source, purpose):
@@ -348,9 +349,15 @@ def configure(db, source, scope):
         st.warning("This experiment contains zero clinical records. All source records will be absent from the variant; the source itself remains intact.")
         confirmed = st.checkbox("I intend to save an empty clinical dataset", key="exp_confirm_empty:"+digest(preview["variant"]))
     if st.button("Apply approved experiment", type="primary", key=key+":apply", disabled=not confirmed):
+        stage_config = {"documentation_run_id": source, "attachment": preview["configuration"]}
+        if not can_execute(db, "attachment", stage_config, inputs={"documentation_run_id": source}):
+            return
         result = apply_preview(db, source, proposed, preview)
         activate_experiment(db, source, result["run_id"])
         save_experiment_name(db, result["run_id"], name.strip() or default_name)
+        note_attempt(db, "attachment", configuration=stage_config,
+                     inputs={"documentation_run_id": source},
+                     outputs={"attachment_run_id": result["run_id"]})
         st.success("Persisted attachment run "+result["run_id"])
         state.pop("experiment_preview", None)
 

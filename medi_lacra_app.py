@@ -5,6 +5,7 @@ import logging
 import streamlit as st
 
 from utils.db import get_db_path
+from dali_workspaces_ui import sidebar_workspace
 from dali_fhir.workspace import transformation_page
 from utilities_workspace import utilities_page, reconcile_utility_database
 from reality_workbench import reality_page, sidebar_summary
@@ -21,7 +22,7 @@ with st.sidebar:
     st.header("Workbench")
     category = st.radio("Category", ["Reality", "Clinical Workflow", "Experiments", "Transformation", "Utilities"],
                         key="category")
-    db = st.text_input("DuckDB path", get_db_path())
+    db = sidebar_workspace(get_db_path())
     st.caption("Local synthetic data. No patient data from clinical systems.")
 
 try:
