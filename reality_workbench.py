@@ -15,6 +15,7 @@ from storage_dali import persist_snapshot, export_snapshot
 from storage_documentation import list_runs as documentation_runs
 from workbench import entity_frame, run_counts
 from workbench_ui import table, json_bytes
+from dali_workspaces_ui import can_execute, note_attempt
 
 
 def active_reality(db, rows):
@@ -83,11 +84,16 @@ def generate_page(db):
                                key=f"controlled_fixture:{db}")
         st.caption("Fixed events and identifiers; independent of the population controls below.")
         if st.button("Generate and persist fixture", key=f"persist_fixture:{db}"):
+            stage_config = {"mode": "fixture", "fixture": fixture}
+            if not can_execute(db, "reality", stage_config):
+                return
             snapshot = generate_fixture(fixture)
             result = persist_snapshot(snapshot, db)
             save_dataset_name(db, result["run_id"], f"{fixture} — {options[fixture]}")
             activate(db, result["run_id"])
             st.session_state.setdefault("reality_last_generation", {})[db] = result["run_id"]
+            note_attempt(db, "reality", configuration=stage_config,
+                         outputs={"reality_run_id": result["run_id"]})
             st.success(f"Saved {fixture}: {result['run_id']}")
     drafts = st.session_state.setdefault("reality_drafts", {})
     draft = deepcopy(drafts.get(db) or default_draft())
@@ -204,12 +210,17 @@ def generate_page(db):
         if exercise:
             st.caption("Expected controlled counts are conditional on successful generation, not measured results.")
     if st.button("Generate and persist", type="primary", disabled=bool(error), key=key("generate")):
+        stage_config = {"mode": "population", "draft": draft, "validated_config": cfg}
+        if not can_execute(db, "reality", stage_config):
+            return
         with st.spinner("Generating synthetic reality"):
             snapshot = generate(draft["count"], draft["seed"], exercise, as_of=draft["cutoff"],
                                 config_overrides=cfg)
             result = persist_snapshot(snapshot, db)
             activate(db, result["run_id"])
             st.session_state.setdefault("reality_last_generation", {})[db] = result["run_id"]
+            note_attempt(db, "reality", configuration=stage_config,
+                         outputs={"reality_run_id": result["run_id"]})
             if draft["name"].strip():
                 try:
                     save_dataset_name(db, result["run_id"], draft["name"])
