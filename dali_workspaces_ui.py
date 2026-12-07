@@ -51,6 +51,7 @@ def sidebar_workspace(default_db):
     st.session_state["dali_active_workspace"] = workspace["directory"]
     st.caption("Database: " + db)
     st.caption("Created: " + workspace["created_at"])
+    st.caption(f"Evidence roots: {len(workspace['evidence_roots'])} registered")
     if workspace["legacy"]:
         st.caption("Registered legacy database · original location unchanged")
     rows = list_runs(workspace)
@@ -76,7 +77,17 @@ def sidebar_workspace(default_db):
             try:
                 if not isinstance(config, dict):
                     raise ValueError("Draft configuration must be a valid JSON object")
-                created = create_run(workspace, run_name, configuration=config)
+                # Reuse the operator's currently selected saved source IDs.
+                sources = {}
+                for key, state_name in (
+                    ("reality_run_id", "active_realities"),
+                    ("documentation_run_id", "active_clinical_runs"),
+                ):
+                    selected_source = st.session_state.get(state_name, {}).get(db)
+                    if selected_source:
+                        sources[key] = selected_source
+                created = create_run(workspace, run_name, configuration=config,
+                                     sources=sources)
                 st.session_state["dali_requested_run"] = created["run_id"]
                 st.rerun()
             except ValueError as exc:
