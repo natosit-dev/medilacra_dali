@@ -5,8 +5,9 @@ import streamlit as st
 from transformation.registry import read_json
 from .transaction import load_transaction
 from .hapi import Hapi,DEFAULT_HAPI,submit_saved
+from dali_workspaces_ui import can_execute, note_attempt
 
-def hapi_page(root):
+def hapi_page(root, db=None):
     st.subheader("Local HAPI receiver · D.6")
     st.caption("Dedicated synthetic-data lab only. No remote endpoints or automatic submission.")
     base=st.text_input("HAPI R4 endpoint",DEFAULT_HAPI,key="hapi_base")
@@ -28,9 +29,18 @@ def hapi_page(root):
         st.warning("Research-only transaction. Submission disabled.")
     approved=st.checkbox("I am using a dedicated local synthetic-data HAPI server",key="hapi_approve:"+selected)
     if st.button("Submit exact saved transaction and retrieve resources",disabled=not approved or not tx["submission_candidate"] or tx["variant"]!="workflow",type="primary"):
+        stage_config = {"transaction_run_id": selected, "endpoint": base}
+        if db and not can_execute(db, "hapi", stage_config,
+                                  inputs={"transaction_run_id": selected}):
+            return
         try:
             r=submit_saved(root,selected,base)
             st.session_state["hapi_latest"]=(str(root),selected,r["hapi_run_id"])
+            if db:
+                note_attempt(db, "hapi", configuration=stage_config,
+                             inputs={"transaction_run_id": selected},
+                             outputs={"hapi_run_id": r["hapi_run_id"]},
+                             artifacts=[{"path": str(Path(root)/"hapi-runs"/r["hapi_run_id"]/"result.json")}])
         except Exception as exc:st.error(str(exc))
     latest=st.session_state.get("hapi_latest")
     if latest and latest[:2]==(str(root),selected):
