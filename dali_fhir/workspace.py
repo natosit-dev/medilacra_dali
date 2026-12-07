@@ -16,6 +16,21 @@ def transformation_page(db):
     st.header("Transformation")
     st.caption("D.1–D.6 · transformation and local FHIR receiver. Terminology unverified.")
     default=str(Path(db).with_suffix(".transformation"))
+    workspace_dir=st.session_state.get("dali_active_workspace")
+    roots=[]
+    if workspace_dir:
+        from dali_workspaces import _workspace
+        workspace=_workspace(workspace_dir)
+        if Path(workspace["db_path"]).resolve()==Path(db).resolve():
+            roots=workspace["evidence_roots"]
+    if roots:
+        default=roots[0]
+        if len(roots)>1:
+            default=st.selectbox("Registered evidence root",roots,key="dali_evidence_root")
+    # Retain the existing explicit path override for historical evidence directories.
+    if st.session_state.get("dali_evidence_database")!=db:
+        st.session_state["transform_store"]=default
+        st.session_state["dali_evidence_database"]=db
     root=Path(st.text_input("Transformation evidence directory",default,key="transform_store")).expanduser()
     base=st.text_input("Local Matchbox endpoint",DEFAULT_BASE,key="transform_base")
     registry,refs,examples=seed(root)
