@@ -140,6 +140,19 @@ def active_run(db):
     return workspace, run_id
 
 
+def preferred_output(db, key):
+    selected = active_run(db)
+    if selected:
+        from dali_workspaces import resolved_ids
+        return resolved_ids(load_run(*selected)).get(key)
+    return None
+
+
+def run_widget_suffix(db):
+    selected = active_run(db)
+    return ":" + selected[1] if selected else ""
+
+
 def can_execute(db, stage, configuration=None, inputs=None):
     """Check run's frozen stage settings BEFORE executing a side-effecting stage."""
     selected = active_run(db)
