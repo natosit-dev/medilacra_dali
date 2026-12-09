@@ -496,17 +496,17 @@ def saved(db, source, scope):
             st.json({k:v for k,v in ev.items() if k not in ("operations","changes")})
         def load():
             state_config(scope,ev["configuration"])
-            st.session_state["experiment_view"]="Configure"
+            from dali_navigation import request_view
+            request_view("Experiments", "Configure")
         st.button("Load configuration into Configure", on_click=load)
         # Package controls are kept separate from configuration and comparison.
         package_controls(db, row)
     import_controls(db)
 
 
-def experiment_page(db):
+def experiment_page(db, view):
     st.header("Experiments")
     st.caption("Configure independent documentation variants. Reality and source records remain unchanged.")
-    view = st.radio("Experiment workspace", ["Configure","Compare","Datasets","Scenarios"],horizontal=True,key="experiment_view")
     if view == "Scenarios":
         from .scenario_workspace import scenario_page
         scenario_page(db)

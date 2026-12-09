@@ -146,7 +146,7 @@ This provides a foundation for evaluating how clinical applications, information
 
 ## The research workbench
 
-DALI currently exposes five local tool categories (Reality, Clinical Workflow, Experiments, Transformation, Utilities). The approved [D.7 workbench plan](docs/CHECKPOINT-D7.md) will reorganize these into four operator destinations in D.7.2. D.7.1 begins with named workspace and run selection; the existing pages remain available.
+DALI exposes four operator destinations: **Generate dataset**, **Inspect data**, **Research evidence**, and **Utilities**. Choose a workspace and run above the navigation, then choose a view. D.7.2 routes the existing tools without changing their engines; integrated mixed-cohort orchestration follows in D.7.3. See the approved [D.7 workbench plan](docs/CHECKPOINT-D7.md).
 
 ### Reality
 

@@ -76,7 +76,8 @@ def generate_page(db, reality, row):
     if receipt and receipt[:2] == (db, reality):
         def open_generated():
             activate_clinical(db, reality, receipt[2])
-            st.session_state["clinical_view"] = "Datasets"
+            from dali_navigation import request_view
+            request_view("Clinical Workflow", "Datasets", "Generate dataset")
         st.caption(f"Last generated: {receipt[2]} · generator v{receipt[3]}")
         st.button("Open generated dataset", on_click=open_generated)
 
@@ -102,11 +103,9 @@ def saved_page(db, reality):
     import_controls(db)
 
 
-def clinical_page(db):
+def clinical_page(db, view):
     st.header("Clinical Workflow")
     st.caption("Generate and review recorded clinical assertions from a synthetic reality.")
-    view = st.radio("Clinical workspace", ["Generate", "Chart Review", "Datasets"],
-                    horizontal=True, key="clinical_view")
     rows = dataset_registry(db)
     reality = choose_dataset(db, rows, "clinical") if rows else None
     if view == "Datasets":

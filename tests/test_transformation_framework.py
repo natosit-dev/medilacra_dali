@@ -134,13 +134,15 @@ def test_workbench_navigation(tmp_path,monkeypatch):
     from pathlib import Path
     monkeypatch.setenv("MEDILACRA_DB_PATH",str(tmp_path/"dali.duckdb"))
     app=AppTest.from_file(str(Path(__file__).resolve().parents[1]/"medi_lacra_app.py"),default_timeout=30).run()
-    app.radio(key="category").set_value("Transformation").run()
+    app.radio(key="d7_destination").set_value("Utilities").run()
+    app.selectbox(key="d7_view:Utilities").set_value("Mapping artifacts").run()
     assert not app.exception and not app.error
-    app.radio(key="transform_page").set_value("Configuration").run()
+    app.selectbox(key="d7_view:Utilities").set_value("Mapping configuration").run()
     assert not app.exception and not app.error
-    app.radio(key="transform_page").set_value("Execute").run()
+    app.selectbox(key="d7_view:Utilities").set_value("Execute mapping").run()
     assert not app.exception and not app.error
-    app.radio(key="transform_page").set_value("Executions").run()
+    app.radio(key="d7_destination").set_value("Research evidence").run()
+    app.selectbox(key="d7_view:Research evidence").set_value("Transformation executions").run()
     assert not app.exception and not app.error
 
 
