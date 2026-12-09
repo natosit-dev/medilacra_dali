@@ -12,14 +12,15 @@ APP = Path(__file__).resolve().parents[1] / "medi_lacra_app.py"
 def launch(tmp_path, monkeypatch):
     db = tmp_path / "dali.duckdb"
     monkeypatch.setenv("MEDILACRA_DB_PATH", str(db))
+    monkeypatch.setenv("MEDILACRA_WORKSPACES_HOME", str(tmp_path / "named"))
     return AppTest.from_file(str(APP), default_timeout=30).run(), db
 
 
 def category(app, name, view=None):
-    app.radio(key="category").set_value(name).run()
-    if view is not None:
-        keys = {"Reality": "reality_view", "Clinical Workflow": "clinical_view", "Experiments": "experiment_view", "Utilities": "utilities_view"}
-        app.radio(key=keys[name]).set_value(view).run()
+    from dali_navigation import locate_view
+    destination, label = locate_view(name, view, "Utilities" if name == "Utilities" else None)
+    app.radio(key="d7_destination").set_value(destination).run()
+    app.selectbox(key="d7_view:" + destination).set_value(label).run()
     assert not app.exception and not app.error
 
 
@@ -49,7 +50,7 @@ def test_generate_and_explore(tmp_path, monkeypatch):
     assert any(m.label == "Patients" and m.value == "3" for m in app.metric)
     category(app, "Reality", "Datasets")
     click(app, "Load configuration into Generate")
-    assert app.radio(key="reality_view").value == "Generate"
+    assert app.selectbox(key="d7_view:Generate dataset").value == "Synthetic reality"
     assert next(w for w in app.text_input if w.label == "Dataset name").value == "Allergy exercise — repeat"
     click(app, "Generate and persist")
     second = dataset_registry(db)[0]
@@ -78,7 +79,7 @@ def test_documentation_attachment_workbench(tmp_path, monkeypatch):
     click(app, "Prepare experiment packages")
     assert app.session_state["prepared_experiment_packages"][1][:2] == b"PK"
     click(app, "Load configuration into Configure")
-    assert app.radio(key="experiment_view").value == "Configure"
+    assert app.selectbox(key="d7_view:Generate dataset").value == "Experimental attachments"
 
 
 def test_generation_manual_and_json_controls(tmp_path, monkeypatch):
@@ -156,7 +157,7 @@ def test_generation_selects_v2_with_legacy_run_present(tmp_path, monkeypatch):
     new = versions["2"]["run_id"]
     assert new != old["documentation_run_id"]
     click(app, "Open generated dataset")
-    assert app.radio(key="clinical_view").value == "Datasets"
+    assert app.selectbox(key="d7_view:Generate dataset").value == "Saved clinical datasets"
     assert next(w for w in app.selectbox if w.label == "Clinical dataset").value == new
     click(app, "Prepare dataset packages")
     manifest, baseline, _, evidence = inspect_package(app.session_state["prepared_clinical_packages"][1])
@@ -310,3 +311,67 @@ def test_d7_named_workspace_and_run_reopen(tmp_path, monkeypatch):
     next(w for w in restarted.selectbox if w.label == "Run").set_value(run_id).run()
     assert restarted.session_state["active_realities"][workspace["db_path"]] == rid
     assert not restarted.exception and not restarted.error
+
+
+def test_d7_all_approved_routes(tmp_path, monkeypatch):
+    """Exercise every unique original view and check the full crosswalk."""
+    from dali_navigation import DESTINATIONS, locate_view
+    expected = {
+        "Reality": {"Generate", "Explore", "Datasets"},
+        "Clinical Workflow": {"Generate", "Chart Review", "Datasets"},
+        "Experiments": {"Configure", "Compare", "Datasets", "Scenarios"},
+        "Transformation": {"Artifacts", "Configuration", "Execute", "Executions",
+                           "Clinical context", "Clinical mappings", "Patient transaction", "Local HAPI receiver"},
+        "Utilities": {"SQL Viewer", "Reference Data", "Inspection"},
+    }
+    actual = {target for routes in DESTINATIONS.values() for target in routes.values()}
+    assert actual == {(group, view) for group, views in expected.items() for view in views}
+    app, db = launch(tmp_path, monkeypatch)
+    assert app.radio(key="d7_destination").options == list(DESTINATIONS)
+    for destination, views in DESTINATIONS.items():
+        app.radio(key="d7_destination").set_value(destination).run()
+        assert app.selectbox(key="d7_view:" + destination).options == list(views)
+        for label, target in views.items():
+            assert locate_view(*target, destination) == (destination, label)
+    assert not db.exists()
+    assert not app.error and not app.exception
+
+
+def test_d7_inspection_context_and_run_restore(tmp_path, monkeypatch):
+    from dali_workspaces import list_workspaces, load_run, resolved_ids, stage_configurations
+    app, _ = launch(tmp_path, monkeypatch)
+    next(w for w in app.text_input if w.label == "Workspace name").set_value("Two runs").run()
+    click(app, "Create workspace")
+    ws = list_workspaces(tmp_path / "named")[0]
+    click(app, "Create run")
+    parent = next(w for w in app.selectbox if w.label == "Run").value
+    click(app, "Generate and persist")
+    category(app, "Clinical Workflow", "Generate")
+    click(app, "Generate and persist documentation")
+    category(app, "Experiments", "Configure")
+    click(app, "Preview experiment")
+    click(app, "Apply approved experiment")
+    first = resolved_ids(load_run(ws, parent))
+    next(w for w in app.text_input if w.label == "Run name").set_value("Missing reaction").run()
+    click(app, "Fork selected run")
+    child = next(w for w in app.selectbox if w.label == "Run").value
+    next(w for w in app.selectbox if w.label == "Configuration").set_value("Missing reaction").run()
+    click(app, "Preview experiment")
+    click(app, "Apply approved experiment")
+    second = resolved_ids(load_run(ws, child))
+    assert first["attachment_run_id"] != second["attachment_run_id"]
+    assert first["reality_run_id"] == second["reality_run_id"]
+    assert first["documentation_run_id"] == second["documentation_run_id"]
+    assert stage_configurations(ws, parent)["attachment"] != stage_configurations(ws, child)["attachment"]
+    category(app, "Experiments", "Compare")
+    next(w for w in app.selectbox if w.label == "Run").set_value(parent).run()
+    experiment = next(w for w in app.selectbox if w.label == "Experiment")
+    assert experiment.value == first["attachment_run_id"]
+    experiment.set_value(second["attachment_run_id"]).run()
+    assert any("Inspection differs from selected run" in w.value for w in app.warning)
+    assert resolved_ids(load_run(ws, parent)) == first
+    next(w for w in app.selectbox if w.label == "Run").set_value(child).run()
+    assert next(w for w in app.selectbox if w.label == "Experiment").value == second["attachment_run_id"]
+    next(w for w in app.selectbox if w.label == "Run").set_value(parent).run()
+    assert next(w for w in app.selectbox if w.label == "Experiment").value == first["attachment_run_id"]
+    assert not any("Inspection differs from selected run" in w.value for w in app.warning)

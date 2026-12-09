@@ -53,3 +53,22 @@ Launch Streamlit exactly as before. In the sidebar, create a workspace (new Duck
 - Initial branch regression [47726100947](https://github.com/natosit-dev/medilacra_dali/actions/runs/47726100947) reached **207 passed, 5 skipped** before a legacy UI assertion failed: `test_utilities_sql_examples_and_database_switch` still searched for the old removed `DuckDB path` sidebar input. This is a test adaptation needed by the approved D.7.1 UI change, not evidence of SQL or lineage failure; its prior SQL and lineage steps passed.
 - Updated the regression to switch to an empty **named workspace**, asserting the same cache/lineage state invalidation and absence of an unintended DuckDB file (commit `87fc7bf`).
 - Added a dedicated named-workspace Streamlit test for run creation, actual reality-stage binding and restarting/selecting the saved run. Fresh complete regression for this head remains pending; do not mark D.7.1 accepted on the earlier partial run.
+
+
+## D.7.1 owner qualification — 2026-12-07 (recorded 2026-12-09)
+
+- PRs #30–33 merged into main; PR #33 exact head `3e7e9d7260ddb4dd03088125adf0b3ddf338b143` passed all eight CI checks. [Regression](https://github.com/natosit-dev/medilacra_dali/actions/runs/47726436353): 248 passed, 6 skipped; [corpus](https://github.com/natosit-dev/medilacra_dali/actions/runs/47726436284): 32/32; [receiver](https://github.com/natosit-dev/medilacra_dali/actions/runs/47726436310): 30 stored cases, 404 distinct resources, 3647 readback assertions.
+- Owner terminal reported 248 passed, 6 skipped locally (93.93s). Named workspace, original run and fork created through the UI; pasted manifests show shared reality/documentation, distinct attachment IDs and stage hashes, three parent attempts and one child attempt. Screenshots show correct restoration of both named runs, 45 records in each, zero and four changes respectively. Restart was requested but not explicitly attested by owner; mark selection restoration passed, restart owner confirmation pending.
+- Core D.7.1 acceptance passed; retain manual legacy registration, wider historical evidence selection, missing-reference handling, upstream retry lineage and failure recording as open qualification items. Do not treat browsing a different saved attachment as changing the manifest.
+
+## D.7.2 implementation — 2026-12-09
+
+| ID | Decision | Rationale |
+|---|---|---|
+| D7-I10 | Four destination menus share a declarative mapping to the existing 21 renderer views. | No new clinical, transformation or storage engine. Multi-destination views deliberately reuse a single renderer; technical execution controls remain explicit. |
+| D7-I11 | Existing load/open shortcuts request a route before widgets render. | Preserve navigation semantics without parallel legacy menus. |
+| D7-I12 | Show named run's saved references separately from current inspection and warn on mismatch. | Existing inspection controls remain usable; mismatches are not silently equated with saved lineage. |
+| D7-I13 | Expose run configuration, parent and inherited sources, and verified own-stage settings separately. | Fork metadata may equal parent metadata while actual stage configurations differ. No migration or rewrite of prior runs. |
+| D7-I14 | Keep full mixed-cohort orchestration, read-only integrated FHIR inspection and export center in D.7.3–D.7.6. | Navigation is not a new execution mechanism or evidence of full historical artifact restoration. |
+
+Implementation: new `dali_navigation.py`, direct view dispatch from `medi_lacra_app.py`, existing page renderers accept explicit view, context and stage-settings display, updated shortcut callbacks, navigation and context regression coverage, operator docs. Local execution not performed by assistant; branch CI and owner acceptance pending. PR #34 CLI cheat sheet independent.

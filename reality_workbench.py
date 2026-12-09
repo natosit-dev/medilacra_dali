@@ -346,7 +346,8 @@ def datasets_page(db, rows):
             st.caption("Recreate this controlled history using the fixture selector in Generate.")
         elif st.button("Load configuration into Generate"):
             load_draft(db, draft_from_snapshot(snapshot, dataset_name(row)))
-            st.session_state["reality_requested_view"] = "Generate"
+            from dali_navigation import request_view
+            request_view("Reality", "Generate")
             st.rerun()
         with st.expander("Generation configuration and provenance"):
             st.json(snapshot["generation"])
@@ -375,14 +376,9 @@ def datasets_page(db, rows):
             st.success(f"Selected imported reality {imported[1]}")
 
 
-def reality_page(db):
+def reality_page(db, view):
     st.header("Reality")
     st.caption("Generate, inspect and preserve the synthetic world independently of its clinical documentation.")
-    requested = st.session_state.pop("reality_requested_view", None)
-    if requested:
-        st.session_state["reality_view"] = requested
-    view = st.radio("Reality workspace", ["Generate", "Explore", "Datasets"],
-                    horizontal=True, key="reality_view")
     if view == "Generate":
         generate_page(db)
     elif view == "Explore":

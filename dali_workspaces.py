@@ -263,3 +263,11 @@ def record_attempt(workspace, run_id, stage, status, *,
     run.pop("configuration")
     _write(folder / "manifest.json", run)
     return attempt
+
+
+def stage_configurations(workspace, run_id):
+    """Return verified effective configuration snapshots for this run's stages."""
+    run = load_run(workspace, run_id)
+    folder = _run_dir(workspace, run_id)
+    return {stage: _read(folder / "stage-config" / f"{stage}.json")
+            for stage in run["stage_configuration_sha256"]}

@@ -60,6 +60,6 @@ def test_hapi_ui_empty(tmp_path,monkeypatch):
     from streamlit.testing.v1 import AppTest
     monkeypatch.setenv("MEDILACRA_DB_PATH",str(tmp_path/"d6.duckdb"))
     app=AppTest.from_file(str(Path(__file__).resolve().parents[1]/"medi_lacra_app.py"),default_timeout=30).run()
-    app.radio(key="category").set_value("Transformation").run()
-    app.radio(key="transform_page").set_value("Local HAPI receiver").run()
+    app.radio(key="d7_destination").set_value("Generate dataset").run()
+    app.selectbox(key="d7_view:Generate dataset").set_value("HAPI submission").run()
     assert not app.exception and not app.error

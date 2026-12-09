@@ -43,6 +43,7 @@ def sidebar_workspace(default_db):
     if chosen == "legacy":
         st.session_state.pop("dali_active_workspace", None)
         st.session_state.pop("dali_active_run", None)
+        st.session_state.pop("dali_last_restored_run", None)
         st.caption("Database: " + str(Path(default_db).expanduser().resolve()))
         st.caption("Legacy mode: register this database above to create named runs without moving data.")
         return default_db
@@ -66,6 +67,8 @@ def sidebar_workspace(default_db):
                           format_func=lambda x: by_run[x]["name"] + " · " + x[:8]
                           if x in by_run else "No run selected")
     st.session_state["dali_active_run"] = None if run_id == "none" else run_id
+    if run_id == "none":
+        st.session_state.pop("dali_last_restored_run", None)
     with st.expander("Create or fork a run"):
         run_name = st.text_input("Run name", value="Research run", key="dali_new_run_name")
         raw = st.text_area("Draft configuration JSON", "{}", key="dali_new_run_config")
@@ -117,9 +120,15 @@ def sidebar_workspace(default_db):
             st.session_state["dali_last_restored_run"] = restored_key
         st.caption(f"Run created: {run['created_at']} · {len(run['attempts'])} saved attempts")
         with st.expander("Run history and saved references"):
-            st.json({"sources": run["sources"], "effective_references": _references(run),
-                     "configuration": run["configuration"],
+            st.json({"parent_run_id": run["parent_run_id"], "inherited_sources": run["sources"],
+                     "effective_references": _references(run),
+                     "run_configuration": run["configuration"],
+                     "stage_configuration_sha256": run["stage_configuration_sha256"],
                      "attempts": run["attempts"]})
+        with st.expander("Executed stage settings"):
+            from dali_workspaces import stage_configurations
+            st.caption("Saved settings for this run's own attempts; inherited datasets are identified above.")
+            st.json(stage_configurations(workspace, run_id))
     return db
 
 
@@ -182,3 +191,33 @@ def note_attempt(db, stage, status="succeeded", *, configuration=None,
                        inputs=inputs, outputs=outputs, artifacts=artifacts, error=error)
     except (ValueError, OSError) as exc:
         st.error(f"Stage completed but run manifest was not updated: {exc}")
+
+
+def show_run_context(db):
+    """Explicitly distinguish immutable run references from mutable inspection."""
+    selected = active_run(db)
+    if not selected:
+        st.caption("No named run selected · dataset browsing is independent of run history.")
+        return
+    workspace, run_id = selected
+    run = load_run(workspace, run_id)
+    refs = _references(run)
+    st.caption(f"Saved run: {workspace['name']} / {run['name']} · {run_id[:8]} · {len(run['attempts'])} attempts")
+    fields = (
+        ("reality_run_id", "active_realities", "Reality"),
+        ("documentation_run_id", "active_clinical_runs", "Documentation"),
+        ("attachment_run_id", "active_experiment_runs", "Attachment"),
+    )
+    differences = []
+    labels = []
+    for field, state_name, label in fields:
+        saved = refs.get(field)
+        current = st.session_state.get(state_name, {}).get(db)
+        labels.append(f"{label}: {saved[:8] if saved else 'not bound'}")
+        if current != saved:
+            if current or saved:
+                differences.append(f"{label}: saved {saved or 'not bound'}, inspecting {current or 'none'}")
+    st.caption("Saved references · " + " | ".join(labels))
+    if differences:
+        st.warning("Inspection differs from selected run. This does not change saved lineage. "
+                   + " · ".join(differences))

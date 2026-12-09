@@ -12,7 +12,7 @@ from .integration import seed,example,run,replay
 def pretty(value):
     return json.dumps(value,indent=2,ensure_ascii=False)
 
-def transformation_page(db):
+def transformation_page(db, page):
     st.header("Transformation")
     st.caption("D.1–D.6 · transformation and local FHIR receiver. Terminology unverified.")
     default=str(Path(db).with_suffix(".transformation"))
@@ -41,7 +41,6 @@ def transformation_page(db):
             st.json(Matchbox(base,timeout=5).metadata())
         except Exception as exc:
             st.error(str(exc))
-    page=st.radio("Transformation workspace",["Artifacts","Configuration","Execute","Executions","Clinical context","Clinical mappings","Patient transaction","Local HAPI receiver"],horizontal=True,key="transform_page")
     if page=="Local HAPI receiver":
         from .hapi_workspace import hapi_page
         hapi_page(root, db)

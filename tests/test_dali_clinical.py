@@ -127,7 +127,7 @@ def test_clinical_ui(tmp_path,monkeypatch):
     from streamlit.testing.v1 import AppTest
     monkeypatch.setenv("MEDILACRA_DB_PATH",db)
     app=AppTest.from_file(str(Path(__file__).resolve().parents[1]/"medi_lacra_app.py"),default_timeout=30).run()
-    app.radio(key="category").set_value("Transformation").run()
-    app.radio(key="transform_page").set_value("Clinical mappings").run()
+    app.radio(key="d7_destination").set_value("Inspect data").run()
+    app.selectbox(key="d7_view:Inspect data").set_value("Clinical mappings").run()
     assert not app.exception and not app.error
     assert app.selectbox(key="clinical_mapping_attachment").value==receipt["attachment_run_id"]
