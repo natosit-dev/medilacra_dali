@@ -72,3 +72,9 @@ Launch Streamlit exactly as before. In the sidebar, create a workspace (new Duck
 | D7-I14 | Keep full mixed-cohort orchestration, read-only integrated FHIR inspection and export center in D.7.3–D.7.6. | Navigation is not a new execution mechanism or evidence of full historical artifact restoration. |
 
 Implementation: new `dali_navigation.py`, direct view dispatch from `medi_lacra_app.py`, existing page renderers accept explicit view, context and stage-settings display, updated shortcut callbacks, navigation and context regression coverage, operator docs. Local execution not performed by assistant; branch CI and owner acceptance pending. PR #34 CLI cheat sheet independent.
+
+
+### D.7.2 correction — 2026-12-09
+
+- Initial head `b392c638`: six dedicated clinical/transformation/receiving workflows passed; both regression runs failed at the obsolete `category` widget in `test_workbench_registered_scenario` (55 passed, 1 failed). [PR regression](https://github.com/natosit-dev/medilacra_dali/actions/runs/48323693080). Owner local regression reproduced it and additionally showed the test had discovered the owner's existing workspace instead of its temporary database. The trace shows reader activity after the fixture generation; no assertion of complete absence of writes is made.
+- D7-I15: isolate workspace discovery for every pytest test with an autouse temporary-root fixture, rather than depending on individual UI test setup. Correct both remaining scenario navigation tests and the scenario catalog's open-comparison shortcut; preserve existing scenario assertions. No user workspace migration or removal. Corrected regression pending.

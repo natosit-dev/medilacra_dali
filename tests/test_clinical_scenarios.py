@@ -106,8 +106,9 @@ def test_workbench_registered_scenario(tmp_path, monkeypatch):
     run("C01", db)
     monkeypatch.setenv("MEDILACRA_DB_PATH", str(db))
     app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "medi_lacra_app.py"), default_timeout=30).run()
-    app.radio(key="category").set_value("Experiments").run()
-    app.radio(key="experiment_view").set_value("Configure").run()
+    assert app.selectbox(key="dali_workspace_choice").value == "legacy"
+    app.radio(key="d7_destination").set_value("Generate dataset").run()
+    app.selectbox(key="d7_view:Generate dataset").set_value("Experimental attachments").run()
     next(w for w in app.selectbox if w.label == "Registered scenario").set_value("C06.07").run()
     next(w for w in app.button if w.label == "Load scenario configuration").click().run()
     next(w for w in app.button if w.label == "Preview experiment").click().run()
