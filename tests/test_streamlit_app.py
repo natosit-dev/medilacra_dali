@@ -363,6 +363,20 @@ def test_d7_inspection_context_and_run_restore(tmp_path, monkeypatch):
     assert first["reality_run_id"] == second["reality_run_id"]
     assert first["documentation_run_id"] == second["documentation_run_id"]
     assert stage_configurations(ws, parent)["attachment"] != stage_configurations(ws, child)["attachment"]
+    # A control draft must not pass as the saved missing-reaction attachment.
+    next(w for w in app.selectbox if w.label == "Configuration").set_value("Control").run()
+    assert any(t.value == "missing-reaction · " + second["attachment_run_id"][:8] for t in app.text)
+    assert any(t.value == "control" for t in app.text)
+    click(app, "Preview experiment")
+    assert next(b for b in app.button if b.label == "Apply approved experiment").disabled
+    assert any("Preview only" in w.value for w in app.warning)
+    click(app, "Replace draft with saved settings")
+    assert next(w for w in app.selectbox if w.label == "Configuration").value == "Missing reaction"
+    click(app, "Preview experiment")
+    assert not next(b for b in app.button if b.label == "Apply approved experiment").disabled
+    app.selectbox(key="dali_run_choice").set_value(parent).run()
+    assert not any(b.label == "Apply approved experiment" for b in app.button)
+    assert resolved_ids(load_run(ws, child)) == second
     category(app, "Experiments", "Compare")
     next(w for w in app.selectbox if w.label == "Run").set_value(parent).run()
     experiment = next(w for w in app.selectbox if w.label == "Experiment")
@@ -388,16 +402,19 @@ def test_run_overview_case_difference(tmp_path, monkeypatch):
     assert not app.exception and not app.error
     assert any("Case names differ" in w.value and "missing-reaction" in w.value for w in app.warning)
     assert any(e.label == "Run summary" for e in app.expander)
+    assert any(b.proto.label == "Download full manifest (JSON)" for b in app.get("download_button"))
     evidence = {"Run history and saved references", "Executed stage settings"}
     assert evidence.isdisjoint(e.label for e in app.expander)
     assert "Workspace and run details" in {e.label for e in app.sidebar.expander}
     app.radio(key="d7_destination").set_value("Research evidence").run()
     assert not app.error and not app.exception
     assert evidence <= {e.label for e in app.expander}
+    assert any(b.proto.label == "Download full manifest (JSON)" for b in app.get("download_button"))
     assert evidence.isdisjoint(e.label for e in app.sidebar.expander)
     app.selectbox(key="dali_run_choice").set_value("none").run()
     assert evidence.isdisjoint(e.label for e in app.expander)
     assert not any("Case names differ" in w.value for w in app.warning)
+    assert not any(b.proto.label == "Download full manifest (JSON)" for b in app.get("download_button"))
 
 
 def test_stage_navigation_and_virgil_are_read_only(tmp_path, monkeypatch):

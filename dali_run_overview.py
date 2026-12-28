@@ -91,8 +91,6 @@ def show_overview(run, settings, db, *, stage=None):
         st.table(rows)
         st.caption("Inherited means the run reused a saved source. Results come from the run history. "
                    "Dataset contents and clinical changes have not been verified here.")
-    if stage:
-        show_stage_guide(stage, run, settings)
 
 
 GUIDES = {

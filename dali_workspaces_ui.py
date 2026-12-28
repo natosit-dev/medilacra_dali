@@ -6,7 +6,7 @@ import streamlit as st
 
 from dali_run_overview import run_label, show_overview, show_stage_guide
 from dali_workspaces import (
-    create_run, create_workspace, fork_run, list_runs, list_workspaces,
+    create_run, create_workspace, experiment_manifest, fork_run, list_runs, list_workspaces,
     load_run, record_attempt,
 )
 
@@ -41,6 +41,8 @@ def sidebar_workspace(default_db, *, advanced):
         format_func=lambda key: by_id[key]["name"] + " · " + key[:8] if key in by_id else "Legacy / unregistered database",
     )
     if chosen == "legacy":
+        if st.session_state.get("dali_active_run"):
+            st.session_state.pop("experiment_preview", None)
         st.session_state.pop("dali_active_workspace", None)
         st.session_state.pop("dali_active_run", None)
         st.session_state.pop("dali_last_restored_run", None)
@@ -63,7 +65,10 @@ def sidebar_workspace(default_db, *, advanced):
     labels["none"] = "No run selected"
     run_id = st.selectbox("Run", run_options, key="dali_run_choice", format_func=labels.get)
     st.caption("Database: " + Path(db).name)
-    st.session_state["dali_active_run"] = None if run_id == "none" else run_id
+    selected_run = None if run_id == "none" else run_id
+    if selected_run != st.session_state.get("dali_active_run"):
+        st.session_state.pop("experiment_preview", None)
+    st.session_state["dali_active_run"] = selected_run
     if run_id == "none":
         st.session_state.pop("dali_last_restored_run", None)
     with advanced.expander("Create or fork a run"):
@@ -158,11 +163,11 @@ def run_widget_suffix(db):
     return ":" + selected[1] if selected else ""
 
 
-def can_execute(db, stage, configuration=None, inputs=None):
+def execution_conflict(db, stage, configuration=None, inputs=None):
     """Check run's frozen stage settings BEFORE executing a side-effecting stage."""
     selected = active_run(db)
     if not selected:
-        return True
+        return None
     from dali_workspaces import check_stage_configuration, load_run, resolved_ids
     try:
         known = resolved_ids(load_run(*selected))
@@ -170,10 +175,17 @@ def can_execute(db, stage, configuration=None, inputs=None):
             if key in known and known[key] != value:
                 raise ValueError(f"{key} differs from the selected run; fork or select its saved input")
         check_stage_configuration(*selected, stage, configuration)
-        return True
+        return None
     except ValueError as exc:
-        st.error(f"Run not executed: {exc}")
+        return str(exc)
+
+
+def can_execute(db, stage, configuration=None, inputs=None):
+    conflict = execution_conflict(db, stage, configuration, inputs)
+    if conflict:
+        st.error(f"Run not executed: {conflict}")
         return False
+    return True
 
 
 def note_attempt(db, stage, status="succeeded", *, configuration=None,
@@ -220,6 +232,16 @@ def show_run_context(db, *, stage=None, show_evidence=False):
                    + " · ".join(differences))
     settings = stage_configurations(workspace, run_id)
     show_overview(run, settings, db, stage=stage)
+    if stage or show_evidence:
+        st.download_button(
+            "Download full manifest (JSON)", experiment_manifest(workspace, run, settings),
+            file_name=f"dali-run-{run_id}.json", mime="application/json",
+            key="d7_manifest_" + run_id, on_click="ignore",
+        )
+        st.caption("Saved run, sources, settings and attempt history. May include local file paths. "
+                   "For datasets, open Research evidence → Saved experiments → Prepare experiment packages.")
+    if stage:
+        show_stage_guide(stage, run, settings)
     if show_evidence:
         with st.expander("Run history and saved references"):
             st.json({"parent_run_id": run["parent_run_id"], "inherited_sources": run["sources"],

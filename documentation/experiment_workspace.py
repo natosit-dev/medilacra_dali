@@ -25,7 +25,8 @@ from .experiments import (PRESETS, preset_config, scalar_fields, preview_experim
                           configuration_label, custom_config, describe_operation, changed_fields)
 from .generators import snapshot_tables, digest
 from .experiment_packages import export_experiment_package, import_experiment_package
-from dali_workspaces_ui import can_execute, note_attempt
+from dali_workspaces import load_run, resolved_ids, stage_configurations
+from dali_workspaces_ui import active_run, can_execute, execution_conflict, note_attempt
 
 
 def choose_experiment(db, source, purpose):
@@ -175,6 +176,37 @@ def describe_configuration(config):
         st.write(f"{i}. {describe_operation(op)}")
 
 
+def attachment_context(db, source, proposed):
+    """Keep run lineage, the browser selection and the proposed configuration separate."""
+    selected = active_run(db)
+    run = load_run(*selected) if selected else None
+    saved = resolved_ids(run).get("attachment_run_id") if run else None
+    inspecting = active_experiment(db, source)
+    cases = {r["run_id"]: r["case_id"] for r in experiment_registry(db)}
+
+    def label(key):
+        return f"{cases.get(key) or 'Case unavailable'} · {key[:8]}" if key else "None"
+
+    with st.container(border=True):
+        a, b, c = st.columns(3)
+        a.markdown("**Saved in this run**")
+        a.text(label(saved) if run else "No named run")
+        b.markdown("**Currently inspecting**")
+        b.text(label(inspecting))
+        c.markdown("**Editor draft**")
+        c.text(proposed["case_id"] if proposed else "Invalid configuration")
+        st.caption(f"Preview uses the draft and clinical documentation {source[:8]}. "
+                   "It does not change either saved record.")
+        if saved and proposed:
+            frozen = stage_configurations(*selected).get("attachment", {})
+            config = frozen.get("attachment")
+            if frozen.get("documentation_run_id") == source and config and config != proposed:
+                st.warning("The draft differs from the saved attachment settings. "
+                           "Preview to check compatibility, or fork this run to use different settings.")
+                return config
+    return None
+
+
 def configure(db, source, scope):
     baseline, evidence = export_documentation(source, db)
     if evidence["generator_version"] == "1":
@@ -198,6 +230,8 @@ def configure(db, source, scope):
                 st.rerun()
     if cfg["case_id"] in registered:
         st.caption("Registered scenario: " + cfg["case_id"] + " — strict expected contents and match counts.")
+    context = st.empty()
+    restore = st.empty()
     st.subheader("Define information changes")
     presets = list(PRESETS) + ["Misclassified reaction", "Custom"]
     selected = configuration_label(cfg)
@@ -235,6 +269,8 @@ def configure(db, source, scope):
                 proposed = candidate
             except (ValueError, KeyError, TypeError) as exc:
                 st.session_state.pop("experiment_preview", None)
+                with context.container():
+                    attachment_context(db, source, None)
                 st.warning(f"Invalid configuration: {exc}")
                 return
             st.caption("The JSON above is the active configuration while this mode is selected.")
@@ -287,6 +323,11 @@ def configure(db, source, scope):
                     state_config(scope, custom_config(proposed))
                     st.rerun()
 
+    with context.container():
+        saved_config = attachment_context(db, source, proposed)
+    if saved_config:
+        restore.button("Replace draft with saved settings", key=key+":restore_saved",
+                       on_click=state_config, args=(scope, saved_config))
     st.subheader("Preview and save")
     suffix = " · " + (proposed["case_id"] if proposed["case_id"] in registered else configuration_label(proposed))
     default_name = clinical_name(row)[:120-len(suffix)] + suffix
@@ -348,8 +389,13 @@ def configure(db, source, scope):
     if count == 0:
         st.warning("This experiment contains zero clinical records. All source records will be absent from the variant; the source itself remains intact.")
         confirmed = st.checkbox("I intend to save an empty clinical dataset", key="exp_confirm_empty:"+digest(preview["variant"]))
-    if st.button("Apply approved experiment", type="primary", key=key+":apply", disabled=not confirmed):
-        stage_config = {"documentation_run_id": source, "attachment": preview["configuration"]}
+    stage_config = {"documentation_run_id": source, "attachment": preview["configuration"]}
+    conflict = execution_conflict(db, "attachment", stage_config, inputs={"documentation_run_id": source})
+    if conflict:
+        st.warning(f"Preview only. {conflict}. Use the saved input and settings, "
+                   "or open Create or fork a run in the sidebar.")
+    if st.button("Apply approved experiment", type="primary", key=key+":apply",
+                 disabled=not confirmed or bool(conflict)):
         if not can_execute(db, "attachment", stage_config, inputs={"documentation_run_id": source}):
             return
         result = apply_preview(db, source, proposed, preview)
@@ -358,6 +404,8 @@ def configure(db, source, scope):
         note_attempt(db, "attachment", configuration=stage_config,
                      inputs={"documentation_run_id": source},
                      outputs={"attachment_run_id": result["run_id"]})
+        with context.container():
+            attachment_context(db, source, proposed)
         st.success("Persisted attachment run "+result["run_id"])
         state.pop("experiment_preview", None)
 

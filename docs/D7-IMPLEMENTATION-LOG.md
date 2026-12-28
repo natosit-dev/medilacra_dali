@@ -100,3 +100,10 @@ Implementation: new `dali_navigation.py`, direct view dispatch from `medi_lacra_
 - Generate dataset now shows five stage links for named runs. The existing sidebar selector and stage buttons use the same routes. Saved datasets and scenarios remain accessible. The collapsed Run summary retains all six rows including export.
 - Each stage has a research question and optional authored explanation. The attachment description is shown as saved instructions only for a successful output. Inspection shortcuts open existing views. No new execution or persistence path.
 - Six local manifest/guidance tests passed. Added an AppTest for switching stages, hiding Virgil, opening Explore and preserving an empty run and database location. Review with test1 before proceeding to inspection changes.
+
+### D.7.2d — selected run manifest and attachment editor context
+
+- Owner review of 50cd566 found the full manifest difficult to locate and a Control preview inside a missing-reaction run. All seven prior workflows passed.
+- Download full manifest (JSON) in Generate dataset stage views and Research evidence consolidates the named run, workspace identity, resolved references and verified stage snapshots. Includes attempts and artifact pointers, which can contain local paths. The separate research ZIP contains dataset evidence. No new storage or export attempt.
+- Attachment editor separates the saved result, current inspection and draft. Offer explicit draft replacement for matching documentation. Clear the preview when changing runs, retain the draft on a shared source, and preflight the approved configuration before enabling Apply. Keep the final execution guard.
+- Seven local tests passed. Added UI coverage for downloads, conflicting previews, restoring settings and switching runs with shared documentation.

@@ -104,3 +104,31 @@ class OverviewTests(unittest.TestCase):
         record_attempt(self.ws, child, "attachment", "succeeded", outputs={"attachment_run_id": "a"})
         self.assertEqual(stage_guidance("attachment", load_run(self.ws, child), settings)[2],
                          "Omit reaction detail")
+
+    def test_full_manifest_preserves_lineage_and_attempts(self):
+        import json
+        from dali_workspaces import experiment_manifest
+        record_attempt(self.ws, self.run, "documentation", "succeeded",
+                       outputs={"documentation_run_id": "docs"})
+        child = fork_run(self.ws, self.run, "Variant")["run_id"]
+        evidence = self.root / "report.json"
+        evidence.write_text('{"payload": "excluded"}')
+        record_attempt(self.ws, child, "attachment", "succeeded",
+                       configuration={"attachment": {"case_id": "missing-reaction"}},
+                       inputs={"documentation_run_id": "docs"},
+                       outputs={"attachment_run_id": "saved"}, artifacts=[{"path": str(evidence)}])
+        record_attempt(self.ws, child, "attachment", "failed", error="retry")
+        run = load_run(self.ws, child)
+        settings = stage_configurations(self.ws, child)
+        text = experiment_manifest(self.ws, run, settings)
+        exported = json.loads(text)
+        self.assertEqual({k: exported[k] for k in run}, run)
+        self.assertEqual(exported["workspace_name"], "Sample")
+        self.assertEqual(exported["parent_run_id"], self.run)
+        self.assertEqual(exported["stage_configurations"], settings)
+        self.assertEqual(exported["effective_references"],
+                         {"documentation_run_id": "docs", "attachment_run_id": "saved"})
+        self.assertNotIn("excluded", text)
+        self.assertEqual(load_run(self.ws, child), run)
+        with self.assertRaises(ValueError):
+            experiment_manifest(self.ws, run, {})

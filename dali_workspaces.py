@@ -271,3 +271,17 @@ def stage_configurations(workspace, run_id):
     folder = _run_dir(workspace, run_id)
     return {stage: _read(folder / "stage-config" / f"{stage}.json")
             for stage in run["stage_configuration_sha256"]}
+
+
+def experiment_manifest(workspace, run, settings):
+    """Consolidate a verified named run and its own settings, independent of UI state."""
+    if workspace["workspace_id"] != run["workspace_id"]:
+        raise ValueError("Run/workspace identity mismatch")
+    if {stage: _sha(_json(value)) for stage, value in settings.items()} != run["stage_configuration_sha256"]:
+        raise ValueError("Stage settings do not match the selected run")
+    return _json({
+        **run,
+        "workspace_name": workspace["name"],
+        "effective_references": resolved_ids(run),
+        "stage_configurations": settings,
+    })
