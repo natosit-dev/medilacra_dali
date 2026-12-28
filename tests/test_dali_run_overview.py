@@ -1,0 +1,73 @@
+"""Read-only summaries using real manifests in disposable workspaces."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+from dali_run_overview import summarize_run, STAGE_ROWS
+from dali_workspaces import (create_workspace, create_run, fork_run, load_run,
+                             record_attempt, stage_configurations, STAGES)
+
+
+class OverviewTests(unittest.TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.ws = create_workspace("Sample", root=self.root)
+        self.db = Path(self.ws["db_path"])
+        self.run = create_run(self.ws, "Control", configuration={"case": "control"})["run_id"]
+
+    def summary(self):
+        return summarize_run(load_run(self.ws, self.run),
+                             stage_configurations(self.ws, self.run), self.db)
+
+    def test_empty(self):
+        rows, _, case, warn = self.summary()
+        self.assertEqual({stage for stage, _, _ in STAGE_ROWS}, STAGES)
+        self.assertEqual(len(rows), 6)
+        self.assertTrue(all(row["Saved result"] == "No saved reference" for row in rows))
+        self.assertIsNone(case)
+        self.assertFalse(warn)
+        self.assertFalse(self.db.exists())
+
+    def test_control_fork_and_failed_retry(self):
+        self.db.touch()
+        for stage, key, value in (("reality", "reality_run_id", "e17e4648"),
+                                  ("documentation", "documentation_run_id", "bd49e9d0")):
+            record_attempt(self.ws, self.run, stage, "succeeded", outputs={key: value})
+        self.run = fork_run(self.ws, self.run, "Control")["run_id"]
+        record_attempt(self.ws, self.run, "attachment", "succeeded",
+                       configuration={"attachment": {"case_id": "missing-reaction"}},
+                       outputs={"attachment_run_id": "5a54a208"})
+        record_attempt(self.ws, self.run, "attachment", "failed", error="retry failed")
+        def snapshot():
+            return {f: f.read_bytes() for f in self.root.rglob("*") if f.is_file()}
+        before = snapshot()
+        rows, declared, attempted, warn = self.summary()
+        self.assertEqual(before, snapshot())
+        self.assertEqual((declared, attempted, warn), ("control", "missing-reaction", True))
+        self.assertEqual([r["Saved result"] for r in rows[:3]],
+                         ["Inherited · e17e4648", "Inherited · bd49e9d0", "Completed · 5a54a208"])
+        self.assertEqual(rows[2]["Latest attempt"], "Failed")
+
+    def test_blocked_matching_settings(self):
+        record_attempt(self.ws, self.run, "attachment", "blocked",
+                       configuration={"attachment": {"case_id": "control"}})
+        rows, _, _, warn = self.summary()
+        self.assertFalse(warn)
+        self.assertEqual(rows[2]["Latest attempt"], "Blocked")
+        self.assertEqual(rows[2]["Saved result"], "No saved reference")
+
+    def test_missing_files_and_later_stages(self):
+        file = self.root / "result.json"
+        file.write_text("{}")
+        record_attempt(self.ws, self.run, "reality", "succeeded", outputs={"reality_run_id": "r"})
+        record_attempt(self.ws, self.run, "transformation", "succeeded",
+                       outputs={"transaction_run_id": "tx"}, artifacts=[{"path": str(file)}])
+        record_attempt(self.ws, self.run, "hapi", "failed", outputs={"hapi_run_id": "bad"})
+        file.unlink()
+        rows = self.summary()[0]
+        self.assertIn("Database unavailable", rows[0]["Saved result"])
+        self.assertIn("tx · Evidence file unavailable", rows[3]["Saved result"])
+        self.assertEqual(rows[4]["Saved result"], "No saved reference")
+        self.assertFalse(file.exists())

@@ -375,3 +375,18 @@ def test_d7_inspection_context_and_run_restore(tmp_path, monkeypatch):
     next(w for w in app.selectbox if w.label == "Run").set_value(parent).run()
     assert next(w for w in app.selectbox if w.label == "Experiment").value == first["attachment_run_id"]
     assert not any("Inspection differs from selected run" in w.value for w in app.warning)
+
+
+def test_run_overview_case_difference(tmp_path, monkeypatch):
+    from dali_workspaces import create_workspace, create_run, record_attempt
+    ws = create_workspace("Overview", root=tmp_path / "named")
+    run = create_run(ws, "Control", configuration={"case": "control"})
+    record_attempt(ws, run["run_id"], "attachment", "blocked",
+                   configuration={"attachment": {"case_id": "missing-reaction"}})
+    app, _ = launch(tmp_path, monkeypatch)
+    app.selectbox(key="dali_run_choice").set_value(run["run_id"]).run()
+    assert not app.exception and not app.error
+    assert any("Case names differ" in w.value and "missing-reaction" in w.value for w in app.warning)
+    assert any(e.label == "Run summary" for e in app.expander)
+    app.selectbox(key="dali_run_choice").set_value("none").run()
+    assert not any("Case names differ" in w.value for w in app.warning)

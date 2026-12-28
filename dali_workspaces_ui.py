@@ -201,6 +201,8 @@ def show_run_context(db):
         return
     workspace, run_id = selected
     run = load_run(workspace, run_id)
+    from dali_run_overview import show_overview
+    from dali_workspaces import stage_configurations
     refs = _references(run)
     st.caption(f"Saved run: {workspace['name']} / {run['name']} · {run_id[:8]} · {len(run['attempts'])} attempts")
     fields = (
@@ -221,3 +223,4 @@ def show_run_context(db):
     if differences:
         st.warning("Inspection differs from selected run. This does not change saved lineage. "
                    + " · ".join(differences))
+    show_overview(run, stage_configurations(workspace, run_id), db)

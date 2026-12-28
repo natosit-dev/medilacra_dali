@@ -78,3 +78,11 @@ Implementation: new `dali_navigation.py`, direct view dispatch from `medi_lacra_
 
 - Initial head `b392c638`: six dedicated clinical/transformation/receiving workflows passed; both regression runs failed at the obsolete `category` widget in `test_workbench_registered_scenario` (55 passed, 1 failed). [PR regression](https://github.com/natosit-dev/medilacra_dali/actions/runs/48323693080). Owner local regression reproduced it and additionally showed the test had discovered the owner's existing workspace instead of its temporary database. The trace shows reader activity after the fixture generation; no assertion of complete absence of writes is made.
 - D7-I15: isolate workspace discovery for every pytest test with an autouse temporary-root fixture, rather than depending on individual UI test setup. Correct both remaining scenario navigation tests and the scenario catalog's open-comparison shortcut; preserve existing scenario assertions. No user workspace migration or removal. Corrected regression pending.
+
+### D.7.2a — run summary review, 2026-12-28
+
+- Baseline 84fb490: all seven GitHub workflow runs succeeded, including regression 48361860696.
+- Read-only overview for named runs. Derive inherited sources and successful outputs from resolved_ids. Show the latest attempt separately, including failed and blocked retries. Compare declared and attachment case names literally when both are present. A difference prompts review. It does not establish that clinical content changed.
+- File checks cover database and saved evidence path availability only. No clinical payload reads, row verification, new storage or automatic execution. Keep the existing inspection warning and raw JSON.
+- Four isolated manifest tests passed locally using Python 3.12. Streamlit AppTest added for warning and deselection, pending CI. No owner workspace used.
+- Owner review before sidebar changes: select Control, confirm inherited reality and documentation, saved attachment and differing case names. Switch to Research xmas run and compare against its actual saved references. Leave D.7.2 open.
