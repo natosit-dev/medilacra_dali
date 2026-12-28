@@ -85,3 +85,22 @@ class OverviewTests(unittest.TestCase):
         self.assertIn("tx · Evidence file unavailable", rows[3]["Saved result"])
         self.assertEqual(rows[4]["Saved result"], "No saved reference")
         self.assertFalse(file.exists())
+
+    def test_stage_guidance_uses_saved_outputs(self):
+        from dali_navigation import STAGE_VIEWS, DESTINATIONS
+        from dali_run_overview import GUIDES, stage_guidance
+        self.assertEqual(list(GUIDES), list(STAGE_VIEWS))
+        self.assertEqual(set(GUIDES), STAGES - {"export"})
+        for key, view in STAGE_VIEWS.items():
+            self.assertIn(view, DESTINATIONS["Generate dataset"])
+            self.assertIsNone(stage_guidance(key)[2])
+        record_attempt(self.ws, self.run, "reality", "succeeded", outputs={"reality_run_id": "r"})
+        child = fork_run(self.ws, self.run, "Variant")["run_id"]
+        self.assertIn("reuses", stage_guidance("reality", load_run(self.ws, child))[1])
+        config = {"attachment": {"case_id": "variant", "description": "Omit reaction detail"}}
+        record_attempt(self.ws, child, "attachment", "blocked", configuration=config)
+        settings = stage_configurations(self.ws, child)
+        self.assertIsNone(stage_guidance("attachment", load_run(self.ws, child), settings)[2])
+        record_attempt(self.ws, child, "attachment", "succeeded", outputs={"attachment_run_id": "a"})
+        self.assertEqual(stage_guidance("attachment", load_run(self.ws, child), settings)[2],
+                         "Omit reaction detail")

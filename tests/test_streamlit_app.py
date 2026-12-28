@@ -398,3 +398,33 @@ def test_run_overview_case_difference(tmp_path, monkeypatch):
     app.selectbox(key="dali_run_choice").set_value("none").run()
     assert evidence.isdisjoint(e.label for e in app.expander)
     assert not any("Case names differ" in w.value for w in app.warning)
+
+
+def test_stage_navigation_and_virgil_are_read_only(tmp_path, monkeypatch):
+    from dali_workspaces import create_workspace, create_run, load_run
+    from dali_navigation import STAGE_VIEWS
+    from dali_run_overview import GUIDES
+    ws = create_workspace("Stages", root=tmp_path / "named")
+    key = create_run(ws, "Review")["run_id"]
+    before = load_run(ws, key)
+    app, _ = launch(tmp_path, monkeypatch)
+    app.selectbox(key="dali_run_choice").set_value(key).run()
+    selector = "d7_view:Generate dataset"
+    assert app.selectbox(key=selector).label == "Stage"
+    for stage, label in STAGE_VIEWS.items():
+        app.button(key="d7_stage_" + stage).click().run()
+        assert not app.exception and not app.error
+        assert app.selectbox(key=selector).value == label
+        assert any(GUIDES[stage][0] in m.value for m in app.markdown)
+        assert any("Virgil" in item.value for item in app.info)
+    app.checkbox(key="d7_virgil").uncheck().run()
+    app.selectbox(key=selector).set_value("Synthetic reality").run()
+    assert not any("Virgil" in item.value for item in app.info)
+    assert any(GUIDES["reality"][0] in m.value for m in app.markdown)
+    click(app, "Explore population")
+    assert app.radio(key="d7_destination").value == "Inspect data"
+    assert app.selectbox(key="d7_view:Inspect data").value == "Explore reality"
+    app.radio(key="d7_destination").set_value("Generate dataset").run()
+    assert not app.checkbox(key="d7_virgil").value
+    assert load_run(ws, key) == before
+    assert not Path(ws["db_path"]).exists()

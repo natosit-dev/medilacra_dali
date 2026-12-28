@@ -93,3 +93,10 @@ Implementation: new `dali_navigation.py`, direct view dispatch from `medi_lacra_
 - Workspace and run selection precede navigation. Registration, creation, forking, and details stay collapsed below it. Full database path and IDs remain available in details. Raw history and settings appear under Research evidence for the selected run.
 - Removed the duplicate saved references line. Kept the run summary, case warning and inspection warning. No change to persistence, stage execution, or inspection restoration.
 - Five manifest tests passed locally. Streamlit coverage for evidence visibility added for CI. Review the two Control labels and switch destinations before proceeding to the next increment.
+
+### D.7.2c — experiment stages and Virgil, 2026-12-28
+
+- Owner review of 580131e confirmed the workspace/run hierarchy is clear. All seven workflows passed on that revision.
+- Generate dataset now shows five stage links for named runs. The existing sidebar selector and stage buttons use the same routes. Saved datasets and scenarios remain accessible. The collapsed Run summary retains all six rows including export.
+- Each stage has a research question and optional authored explanation. The attachment description is shown as saved instructions only for a successful output. Inspection shortcuts open existing views. No new execution or persistence path.
+- Six local manifest/guidance tests passed. Added an AppTest for switching stages, hiding Virgil, opening Explore and preserving an empty run and database location. Review with test1 before proceeding to inspection changes.

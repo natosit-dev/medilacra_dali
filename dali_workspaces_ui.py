@@ -4,7 +4,7 @@ from pathlib import Path
 
 import streamlit as st
 
-from dali_run_overview import run_label, show_overview
+from dali_run_overview import run_label, show_overview, show_stage_guide
 from dali_workspaces import (
     create_run, create_workspace, fork_run, list_runs, list_workspaces,
     load_run, record_attempt,
@@ -189,11 +189,13 @@ def note_attempt(db, stage, status="succeeded", *, configuration=None,
         st.error(f"Stage completed but run manifest was not updated: {exc}")
 
 
-def show_run_context(db, *, show_evidence=False):
+def show_run_context(db, *, stage=None, show_evidence=False):
     """Explicitly distinguish immutable run references from mutable inspection."""
     selected = active_run(db)
     if not selected:
         st.caption("No named run selected · dataset browsing is independent of run history.")
+        if stage:
+            show_stage_guide(stage)
         return
     workspace, run_id = selected
     run = load_run(workspace, run_id)
@@ -217,7 +219,7 @@ def show_run_context(db, *, show_evidence=False):
         st.warning("Inspection differs from selected run. This does not change saved lineage. "
                    + " · ".join(differences))
     settings = stage_configurations(workspace, run_id)
-    show_overview(run, settings, db)
+    show_overview(run, settings, db, stage=stage)
     if show_evidence:
         with st.expander("Run history and saved references"):
             st.json({"parent_run_id": run["parent_run_id"], "inherited_sources": run["sources"],

@@ -6,7 +6,7 @@ import streamlit as st
 
 from utils.db import get_db_path
 from dali_workspaces_ui import sidebar_workspace, show_run_context
-from dali_navigation import navigation
+from dali_navigation import navigation, selected_stage
 from dali_fhir.workspace import transformation_page
 from utilities_workspace import utilities_page, reconcile_utility_database
 from reality_workbench import reality_page, sidebar_summary
@@ -35,7 +35,9 @@ try:
     else:
         db = str(Path(db).expanduser().resolve())
         reconcile_utility_database(db)
-        st.caption(destination + " / " + view)
+        stage = selected_stage() if destination == "Generate dataset" else None
+        if not stage:
+            st.caption(destination + " / " + view)
         context = st.empty()
         pages = {"Reality": reality_page, "Clinical Workflow": clinical_page,
                  "Experiments": experiment_page, "Transformation": transformation_page,
@@ -48,7 +50,7 @@ try:
             sidebar_clinical(db)
             sidebar_experiment(db)
         with context.container():
-            show_run_context(db, show_evidence=destination == "Research evidence")
+            show_run_context(db, stage=stage, show_evidence=destination == "Research evidence")
 except Exception as exc:
     logging.getLogger("MediLacra").exception("Workbench operation failed")
     st.error(f"Workbench error: {exc}")

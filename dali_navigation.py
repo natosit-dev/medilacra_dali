@@ -76,5 +76,27 @@ def navigation():
         st.session_state["d7_view:" + destination] = label
     destination = st.radio("Destination", list(DESTINATIONS), key="d7_destination")
     views = DESTINATIONS[destination]
-    label = st.selectbox("View", list(views), key="d7_view:" + destination)
+    generating = destination == "Generate dataset"
+    label = st.selectbox("Stage" if generating else "View", list(views),
+                         key="d7_view:" + destination)
+    if generating:
+        st.checkbox("Show Virgil explanations", value=st.session_state.get("virgil_enabled", True),
+                    key="d7_virgil")
+        st.session_state["virgil_enabled"] = st.session_state["d7_virgil"]
     return destination, views[label]
+
+
+# The remaining Generate routes are saved datasets and the scenario catalog.
+STAGE_VIEWS = {
+    "reality": "Synthetic reality",
+    "documentation": "Clinical documentation",
+    "attachment": "Experimental attachments",
+    "transformation": "FHIR patient transaction",
+    "hapi": "HAPI submission",
+}
+
+
+def selected_stage():
+    import streamlit as st
+    label = st.session_state["d7_view:Generate dataset"]
+    return next((key for key, view in STAGE_VIEWS.items() if view == label), None)
