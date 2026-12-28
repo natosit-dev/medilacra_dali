@@ -1,7 +1,7 @@
 """Read-only D.7.2a presentation of a named run. Never load clinical payloads."""
 from pathlib import Path
 
-from dali_workspaces import resolved_ids
+from dali_workspaces import resolved_ids, stage_configurations
 
 
 STAGE_ROWS = (
@@ -20,6 +20,19 @@ def _case(config):
         if isinstance(value, str) and value.strip():
             return value.strip()
     return None
+
+
+def run_label(workspace, run):
+    """Only label an attachment case when this run produced an attachment."""
+    run_id = run["run_id"]
+    parts = [run["name"]]
+    if any(a["stage"] == "attachment" and a["status"] == "succeeded"
+           and a["outputs"].get("attachment_run_id") for a in run["attempts"]):
+        settings = stage_configurations(workspace, run_id)
+        case = _case(settings.get("attachment", {}).get("attachment"))
+        if case:
+            parts.append(case)
+    return " · ".join([*parts, run_id[:8]])
 
 
 def _missing_file(path):

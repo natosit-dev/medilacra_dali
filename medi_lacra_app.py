@@ -20,8 +20,15 @@ st.caption("Drug Allergy Labeling Investigations · synthetic reality and experi
 try:
     with st.sidebar:
         st.header("Workbench")
-        db = sidebar_workspace(get_db_path())
-        destination, (category, view) = navigation()
+        # Registration updates the workspace key before the selector is built.
+        # Reserve its visual position below navigation without changing that order.
+        selection = st.container()
+        routes = st.container()
+        advanced = st.container()
+        with selection:
+            db = sidebar_workspace(get_db_path(), advanced=advanced)
+        with routes:
+            destination, (category, view) = navigation()
         st.caption("Local synthetic data. No patient data from clinical systems.")
     if not db.strip():
         st.warning("Enter a database path.")
@@ -41,7 +48,7 @@ try:
             sidebar_clinical(db)
             sidebar_experiment(db)
         with context.container():
-            show_run_context(db)
+            show_run_context(db, show_evidence=destination == "Research evidence")
 except Exception as exc:
     logging.getLogger("MediLacra").exception("Workbench operation failed")
     st.error(f"Workbench error: {exc}")

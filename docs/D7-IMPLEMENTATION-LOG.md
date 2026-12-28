@@ -86,3 +86,10 @@ Implementation: new `dali_navigation.py`, direct view dispatch from `medi_lacra_
 - File checks cover database and saved evidence path availability only. No clinical payload reads, row verification, new storage or automatic execution. Keep the existing inspection warning and raw JSON.
 - Four isolated manifest tests passed locally using Python 3.12. Streamlit AppTest added for warning and deselection, pending CI. No owner workspace used.
 - Owner review before sidebar changes: select Control, confirm inherited reality and documentation, saved attachment and differing case names. Switch to Research xmas run and compare against its actual saved references. Leave D.7.2 open.
+
+### D.7.2b — sidebar and run identification, 2026-12-28
+
+- All seven workflows passed on fdb8ab6. The two Control runs in test1 share a name and declared case, so the selector now includes the successful attachment's case and keeps the short run ID. Runs without their own successful attachment output keep the name and ID.
+- Workspace and run selection precede navigation. Registration, creation, forking, and details stay collapsed below it. Full database path and IDs remain available in details. Raw history and settings appear under Research evidence for the selected run.
+- Removed the duplicate saved references line. Kept the run summary, case warning and inspection warning. No change to persistence, stage execution, or inspection restoration.
+- Five manifest tests passed locally. Streamlit coverage for evidence visibility added for CI. Review the two Control labels and switch destinations before proceeding to the next increment.

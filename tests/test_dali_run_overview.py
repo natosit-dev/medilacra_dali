@@ -3,7 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from dali_run_overview import summarize_run, STAGE_ROWS
+from dali_run_overview import run_label, summarize_run, STAGE_ROWS
 from dali_workspaces import (create_workspace, create_run, fork_run, load_run,
                              record_attempt, stage_configurations, STAGES)
 
@@ -21,12 +21,25 @@ class OverviewTests(unittest.TestCase):
         return summarize_run(load_run(self.ws, self.run),
                              stage_configurations(self.ws, self.run), self.db)
 
+    def test_duplicate_names_use_saved_attachment_case(self):
+        def label(key):
+            return run_label(self.ws, load_run(self.ws, key))
+
+        self.assertEqual(label(self.run), f"Control · {self.run[:8]}")
+        child = fork_run(self.ws, self.run, "Control")["run_id"]
+        for key, case in ((self.run, "control"), (child, "missing-reaction")):
+            record_attempt(self.ws, key, "attachment", "succeeded",
+                           configuration={"attachment": {"case_id": case}},
+                           outputs={"attachment_run_id": case})
+            self.assertEqual(label(key), f"Control · {case} · {key[:8]}")
+
     def test_empty(self):
         rows, _, case, warn = self.summary()
         self.assertEqual({stage for stage, _, _ in STAGE_ROWS}, STAGES)
         self.assertEqual(len(rows), 6)
         self.assertTrue(all(row["Saved result"] == "No saved reference" for row in rows))
         self.assertIsNone(case)
+        self.assertEqual(run_label(self.ws, load_run(self.ws, self.run)), f"Control · {self.run[:8]}")
         self.assertFalse(warn)
         self.assertFalse(self.db.exists())
 
@@ -54,6 +67,7 @@ class OverviewTests(unittest.TestCase):
         record_attempt(self.ws, self.run, "attachment", "blocked",
                        configuration={"attachment": {"case_id": "control"}})
         rows, _, _, warn = self.summary()
+        self.assertEqual(run_label(self.ws, load_run(self.ws, self.run)), f"Control · {self.run[:8]}")
         self.assertFalse(warn)
         self.assertEqual(rows[2]["Latest attempt"], "Blocked")
         self.assertEqual(rows[2]["Saved result"], "No saved reference")

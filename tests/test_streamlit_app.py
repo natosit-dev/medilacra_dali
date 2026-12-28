@@ -388,5 +388,13 @@ def test_run_overview_case_difference(tmp_path, monkeypatch):
     assert not app.exception and not app.error
     assert any("Case names differ" in w.value and "missing-reaction" in w.value for w in app.warning)
     assert any(e.label == "Run summary" for e in app.expander)
+    evidence = {"Run history and saved references", "Executed stage settings"}
+    assert evidence.isdisjoint(e.label for e in app.expander)
+    assert "Workspace and run details" in {e.label for e in app.sidebar.expander}
+    app.radio(key="d7_destination").set_value("Research evidence").run()
+    assert not app.error and not app.exception
+    assert evidence <= {e.label for e in app.expander}
+    assert evidence.isdisjoint(e.label for e in app.sidebar.expander)
     app.selectbox(key="dali_run_choice").set_value("none").run()
+    assert evidence.isdisjoint(e.label for e in app.expander)
     assert not any("Case names differ" in w.value for w in app.warning)
