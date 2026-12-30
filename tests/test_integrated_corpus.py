@@ -37,8 +37,8 @@ def test_scenario_first_navigation(tmp_path, monkeypatch):
     target = run("C06.09", db)
     monkeypatch.setenv("MEDILACRA_DB_PATH", str(db))
     app = AppTest.from_file(str(ROOT / "medi_lacra_app.py"), default_timeout=30).run()
-    app.radio(key="category").set_value("Experiments").run()
-    app.radio(key="experiment_view").set_value("Scenarios").run()
+    app.radio(key="d7_destination").set_value("Research evidence").run()
+    app.selectbox(key="d7_view:Research evidence").set_value("Scenario catalog").run()
     select = next(w for w in app.selectbox if w.label == "Clinical scenario")
     assert len(select.options) == 32
     select.set_value("C06.09").run()
@@ -47,7 +47,8 @@ def test_scenario_first_navigation(tmp_path, monkeypatch):
     assert any("Expected contents:" in w.value for w in app.success)
     next(w for w in app.button if w.label == "Open associated comparison").click().run()
     assert not app.exception and not app.error
-    assert app.radio(key="experiment_view").value == "Compare"
+    assert app.radio(key="d7_destination").value == "Research evidence"
+    assert app.selectbox(key="d7_view:Research evidence").value == "Experiment comparison"
     assert next(w for w in app.selectbox if w.label == "Reality dataset").value == target["reality_run_id"]
     assert next(w for w in app.selectbox if w.label == "Clinical dataset").value == target["documentation_run_id"]
     assert next(w for w in app.selectbox if w.label == "Experiment").value == target["attachment_run_id"]

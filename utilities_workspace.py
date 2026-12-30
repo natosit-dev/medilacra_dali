@@ -291,7 +291,6 @@ def inspection_page(db):
         diagnostics_page(db)
 
 
-def utilities_page(db):
+def utilities_page(db, view):
     st.header("Utilities")
-    view=st.radio("Utilities workspace",["SQL Viewer","Reference Data","Inspection"],horizontal=True,key="utilities_view")
     {"SQL Viewer":sql_page,"Reference Data":reference_page,"Inspection":inspection_page}[view](db)

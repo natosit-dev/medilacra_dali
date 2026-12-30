@@ -69,7 +69,8 @@ def scenario_page(db):
             activate(db, rid)
             activate_clinical(db, rid, did)
             activate_experiment(db, did, aid)
-            st.session_state["experiment_view"] = "Compare"
+            from dali_navigation import request_view
+            request_view("Experiments", "Compare", "Research evidence")
         st.button("Open associated comparison", on_click=open_comparison,
                   key=f"scenario_open:{db}:{aid}")
         if st.button("Verify saved scenario", key=f"scenario_verify:{db}:{aid}"):

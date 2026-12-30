@@ -53,3 +53,57 @@ Launch Streamlit exactly as before. In the sidebar, create a workspace (new Duck
 - Initial branch regression [47726100947](https://github.com/natosit-dev/medilacra_dali/actions/runs/47726100947) reached **207 passed, 5 skipped** before a legacy UI assertion failed: `test_utilities_sql_examples_and_database_switch` still searched for the old removed `DuckDB path` sidebar input. This is a test adaptation needed by the approved D.7.1 UI change, not evidence of SQL or lineage failure; its prior SQL and lineage steps passed.
 - Updated the regression to switch to an empty **named workspace**, asserting the same cache/lineage state invalidation and absence of an unintended DuckDB file (commit `87fc7bf`).
 - Added a dedicated named-workspace Streamlit test for run creation, actual reality-stage binding and restarting/selecting the saved run. Fresh complete regression for this head remains pending; do not mark D.7.1 accepted on the earlier partial run.
+
+
+## D.7.1 owner qualification — 2026-12-07 (recorded 2026-12-09)
+
+- PRs #30–33 merged into main; PR #33 exact head `3e7e9d7260ddb4dd03088125adf0b3ddf338b143` passed all eight CI checks. [Regression](https://github.com/natosit-dev/medilacra_dali/actions/runs/47726436353): 248 passed, 6 skipped; [corpus](https://github.com/natosit-dev/medilacra_dali/actions/runs/47726436284): 32/32; [receiver](https://github.com/natosit-dev/medilacra_dali/actions/runs/47726436310): 30 stored cases, 404 distinct resources, 3647 readback assertions.
+- Owner terminal reported 248 passed, 6 skipped locally (93.93s). Named workspace, original run and fork created through the UI; pasted manifests show shared reality/documentation, distinct attachment IDs and stage hashes, three parent attempts and one child attempt. Screenshots show correct restoration of both named runs, 45 records in each, zero and four changes respectively. Restart was requested but not explicitly attested by owner; mark selection restoration passed, restart owner confirmation pending.
+- Core D.7.1 acceptance passed; retain manual legacy registration, wider historical evidence selection, missing-reference handling, upstream retry lineage and failure recording as open qualification items. Do not treat browsing a different saved attachment as changing the manifest.
+
+## D.7.2 implementation — 2026-12-09
+
+| ID | Decision | Rationale |
+|---|---|---|
+| D7-I10 | Four destination menus share a declarative mapping to the existing 21 renderer views. | No new clinical, transformation or storage engine. Multi-destination views deliberately reuse a single renderer; technical execution controls remain explicit. |
+| D7-I11 | Existing load/open shortcuts request a route before widgets render. | Preserve navigation semantics without parallel legacy menus. |
+| D7-I12 | Show named run's saved references separately from current inspection and warn on mismatch. | Existing inspection controls remain usable; mismatches are not silently equated with saved lineage. |
+| D7-I13 | Expose run configuration, parent and inherited sources, and verified own-stage settings separately. | Fork metadata may equal parent metadata while actual stage configurations differ. No migration or rewrite of prior runs. |
+| D7-I14 | Keep full mixed-cohort orchestration, read-only integrated FHIR inspection and export center in D.7.3–D.7.6. | Navigation is not a new execution mechanism or evidence of full historical artifact restoration. |
+
+Implementation: new `dali_navigation.py`, direct view dispatch from `medi_lacra_app.py`, existing page renderers accept explicit view, context and stage-settings display, updated shortcut callbacks, navigation and context regression coverage, operator docs. Local execution not performed by assistant; branch CI and owner acceptance pending. PR #34 CLI cheat sheet independent.
+
+
+### D.7.2 correction — 2026-12-09
+
+- Initial head `b392c638`: six dedicated clinical/transformation/receiving workflows passed; both regression runs failed at the obsolete `category` widget in `test_workbench_registered_scenario` (55 passed, 1 failed). [PR regression](https://github.com/natosit-dev/medilacra_dali/actions/runs/48323693080). Owner local regression reproduced it and additionally showed the test had discovered the owner's existing workspace instead of its temporary database. The trace shows reader activity after the fixture generation; no assertion of complete absence of writes is made.
+- D7-I15: isolate workspace discovery for every pytest test with an autouse temporary-root fixture, rather than depending on individual UI test setup. Correct both remaining scenario navigation tests and the scenario catalog's open-comparison shortcut; preserve existing scenario assertions. No user workspace migration or removal. Corrected regression pending.
+
+### D.7.2a — run summary review, 2026-12-28
+
+- Baseline 84fb490: all seven GitHub workflow runs succeeded, including regression 48361860696.
+- Read-only overview for named runs. Derive inherited sources and successful outputs from resolved_ids. Show the latest attempt separately, including failed and blocked retries. Compare declared and attachment case names literally when both are present. A difference prompts review. It does not establish that clinical content changed.
+- File checks cover database and saved evidence path availability only. No clinical payload reads, row verification, new storage or automatic execution. Keep the existing inspection warning and raw JSON.
+- Four isolated manifest tests passed locally using Python 3.12. Streamlit AppTest added for warning and deselection, pending CI. No owner workspace used.
+- Owner review before sidebar changes: select Control, confirm inherited reality and documentation, saved attachment and differing case names. Switch to Research xmas run and compare against its actual saved references. Leave D.7.2 open.
+
+### D.7.2b — sidebar and run identification, 2026-12-28
+
+- All seven workflows passed on fdb8ab6. The two Control runs in test1 share a name and declared case, so the selector now includes the successful attachment's case and keeps the short run ID. Runs without their own successful attachment output keep the name and ID.
+- Workspace and run selection precede navigation. Registration, creation, forking, and details stay collapsed below it. Full database path and IDs remain available in details. Raw history and settings appear under Research evidence for the selected run.
+- Removed the duplicate saved references line. Kept the run summary, case warning and inspection warning. No change to persistence, stage execution, or inspection restoration.
+- Five manifest tests passed locally. Streamlit coverage for evidence visibility added for CI. Review the two Control labels and switch destinations before proceeding to the next increment.
+
+### D.7.2c — experiment stages and Virgil, 2026-12-28
+
+- Owner review of 580131e confirmed the workspace/run hierarchy is clear. All seven workflows passed on that revision.
+- Generate dataset now shows five stage links for named runs. The existing sidebar selector and stage buttons use the same routes. Saved datasets and scenarios remain accessible. The collapsed Run summary retains all six rows including export.
+- Each stage has a research question and optional authored explanation. The attachment description is shown as saved instructions only for a successful output. Inspection shortcuts open existing views. No new execution or persistence path.
+- Six local manifest/guidance tests passed. Added an AppTest for switching stages, hiding Virgil, opening Explore and preserving an empty run and database location. Review with test1 before proceeding to inspection changes.
+
+### D.7.2d — selected run manifest and attachment editor context
+
+- Owner review of 50cd566 found the full manifest difficult to locate and a Control preview inside a missing-reaction run. All seven prior workflows passed.
+- Download full manifest (JSON) in Generate dataset stage views and Research evidence consolidates the named run, workspace identity, resolved references and verified stage snapshots. Includes attempts and artifact pointers, which can contain local paths. The separate research ZIP contains dataset evidence. No new storage or export attempt.
+- Attachment editor separates the saved result, current inspection and draft. Offer explicit draft replacement for matching documentation. Clear the preview when changing runs, retain the draft on a shared source, and preflight the approved configuration before enabling Apply. Keep the final execution guard.
+- Seven local tests passed. Added UI coverage for downloads, conflicting previews, restoring settings and switching runs with shared documentation.
